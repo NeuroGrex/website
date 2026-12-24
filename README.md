@@ -23,7 +23,7 @@ Jede Änderung kommt als Pull Request und wird vom Inhaber freigegeben. Dieses R
 ## Vor dem Start
 
 - [ ] Impressum und Datenschutzerklärung ausfüllen
-- [ ] Postfach kontakt@neurogrex.de einrichten
+- [ ] Postfach kontakt@neurogrex.com einrichten
 - [ ] Aussagen auf der Startseite bestätigen
 - [ ] `noindex` in den HTML-Dateien entfernen
 
