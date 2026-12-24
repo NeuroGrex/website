@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers, nur statische Dateien. Es gibt keinen Build-Schritt.
+  "name": "neurogrex-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
