@@ -1,0 +1,75 @@
+/* Schriften liegen im Repo, damit keine Daten an Dritte gehen. */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(/fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
+
+:root{color-scheme:light;--tinte:#06222e;--eis:#dff1f7;--dunst:#c3e3ee;--himmel:#8cc3d8;--pink:#ff2e7e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--eis);color:var(--tinte);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,dt,.marke{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;text-wrap:balance}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+h1{font-size:clamp(36px,5.2vw,64px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;letter-spacing:-.01em;max-width:760px}
+h3{font-size:26px;line-height:1.2;margin-bottom:8px}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
+section .wrap{padding-block:80px}
+.skip{position:absolute;left:-999px;background:var(--tinte);color:#fff;padding:12px 20px;z-index:1}
+.skip:focus{left:16px;top:16px}
+
+.kopf{padding-block:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px}
+.marke{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:24px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px;font-weight:500}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.start{padding-top:40px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 56px}
+.start h1{flex:999 1 min(560px,100%)}
+.einstieg{flex:1 1 320px;font-size:18px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.knopf{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:4px;background:var(--tinte);color:#fff;font-weight:600;text-decoration:none}
+.knopf:hover{background:#0d4357}
+.knopf:focus-visible{outline-color:var(--tinte)}
+.rudel{display:block;width:100%;height:clamp(320px,39vw,620px);margin-top:16px}
+
+.dunkel{background:var(--tinte);color:#fff}
+.weiss{background:#fff}
+.hell{background:var(--dunst)}
+.pink{background:var(--pink)}
+
+.vorspann{margin-top:12px;max-width:640px;font-size:18px;color:var(--dunst)}
+.schritte{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px 24px}
+.schritte li{border-top:6px solid var(--himmel);padding-top:20px;color:var(--eis)}
+.schritte .pruefung{border-color:var(--pink)}
+.schritte .freigabe{border-color:#fff}
+
+.fragen{display:flex;flex-wrap:wrap;gap:40px 72px}
+.fragen>div{flex:1 1 320px}
+.fragen h2{margin-bottom:16px}
+.fragen dl{flex:999 1 min(520px,100%)}
+.fragen dl div{padding-block:24px;border-top:1px solid #a9cfdd}
+.fragen dl div:first-child{padding-top:0;border:0}
+dt{font-size:22px;line-height:1.3;margin-bottom:6px}
+
+.phasen{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.phasen div{background:#fff;padding:32px 28px}
+.phasen div:nth-child(2){background:var(--himmel)}
+.phasen div:nth-child(3){background:var(--tinte);color:#fff}
+
+.gespraech{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 56px}
+.gespraech>div{flex:999 1 min(480px,100%)}
+.gespraech h2{font-size:clamp(34px,4.6vw,58px);line-height:1.05}
+.gespraech p{margin-top:14px;max-width:560px;font-size:18px;font-weight:500}
+
+.fuss{padding-block:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;font-size:15px;color:var(--eis)}
+.fuss a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px}
+
+.text{padding-block:40px 96px}
+.text h1{font-size:clamp(32px,4vw,48px);margin-bottom:24px}
+.text p{max-width:640px;margin-bottom:16px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
