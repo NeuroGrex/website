@@ -2,6 +2,14 @@
   // Cloudflare Workers, nur statische Dateien. Es gibt keinen Build-Schritt.
   "name": "neurogrex-website",
   "compatibility_date": "2026-12-01",
+  // Die Domain muss bei Cloudflare aktiv sein, sonst schlägt die Veröffentlichung fehl.
+  "routes": [
+    { "pattern": "neurogrex.de", "custom_domain": true },
+    { "pattern": "www.neurogrex.de", "custom_domain": true }
+  ],
+  // Die Testadresse entfällt, die Vorschau zu Pull Requests bleibt.
+  "workers_dev": false,
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
