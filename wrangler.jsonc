@@ -5,5 +5,7 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  // Nötig für die Vorschau, die Cloudflare zu jedem Pull Request baut.
+  "previews": {}
 }
