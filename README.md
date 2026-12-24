@@ -20,12 +20,12 @@ npx wrangler dev
 
 Jede Änderung kommt als Pull Request und wird vom Inhaber freigegeben. Dieses Repository ist öffentlich: keine Zugangsdaten, internen Notizen oder Kundendaten ablegen.
 
-## Vor dem Start
+## Start
 
-- [ ] Impressum und Datenschutzerklärung ausfüllen
+- [x] Impressum und Datenschutzerklärung ausfüllen
 - [ ] Postfach kontakt@neurogrex.com einrichten
 - [ ] Aussagen auf der Startseite bestätigen
-- [ ] `noindex` in den HTML-Dateien entfernen
+- [x] `noindex` auf der Startseite entfernen (Impressum, Datenschutz und 404 bleiben absichtlich ausgenommen)
 
 ## Rechte
 
