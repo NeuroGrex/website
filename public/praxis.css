@@ -9,9 +9,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
 body{margin:0;color:var(--ink);background:#fff;font:normal clamp(17px,1.28vw,19px)/1.57 var(--body);-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,dl,ol,dd,fieldset,legend{margin:0;padding:0}
+h1,h2,h3,p,dl,ol,ul,dd,fieldset,legend{margin:0;padding:0}
 fieldset{border:0;min-inline-size:0}
-h1,h2,h3,.gross,.marke,.summe,.wahl b,.datum,.aufteilung dd,.demo legend,.daten span{font-family:var(--display);line-height:1.04;font-weight:500;letter-spacing:-.043em;text-wrap:balance}
+h1,h2,h3,.marke,.summe,.wahl b,.datum,.aufteilung dd,.demo legend,.daten span{font-family:var(--display);line-height:1.04;font-weight:500;letter-spacing:-.043em;text-wrap:balance}
 p,h2,h3{text-wrap:pretty}
 h2{font-size:clamp(43px,4vw,63px)}
 h3,.demo legend{font-size:clamp(27px,2.4vw,37px);letter-spacing:-.039em;line-height:1.13}
@@ -45,29 +45,29 @@ p.klein,details p,.zeit legend,table,.agenda dl{font-size:clamp(14px,1.08vw,16px
 .kopf svg,.knopf svg,.link svg{display:block}
 .marke svg{width:1.11em;height:auto}
 nav{gap:clamp(18px,2.35vw,37px);font-size:16px;font-weight:500}
-nav a,.marke{line-height:1.3;text-decoration:none}
-nav a:hover,.link:hover{color:var(--cyan)}
-.rahmen{gap:20px;border:1px solid #86a7b0;border-radius:5px;padding:10px 18px}
+nav a,.marke{min-height:44px;line-height:1.3;text-decoration:none}
+nav a:hover,.link:hover{color:var(--cyan);text-decoration:underline}
+.rahmen{gap:14px;border:1px solid #86a7b0;border-radius:5px;padding:10px 18px}
 .rahmen:hover{border-color:var(--cyan)}
 
-.anfang{display:grid;grid-template-columns:53% 47%;align-items:center;position:relative;padding-block:clamp(55px,5.25vw,77px) clamp(65px,6.1vw,97px)}
+.anfang{display:grid;grid-template-columns:54% 46%;align-items:center;padding-block:clamp(42px,4vw,70px)}
 .textblock{position:relative;z-index:1}
-h1{font-size:min(5.93vw,85.5px);letter-spacing:-.039em;word-spacing:.055em;line-height:1.05;white-space:nowrap;margin-left:-.04em}
-.anzahl{color:#fff;font-weight:600}
-.dunkel p.gross{font-size:clamp(33px,3.38vw,51px);line-height:1.11;max-width:21ch;color:var(--cyan);margin:14px 0 0;letter-spacing:-.04em;text-wrap:balance}
-.einleitung{max-width:52ch;margin:25px 0 0;font-size:clamp(18px,1.44vw,21px);line-height:1.53;letter-spacing:-.012em}
-.flug{display:block;width:107%;height:auto;margin-right:-7%;transform:translateX(1%)}
-.aktion{gap:clamp(18px,2.1vw,33px);margin-top:33px;flex-wrap:wrap}
+h1{font-size:min(5.58vw,80px);letter-spacing:-.05em;line-height:1.04;margin-left:-.035em;font-weight:600}
+h1 span{color:var(--cyan)}
+.einleitung{max-width:49ch;margin:22px 0 0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;letter-spacing:-.01em}
+.flug{display:block;width:105%;height:auto;margin-right:-5%}
+.aktion{gap:clamp(18px,2.1vw,33px);margin-top:27px;flex-wrap:wrap}
 .knopf,.link{justify-content:center;text-decoration:none;font-size:clamp(15px,1.17vw,17px);line-height:1.33;font-weight:600;gap:12px;letter-spacing:-.015em}
-.knopf{background:var(--pink);border-radius:4px;padding:16px 24px;color:#001a23;gap:23px;width:fit-content}
+.knopf{background:var(--pink);border-radius:4px;padding:15px 23px;color:#001a23;gap:20px;width:fit-content;min-height:46px}
 .knopf:hover{background:#ff77a5}
 .knopf span,.link span,.rahmen span{font-size:1.24em;font-weight:400;line-height:1}
-.link{padding-block:14px;color:#ebf9fc}
+.link{padding-block:12px;color:#ebf9fc;min-height:44px;width:fit-content}
 
 details{border-block:1px solid var(--line);margin-top:28px}
 details+details{border-top:none;margin-top:0}
 summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding-block:18px;font-size:clamp(15px,1.17vw,17px);line-height:1.4;font-weight:600;cursor:pointer}
 summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:3px}
 summary:after{content:'+';font-size:23px;color:var(--red);line-height:1;font-weight:500}
 details[open]>summary:after{content:'−'}
 summary:hover{color:var(--red)}
@@ -81,6 +81,7 @@ details>p:last-child{padding-bottom:22px}
 .zeit{font-variant-numeric:tabular-nums}
 .balken{display:grid;grid-template-columns:4.7em 1fr 5.3em;gap:11px;padding:13px 10px 13px 9px;min-height:48px;align-items:center;border-bottom:1px solid #d5e5e9;font-size:clamp(14px,1.16vw,17px);cursor:pointer}
 .balken:hover{background:#f1f8fa}
+.anteil{padding-top:12px;border-top:1px solid var(--line);margin-top:15px}
 .steuern:checked+label{background:#e2f3f8;color:#052631;font-weight:600}
 .wann{display:flex;gap:9px;align-items:center}
 .wann:before{content:'';display:inline-block;width:11px;height:11px;flex:none;box-shadow:0 0 0 1px #63828d;border-radius:50%}
@@ -119,10 +120,6 @@ details>p:last-child{padding-bottom:22px}
 .aufteilung dd{font-size:clamp(23px,2.27vw,36px);margin-top:8px;font-weight:600}
 p.hinweis{margin-top:18px;font-size:14px}
 
-.testzahl{display:block;color:#a7104b;font-size:clamp(58px,6.45vw,99px);line-height:1.09;letter-spacing:-.036em;font-weight:600;margin-bottom:8px}
-.testzahl+span{font-size:clamp(28px,2.65vw,40px);display:block;letter-spacing:-.04em;line-height:1.15}
-#pruefungen h3{margin-top:1.22em}
-#pruefungen .schwerpunkt{max-width:44ch}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;color:inherit}
 caption{text-align:left;margin-bottom:9px}
 th,td{font-weight:400;text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -130,8 +127,11 @@ th:first-child,td:first-child{text-align:left}
 thead th,tfoot th,tfoot td{font-weight:600}
 table+p{margin-top:17px}
 
-.demo{padding:clamp(30px,3.5vw,54px);border-radius:5px}
+.demo{padding:clamp(28px,3vw,46px);border-radius:6px}
 .demo legend{color:#fff}
+.demo .rubrik{margin-bottom:13px;font-size:14px}
+.demo .schluss{font-size:.92em;line-height:1.5;margin:24px 0 0}
+.demo .link{margin-top:9px;color:var(--cyan)}
 .legende{margin-top:18px;font-size:.95em}
 .daten{display:flex;justify-content:space-between;list-style:none;font-size:clamp(13px,1.06vw,16px);margin:31px 0 29px;color:#cbebf3}
 .daten li{flex:1;display:flex;flex-direction:column;position:relative}
@@ -141,7 +141,7 @@ table+p{margin-top:17px}
 .daten li:after{content:'';width:9px;height:9px;border-radius:50%;background:var(--cyan);position:absolute;top:0;left:0}
 .daten li:nth-child(2):after{background:var(--pink)}
 .daten li span{color:#fff;margin:21px 0 3px;font-size:clamp(18px,1.62vw,24px);letter-spacing:-.03em}
-.demo label{display:inline-flex;align-items:center;justify-content:center;padding:11px 5px;width:calc(50% - 7px);max-width:50%;font-weight:500;font-size:clamp(15px,1.31vw,19px);border:1px solid #80a9b5;border-radius:4px;cursor:pointer}
+.demo label{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:11px 5px;width:calc(50% - 7px);max-width:50%;font-weight:500;font-size:clamp(15px,1.31vw,19px);border:1px solid #80a9b5;border-radius:4px;cursor:pointer}
 .demo label:first-of-type{margin-right:7px}
 .demo label:hover{border-color:var(--cyan)}
 .demo input:checked+label{border-color:var(--cyan);background:var(--cyan);color:var(--ink)}
@@ -168,19 +168,85 @@ table+p{margin-top:17px}
 .agenda dt{color:var(--cyan);font-weight:600}
 .agenda dl>div+div{margin-top:10px}
 .agenda+.knopf{margin-top:29px}
+.mail{overflow-wrap:anywhere;max-width:100%}
 .fuss{padding:26px 0 33px;border-top:1px solid var(--line);font-size:14px}
 .fuss nav{font-size:inherit;font-weight:400}
 .fuss p{font-weight:600}
 .fuss p span{font-weight:400;margin-left:16px;color:#afd1db}
+
+/* Die drei Kennzahlen sind Sprungmarken zu den jeweiligen Belegen. */
+.bilanz{display:grid;grid-template-columns:1fr 1.06fr 1.14fr;gap:4%;list-style:none;border-top:1px solid var(--line);padding-block:26px 34px}
+.bilanz a{display:block;position:relative;padding-right:24px;text-decoration:none}
+.bilanz svg{color:var(--cyan);position:absolute;top:.2em;right:0;font-size:24px}
+.bilanz strong{display:block;font:600 clamp(37px,3.55vw,53px)/1.08 var(--display);letter-spacing:-.04em}
+.bilanz span{display:block;font-size:clamp(15px,1.15vw,17px);margin-top:7px;line-height:1.4;color:#c4e7ef}
+.bilanz a:hover span{text-decoration:underline}
+.bilanz a:hover svg{color:var(--pink)}
+
+.dauer{display:flex;gap:clamp(25px,3vw,53px);margin:28px 0 16px}
+.dauer dt{font-size:.87em;color:var(--sub)}
+.dauer dd{font:600 clamp(28px,2.7vw,41px)/1.25 var(--display);letter-spacing:-.04em;white-space:nowrap;margin-top:3px}
+.dauer dd span{font-size:.6em;letter-spacing:-.025em}
+.zeitfeld,.vergleich{display:grid;gap:7px}
+.zeitfeld{grid-template-columns:repeat(4,1fr)}
+.zeitfeld legend,.vergleich legend{font:500 clamp(21px,1.9vw,29px)/1.15 var(--display);letter-spacing:-.035em;margin-bottom:20px}
+.zeitfeld label,.vergleich label{font:500 clamp(14px,1.09vw,16px)/1.3 var(--body);display:flex;align-items:center;justify-content:center;text-align:center;min-height:45px;padding:8px 3px;border:1px solid #7999a2;border-radius:4px;cursor:pointer}
+.zeitfeld label:hover,.vergleich label:hover{background:#d9f3fb}
+.zeitfeld input:checked+label,.vergleich input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.punktbild,.fristen,.punkthinweis,.prwerte{grid-column:1/-1}
+.punktbild{margin:24px 0 10px}
+.punktbild svg{width:100%;height:auto;display:block}
+.bis4,.bis8,.bis24,.bis48{display:none}
+#t4:checked~.punktbild .bis4,#t8:checked~.punktbild .bis8,
+#t24:checked~.punktbild .bis24,#t48:checked~.punktbild .bis48{display:inline}
+#t4:checked~.fristen .bis4,#t8:checked~.fristen .bis8,
+#t24:checked~.fristen .bis24,#t48:checked~.fristen .bis48{display:flex}
+.fristen p{gap:clamp(18px,2vw,32px);align-items:center;line-height:1.4;margin:0;font-size:clamp(15px,1.2vw,18px)}
+.fristen strong{font:600 clamp(48px,4.7vw,72px)/1.08 var(--display);letter-spacing:-.05em;color:var(--red);font-variant-numeric:tabular-nums}
+.punkthinweis{margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+#tempo .klein a,#vergleich .klein a,.quellen a{font-weight:600;color:var(--teal)}
+
+/* Ein gemeinsamer Maßstab pro Zeitmaß. Bezugswert ist der längste Balken. */
+.vergleich{grid-template-columns:repeat(2,1fr)}
+.prwerte{margin-top:14px}
+.prwerte dl{display:none}
+#median:checked~.prwerte #medianwerte,#mittel:checked~.prwerte #mittelwerte{display:block}
+.prwerte dl>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 10px;margin-bottom:17px}
+.prwerte dt{font-size:clamp(15px,1.2vw,18px);font-weight:500;line-height:1.35}
+.prwerte small{display:inline-block;font-size:13px;font-weight:400;color:var(--sub);padding-left:6px}
+.prwerte dd{font:600 clamp(16px,1.25vw,19px)/1.3 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.025em;white-space:nowrap;text-align:right}
+.prwerte dl>div:after{content:"";grid-column:1/-1;height:12px;border-radius:2px;background:linear-gradient(to right,var(--farbe,var(--teal)) var(--laenge),#e8f1f3 var(--laenge))}
+.projekt{--farbe:#cf1d5e}
+.extern{--farbe:#65828c}
+.graphite{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
+#medianwerte .projekt{--laenge:26.28%}
+#medianwerte .anwendung{--laenge:41.55%}
+#medianwerte .groesser{--laenge:50.73%}
+#medianwerte .graphite{--laenge:91.15%}
+#medianwerte .greptile{--laenge:100%}
+#mittelwerte .projekt{--laenge:8.91%}
+#mittelwerte .anwendung{--laenge:10.79%}
+#mittelwerte .groesser{--laenge:12.77%}
+#mittelwerte .graphite{--laenge:100%}
+#mittelwerte .greptile{--laenge:21.49%}
+.prbild>p{margin-top:5px}
+
+#pruefungen h2{max-width:28ch}
+.pruefwerte{margin-top:clamp(32px,3.6vw,60px)}
+.pruefwerte h3{font-size:clamp(24px,2.1vw,33px);letter-spacing:-.026em;line-height:1.2}
+.testzahl{display:block;color:var(--cyan);font-size:clamp(49px,5.55vw,84px);line-height:1.09;letter-spacing:-.045em;font-weight:600;margin-bottom:14px}
+#pruefungen .grenze{color:#c3e6ee;margin-top:2em}
+#pruefungen .paar{grid-template-columns:1fr 1fr}
+#pruefungen .lauf{font-size:15px}
+#pruefungen table{margin-top:8px}
 
 @media(max-width:1110px){
   .breite{width:89%}
   .paar{gap:6%}
   .anfang{grid-template-columns:56% 44%}
   nav{font-size:15px}
-  .anfang h1{font-size:6.42vw}
+  .anfang h1{font-size:5.95vw}
   .einleitung{font-size:17px}
-  .flug{width:108%;margin-right:-8%}
   .aufteilung dl{display:grid;grid-template-columns:1fr;gap:7px}
   .aufteilung dl>div{display:flex;justify-content:space-between;align-items:baseline}
   .aufteilung dt{font-size:15px}
@@ -191,18 +257,22 @@ table+p{margin-top:17px}
 }
 
 @media(max-width:895px){
-  .kopf nav a:nth-child(2){display:none}
   .paar{grid-template-columns:1fr;gap:34px}
   .paar>*{max-width:680px;width:100%;margin-inline:auto}
+  #pruefungen .paar{grid-template-columns:1fr}
   .anfang{grid-template-columns:57% 43%}
+  .kopf nav a[href="#pruefungen"],.kopf nav a[href="#leitstand"]{display:none}
+  .bilanz{gap:3%}
+  .bilanz svg{font-size:18px}
+  .bilanz span{font-size:14px}
+  .zeitfeld legend,.vergleich legend{font-size:25px}
+  .dauer dd{font-size:clamp(29px,5.4vw,36px)}
   .einleitung{font-size:16px}
   .aktion{gap:16px}
+  .aktion .knopf{padding:14px 17px;gap:10px}
   .aktion .link{font-size:14px}
-  .dunkel p.gross{font-size:3.88vw}
-  .flug{transform:none;width:108%}
+  .flug{width:107%;margin-right:-7%}
   .kapitel{padding-block:70px}
-  #pruefungen h3{margin-top:0}
-  #pruefungen .schwerpunkt{max-width:none}
   .demo{padding:42px}
   .demo label{font-size:17px}
   .aufteilung dl{display:flex}
@@ -218,15 +288,14 @@ table+p{margin-top:17px}
   .kopf{height:68px}
   .kopf nav a:not(.rahmen){display:none}
   .rahmen{font-size:14px;padding:9px 13px;gap:13px}
-  .anfang{grid-template-columns:1fr;padding-block:42px 25px;justify-items:center}
+  .anfang{grid-template-columns:1fr;padding-block:29px 27px;justify-items:center}
   .anfang .textblock{width:100%}
-  .anfang h1{font-size:min(10.6vw,67px)}
-  .dunkel p.gross{font-size:clamp(28px,6.6vw,36px);max-width:23ch;margin-top:13px}
-  .einleitung{max-width:none;font-size:17px;margin-top:20px}
-  .aktion{margin-top:24px;gap:19px}
+  .anfang h1{font-size:min(10.65vw,63px)}
+  .einleitung{max-width:49ch;font-size:17px;margin-top:16px;line-height:1.45}
+  .aktion{margin-top:18px;gap:19px}
   .aktion .link{font-size:15px}
-  .flug{width:min(70%,305px);margin:22px 0 0}
-  .rubrik{margin-bottom:18px;font-size:14px}
+  .flug{width:min(60%,292px);margin:14px 0 0}
+  .rubrik{margin-bottom:14px;font-size:14px}
   .kapitel{padding-block:60px}
   .paar{gap:30px}
   h2{font-size:clamp(34px,8.85vw,43px)}
@@ -235,6 +304,17 @@ table+p{margin-top:17px}
   .aufteilung dt{font-size:13px}
   .aufteilung dd{font-size:24px}
   .demo{padding:30px}
+  .bilanz{grid-template-columns:1fr;gap:0;padding:5px 0 14px}
+  .bilanz li+li{border-top:1px solid #335865}
+  .bilanz a{display:grid;grid-template-columns:minmax(105px,29%) 1fr;gap:13px;align-items:center;padding:14px 20px 14px 0}
+  .bilanz strong{font-size:clamp(30px,7vw,39px)}
+  .bilanz span{margin:0}
+  .bilanz svg{top:50%;transform:translateY(-50%)}
+  .prwerte small{display:block;padding:2px 0 0}
+  .prwerte dl>div{align-items:center}
+  .fristen strong{font-size:clamp(40px,11vw,56px)}
+  .fristen p{gap:16px}
+  .zeitfeld legend,.vergleich legend{font-size:23px}
   .testzahl{font-size:clamp(52px,12.7vw,74px)}
   .fuss{padding:25px 0 35px}
   .fuss nav{gap:20px}
@@ -251,7 +331,7 @@ table+p{margin-top:17px}
   .aktion{gap:15px}
   .aktion .knopf{padding:14px 15px;gap:10px}
   .aktion .link{gap:5px;font-size:14px;letter-spacing:-.03em}
-  .flug{margin-top:24px;width:76%}
+  .flug{margin-top:16px;width:min(63%,235px)}
   .balken{font-size:14px;gap:7px;padding-inline:5px 3px;grid-template-columns:4.85em 1fr 4.65em}
   .balkenfeld{height:16px}
   .demo{padding:26px 22px}
@@ -280,10 +360,21 @@ table+p{margin-top:17px}
 @media(max-width:376px){
   .aktion .link span{display:none}
   .aktion .link{font-size:13px}
-  .aktion .knopf{font-size:13px;padding:14px 13px}
+  .aktion .knopf{font-size:13px;padding:14px 12px}
+  .einleitung{font-size:15px}
+  .bilanz a{grid-template-columns:94px 1fr;gap:9px}
+  .bilanz span{font-size:13px}
+  .bilanz strong{font-size:27px}
+  .prwerte dd{font-size:14px}
+  .prwerte dt{font-size:14px}
+  .dauer{gap:18px;justify-content:space-between}
+  .dauer dd{font-size:26px}
+  .fristen p{font-size:14px;gap:10px}
+  .zeitfeld label{font-size:13px}
+  .zeitfeld{gap:4px}
   .rahmen{padding:9px 10px;gap:7px}
   .rubrik{font-size:12px}
-  .anfang{padding-top:35px}
+  .anfang{padding-top:23px}
   .marke{font-size:21px}
   .balken{font-size:13px}
   .daten li span{font-size:16px}
@@ -297,30 +388,11 @@ table+p{margin-top:17px}
 }
 
 @media(max-width:340px){
-  .aktion .link{display:none}
   .demo label{font-size:14px}
+  .aktion{gap:8px}
+  .aktion .knopf{padding-inline:10px}
+  .aktion .link{font-size:12px}
+  .mail{font-size:14px;padding-inline:15px;gap:10px}
   .daten li:nth-child(2){flex:1.26}
   .fuss nav{gap:10px}
-}
-
-@media print{
-  body{font-size:11pt}
-  nav,.knopf,.aktion,.flug,.zug,details:not([open]){display:none!important}
-  .breite,.paar>*{width:100%;max-width:none}
-  .anfang,.paar{display:block;padding:18pt 0}
-  .dunkel,.hell,.verantwortung{background:#fff!important}
-  *{color:#122e39!important}
-  .kopf{height:37pt}
-  h1,.anfang h1{font-size:40pt}
-  .dunkel p.gross,h2,h3,.testzahl,.testzahl+span{font-size:23pt}
-  .rubrik{margin:10pt 0}
-  .vorspann,p,.einleitung,details p{font-size:11pt!important}
-  h2,h3{break-after:avoid}
-  .demo,.zeit,#pruefungen,.verantwortung,#pilot{break-inside:avoid}
-  .demo{padding:24px 0}
-  .demo label{width:40%}
-  .balkenfeld,.aufteilung{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .zeit{margin-top:18pt}
-  .fuss{font-size:10pt}
-  .verantwortung{padding-block:4pt}
 }
