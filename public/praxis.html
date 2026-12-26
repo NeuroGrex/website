@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#062633">
-<meta name="description" content="Eine Fachkraft, mehrere KI-Modelle und 79 Tage Entwicklung. Wie lange es vom Auftrag zum Code dauerte, wie die Tests mitwuchsen und wer die Fachregeln festlegt.">
-<title>NeuroGrex in der Praxis – Vom Auftrag zum Code</title>
+<meta name="description" content="Ein Fachanwender entwickelt mit NeuroGrex zwei Programme. Entdecken Sie, wie aus einer offenen Frage eine Regel wird und wie viel Zeit bis zur Codeübernahme vergeht.">
+<title>NeuroGrex in der Praxis – Ein Fachanwender, zwei Programme</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/praxis.css">
 </head>
 
@@ -20,13 +20,28 @@
   <a class="marke" href="/" aria-label="NeuroGrex zur Startseite">
    <svg viewBox="7 7 86 86" width="32" height="32" aria-hidden="true"><g fill="currentColor"><circle cx="17" cy="83" r="10"/><circle cx="17" cy="50" r="10"/><circle cx="17" cy="17" r="10"/></g><path d="M17 17C52 17 38 83 76 83" fill="none" stroke="currentColor" stroke-width="20"/><path d="M83 93V7" stroke="#ff397d" stroke-width="20"/></svg>NeuroGrex
   </a>
-  <nav aria-label="Inhalt">
-    <a href="#tempo">Tempo</a>
+  <nav class="abschnitte" aria-label="Inhalt">
     <a href="#frage">Arbeitsprobe</a>
+    <a href="#tempo">Tempo</a>
+    <a href="#vergleich">Vergleich</a>
     <a href="#pruefungen">Tests</a>
     <a href="#leitstand">Leitstand</a>
-    <a class="rahmen" href="#pilot">Gespräch <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+    <a href="#verantwortung">Datenzugriff</a>
   </nav>
+  <div class="direkt">
+    <a class="rahmen" href="#pilot">Gespräch <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+    <details class="menue">
+      <summary>Menü</summary>
+      <nav aria-label="Inhalt">
+        <a href="#frage">Arbeitsprobe</a>
+        <a href="#tempo">Tempo</a>
+        <a href="#vergleich">Vergleich</a>
+        <a href="#pruefungen">Tests</a>
+        <a href="#leitstand">Leitstand</a>
+        <a href="#verantwortung">Datenzugriff</a>
+      </nav>
+    </details>
+  </div>
  </div>
 </header>
 
@@ -36,88 +51,32 @@
     <div class="textblock">
       <p class="rubrik">Praxisprojekt <span>8. Okt. – 26. Dez. 2026</span></p>
       <h1 id="titel">Ein Mensch.<br>Ein KI-Schwarm.<br><span>79 Tage.</span></h1>
-      <p class="einleitung">Als Fachanwender habe ich mit NeuroGrex eine Anwendung für meine tägliche Datenpflege entwickelt. Die KI-Modelle schreiben und prüfen den Code. Die fachlichen Regeln lege ich fest.</p>
+      <p class="einleitung">Als Fachanwender beschreibe ich sonst die Anforderungen. Mit NeuroGrex habe ich selbst zwei Programme entwickelt. Eines verwaltet Benutzer, das andere Materialübertragungen.</p>
       <div class="aktion">
-        <a class="knopf" href="#tempo">Zeiten ansehen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(90 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
-        <a href="#frage" class="link">Beispiel testen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+        <a class="knopf" href="#frage">Beispiel testen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(90 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+        <a href="#tempo" class="link">Zeiten ansehen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
       </div>
     </div>
     <img class="flug" alt="Viele einzelne Vögel bilden zusammen ein Fragezeichen." src="/schwarm.svg" width="740" height="635">
   </div>
   <ul class="breite bilanz" aria-label="Kennzahlen des Praxisprojekts">
-    <li><a href="#vergleich"><strong>1.497</strong><span>übernommene Pull Requests</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li><a href="#frage"><strong>718</strong><span>geklärte Fragen an die Projektleitung</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li><a href="#pruefungen"><strong>98,9&thinsp;%</strong><span>der Änderungen am Anwendungscode mit Testanpassung</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li><a href="#vergleich"><strong>1.497</strong><span>übernommene Änderungsvorschläge</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li><a href="#frage"><strong>718</strong><span>dokumentierte Projektentscheidungen</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li><a href="#tempo"><strong>77,6&thinsp;%</strong><span>der untersuchten Pakete in unter 24 Std. mit Teständerung</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
   </ul>
- </section>
-
- <section id="tempo" class="breite kapitel paar" aria-labelledby="titel-tempo">
-  <div>
-   <p class="rubrik">Vom Auftrag zum Code</p>
-   <h2 id="titel-tempo">Fast vier von fünf Aufträgen in unter 24 Stunden</h2>
-   <p class="vorspann">Bei 470 von 598 untersuchten Aufträgen lag weniger als ein Tag zwischen dem Anlegen des Auftrags und der Übernahme des Codes in die gemeinsame Version.</p>
-   <dl class="dauer">
-    <div><dt>Median</dt><dd>7 <span>Std.</span> 26 <span>Min.</span></dd></div>
-    <div><dt>Durchschnitt</dt><dd>19 <span>Std.</span> 02 <span>Min.</span></dd></div>
-   </dl>
-   <p class="klein">Die Zeit umfasst auch Wartezeiten, Nächte und Wochenenden. Fachliche Abnahme und Inbetriebnahme liegen außerhalb dieser Messung.</p>
-   <details class="messung">
-    <summary>Welche Aufträge zählen mit?</summary>
-    <p>Seit dem Projektstart am 8. Oktober 2026 habe ich 1.162 abgeschlossene Entwicklungsaufträge erfasst. Für die Zeitmessung zählen die 598 Aufträge, denen sich jeweils eine passende Übernahme mit Anwendungscode zuordnen lässt.</p>
-    <p>Der Auftrag musste beim Öffnen des verknüpften Änderungsvorschlags bereits vorliegen. Zwischen Abschluss des Auftrags und Übernahme des Codes durften höchstens zwei Minuten liegen. Bei mehreren passenden Vorschlägen blieb der Auftrag unberücksichtigt.</p>
-    <p>Der Median teilt die Aufträge in zwei gleich große Hälften. Einzelne lange Wartezeiten wirken sich stärker auf den Durchschnitt aus.</p>
-   </details>
-  </div>
-  <fieldset class="zeitfeld">
-    <legend>Wie viele Aufträge waren so schnell?</legend>
-    <input class="sr" id="t4" type="radio" name="frist" aria-controls="wert4">
-    <label for="t4"><span class="sr">Unter </span>4 Std.</label>
-    <input class="sr" id="t8" type="radio" name="frist" aria-controls="wert8">
-    <label for="t8"><span class="sr">Unter </span>8 Std.</label>
-    <input class="sr" id="t24" type="radio" name="frist" aria-controls="wert24" checked>
-    <label for="t24"><span class="sr">Unter </span>24 Std.</label>
-    <input class="sr" id="t48" type="radio" name="frist" aria-controls="wert48">
-    <label for="t48"><span class="sr">Unter </span>48 Std.</label>
-    <div class="punktbild">
-      <svg viewBox="0 0 552 156" width="552" height="156" aria-hidden="true" focusable="false">
-        <defs>
-          <pattern id="leer" width="12" height="12" patternUnits="userSpaceOnUse">
-            <circle cx="6" cy="6" r="3.8" fill="none" stroke="#698a96" stroke-width="1.25"/>
-          </pattern>
-          <pattern id="voll" width="12" height="12" patternUnits="userSpaceOnUse">
-            <circle cx="6" cy="6" r="4.65" fill="#08718a"/>
-          </pattern>
-        </defs>
-        <rect width="552" height="156" fill="url(#leer)"/>
-        <g fill="url(#voll)">
-          <path class="bis4" d="M0 0H552V48H276V60H0Z"/>
-          <path class="bis8" d="M0 0H552V72H336V84H0Z"/>
-          <path class="bis24" d="M0 0H552V120H120V132H0Z"/>
-          <path class="bis48" d="M0 0H552V132H300V144H0Z"/>
-        </g>
-      </svg>
-    </div>
-    <div class="fristen" aria-live="polite" aria-atomic="true">
-      <p class="bis4" id="wert4"><strong>34,6&thinsp;%</strong><span>207 von 598 Aufträgen<br>in unter 4 Stunden</span></p>
-      <p class="bis8" id="wert8"><strong>50,8&thinsp;%</strong><span>304 von 598 Aufträgen<br>in unter 8 Stunden</span></p>
-      <p class="bis24" id="wert24"><strong>78,6&thinsp;%</strong><span>470 von 598 Aufträgen<br>in unter 24 Stunden</span></p>
-      <p class="bis48" id="wert48"><strong>88,8&thinsp;%</strong><span>531 von 598 Aufträgen<br>in unter 48 Stunden</span></p>
-    </div>
-    <p class="klein punkthinweis">Jeder Punkt steht für einen Auftrag. Gefüllte Punkte zeigen, wie oft der Code vor Ablauf der gewählten Zeit übernommen wurde.</p>
-  </fieldset>
  </section>
 
  <section id="frage" class="hell" aria-labelledby="titel-frage">
   <div class="breite kapitel paar">
    <div>
     <p class="rubrik">Die richtige Frage</p>
-    <h2 id="titel-frage">Die Antwort ist 42&nbsp;€. Oder doch 36&nbsp;€?</h2>
-    <p class="vorspann">„Ab Mai kostet die Leistung 42 Euro.“ Ein Modell kann daraus eine Preisregel machen. Ein anderes fragt nach der Rechnung vom Mai für eine Leistung aus dem April.</p>
-    <p>Jetzt bin ich als Fachanwender gefragt. Ich entscheide, welches Datum zählt. Ein Test hält fest, was die Software in diesem Grenzfall berechnen soll.</p>
+    <h2 id="titel-frage">Die Antwort ist 42.<br>Aber haben wir die richtige Frage gestellt?</h2>
+    <p class="vorspann">„Ab Mai kostet die Leistung 42 Euro.“ Ein Modell setzt die neue Preisregel um. Ein zweites fragt nach der Rechnung vom Mai für eine Leistung aus dem April.</p>
+    <p>Als Fachanwender entscheide ich, welches Datum zählt. Ein Test hält fest, welchen Preis das Programm in diesem Grenzfall berechnen soll.</p>
     <details>
-      <summary>Was steckt hinter den 718 Fragen?</summary>
-      <p>Im Projekt waren 718 an mich gerichtete Entscheidungsfragen als entschieden markiert und abgeschlossen. Dazu gehören fachliche und technische Fragen. Eine Frage kann mehrere Festlegungen enthalten.</p>
-      <p>Die KI-Modelle verschiedener Anbieter prüfen die Umsetzung gegenseitig. Nach einer erfolgreichen Prüfung können Änderungen automatisch in die gemeinsame Version einfließen. Die fachlichen Vorgaben bleiben meine Verantwortung.</p>
+      <summary>Was steckt hinter den 718 Projektentscheidungen?</summary>
+      <p>Im Projekt sind 718 Entscheidungen dokumentiert. Dazu gehören fachliche Regeln, technische Festlegungen und Vorgaben zur Zusammenarbeit der KI-Modelle. Manche habe ich selbst angestoßen, andere ergaben sich aus Rückfragen.</p>
+      <p>Gezählt wird jeder abgeschlossene Eintrag im Entscheidungsprotokoll mit dem Status „entschieden“ einmal. Ein Eintrag kann mehrere Festlegungen enthalten.</p>
     </details>
    </div>
    <div class="demo dunkel">
@@ -153,51 +112,153 @@
         <p>Nur im mittleren Fall fällt der Preiswechsel zwischen Leistung und Rechnung. Wechseln Sie oben die Regel und vergleichen Sie die erwarteten Preise.</p>
       </details>
     </fieldset>
-    <p class="schluss">Beide Preise sind möglich. Deshalb muss die Frage nach dem Datum vor der Umsetzung geklärt sein.</p>
+    <p class="schluss">Beide Preise sind möglich. Erst die Frage nach dem Datum macht sichtbar, welche Entscheidung in der Anforderung fehlt.</p>
     <a class="link" href="#pilot">Ihren Grenzfall besprechen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
    </div>
   </div>
  </section>
 
+ <section id="tempo" class="breite kapitel paar" aria-labelledby="titel-tempo">
+  <div>
+   <p class="rubrik">Vom Arbeitspaket zur Codeübernahme</p>
+   <h2 id="titel-tempo">Code und Tests in weniger als einem Tag</h2>
+   <p class="vorspann">Bei <strong>464 von 598 Arbeitspaketen</strong> kam beides zusammen. Der Code war in weniger als 24 Stunden übernommen und im selben Schritt änderten sich auch die Testdateien.</p>
+   <p>Von 1.162 abgeschlossenen Arbeitspaketen ließen sich 598 eindeutig einer passenden Änderung am Anwendungscode zuordnen. Für diese 598 habe ich die Zeit gemessen.</p>
+   <dl class="dauer">
+    <div><dt>Median</dt><dd>7 <span>Std.</span> 26 <span>Min.</span></dd></div>
+    <div><dt>Durchschnitt</dt><dd>19 <span>Std.</span> 02 <span>Min.</span></dd></div>
+   </dl>
+   <p class="klein">Die Uhr läuft ab Erfassung des beschriebenen Arbeitspakets bis zur Übernahme des Codes in die gemeinsame Version. Wartezeiten zählen mit. Die Klärung vorab, die fachliche Abnahme und die Inbetriebnahme liegen außerhalb der Messung.</p>
+   <details class="messung">
+    <summary>Wie wurden die 598 Arbeitspakete ausgewählt?</summary>
+    <p>Von den 1.162 abgeschlossenen Arbeitspaketen konnte ich 1.099 genau einen passenden Änderungsvorschlag zuordnen. Bei 501 davon betraf der Vorschlag andere Teile des Projekts, etwa die Dokumentation oder die Werkzeuge. Für die Messung blieben 598 mit Anwendungscode.</p>
+    <p>Das Arbeitspaket musste beim Öffnen des verknüpften Vorschlags bereits vorliegen. Zwischen Abschluss des Pakets und Übernahme des Codes durften höchstens zwei Minuten liegen. Bei mehreren passenden Vorschlägen blieb das Paket unberücksichtigt.</p>
+    <p>Insgesamt lagen 470 der 598 Pakete unter 24 Stunden. Bei sechs davon blieben die Testdateien unverändert. Damit erfüllten 464 beide Bedingungen.</p>
+    <p>Der Median teilt die Zeiten in zwei Hälften. Einzelne lange Wartezeiten beeinflussen den Durchschnitt stärker.</p>
+   </details>
+  </div>
+  <fieldset class="zeitfeld">
+    <legend>Wie viele Pakete lagen unter der Zeitgrenze?</legend>
+    <input class="sr" id="t4" type="radio" name="frist" aria-controls="wert4">
+    <label for="t4"><span class="sr">Unter </span>4 Std.</label>
+    <input class="sr" id="t8" type="radio" name="frist" aria-controls="wert8">
+    <label for="t8"><span class="sr">Unter </span>8 Std.</label>
+    <input class="sr" id="t24" type="radio" name="frist" aria-controls="wert24" checked>
+    <label for="t24"><span class="sr">Unter </span>24 Std.</label>
+    <input class="sr" id="t48" type="radio" name="frist" aria-controls="wert48">
+    <label for="t48"><span class="sr">Unter </span>48 Std.</label>
+    <div class="punktbild">
+      <svg viewBox="0 0 552 156" width="552" height="156" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="leer" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="6" cy="6" r="3.8" fill="none" stroke="#698a96" stroke-width="1.25"/>
+          </pattern>
+          <pattern id="voll" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="6" cy="6" r="4.65" fill="#08718a"/>
+          </pattern>
+          <g id="raute">
+            <rect x="-6" y="-6" width="12" height="12" fill="white"/>
+            <path d="M0 -5.7L5.7 0 0 5.7 -5.7 0Z" fill="#bf1757"/>
+          </g>
+        </defs>
+        <rect width="552" height="156" fill="url(#leer)"/>
+        <g fill="url(#voll)">
+          <path class="bis4" d="M0 0H552V48H276V60H0Z"/>
+          <path class="bis8" d="M0 0H552V72H336V84H0Z"/>
+          <path class="bis24" d="M0 0H552V120H120V132H0Z"/>
+          <path class="bis48" d="M0 0H552V132H300V144H0Z"/>
+        </g>
+        <!-- Die sechs Pakete ohne geänderte Testdatei, nach Dauer einsortiert. -->
+        <use href="#raute" x="246" y="6"/>
+        <use href="#raute" x="282" y="6"/>
+        <use href="#raute" x="426" y="6"/>
+        <use class="ab8" href="#raute" x="498" y="54"/>
+        <use class="ab8" href="#raute" x="438" y="66"/>
+        <use class="ab24" href="#raute" x="102" y="102"/>
+      </svg>
+    </div>
+    <div class="fristen" aria-live="polite" aria-atomic="true">
+      <div class="bis4" id="wert4">
+        <p class="schnell"><strong>34,6&thinsp;%</strong><span>207 von 598 Paketen<br>in unter 4 Stunden</span></p>
+        <p class="zusammen"><strong>34,1&thinsp;%</strong><span>204 von 598 Paketen<br>in dieser Zeit mit Teständerung</span></p>
+        <ul class="legende-zeit">
+          <li class="punkt">204 mit Teständerung</li>
+          <li class="ohne">3 ohne Teständerung</li>
+          <li class="ring">391 ab 4 Stunden</li>
+        </ul>
+      </div>
+      <div class="bis8" id="wert8">
+        <p class="schnell"><strong>50,8&thinsp;%</strong><span>304 von 598 Paketen<br>in unter 8 Stunden</span></p>
+        <p class="zusammen"><strong>50,0&thinsp;%</strong><span>299 von 598 Paketen<br>in dieser Zeit mit Teständerung</span></p>
+        <ul class="legende-zeit">
+          <li class="punkt">299 mit Teständerung</li>
+          <li class="ohne">5 ohne Teständerung</li>
+          <li class="ring">294 ab 8 Stunden</li>
+        </ul>
+      </div>
+      <div class="bis24" id="wert24">
+        <p class="schnell"><strong>78,6&thinsp;%</strong><span>470 von 598 Paketen<br>in unter 24 Stunden</span></p>
+        <p class="zusammen"><strong>77,6&thinsp;%</strong><span>464 von 598 Paketen<br>in dieser Zeit mit Teständerung</span></p>
+        <ul class="legende-zeit">
+          <li class="punkt">464 mit Teständerung</li>
+          <li class="ohne">6 ohne Teständerung</li>
+          <li class="ring">128 ab 24 Stunden</li>
+        </ul>
+      </div>
+      <div class="bis48" id="wert48">
+        <p class="schnell"><strong>88,8&thinsp;%</strong><span>531 von 598 Paketen<br>in unter 48 Stunden</span></p>
+        <p class="zusammen"><strong>87,8&thinsp;%</strong><span>525 von 598 Paketen<br>in dieser Zeit mit Teständerung</span></p>
+        <ul class="legende-zeit">
+          <li class="punkt">525 mit Teständerung</li>
+          <li class="ohne">6 ohne Teständerung</li>
+          <li class="ring">67 ab 48 Stunden</li>
+        </ul>
+      </div>
+    </div>
+    <p class="klein punkthinweis">Jedes Zeichen steht für ein Arbeitspaket. Die kürzesten Zeiten stehen oben links. Beide Prozentangaben beziehen sich auf alle 598 Pakete.</p>
+  </fieldset>
+ </section>
+
  <section class="breite kapitel paar" id="vergleich" aria-labelledby="titel-vergleich">
   <div>
-   <p class="rubrik">Pull Requests im Vergleich</p>
+   <p class="rubrik">Vom Änderungsvorschlag zur Übernahme</p>
    <h2 id="titel-vergleich">Wie lange bleibt eine Änderung offen?</h2>
-   <p class="vorspann">Mit einem Pull Request (PR) schlägt jemand eine Änderung am Projekt vor. Vom Öffnen des PR bis zur Übernahme vergingen im Median <strong>61 Minuten</strong>.</p>
-   <p>Von 1.547 eröffneten Pull Requests gelangten 1.497 in den Hauptzweig. Bei 1.450 davon dauerte das weniger als 24 Stunden.</p>
-   <p class="klein">Der Median lag damit 71 bis 74&nbsp;% unter den beiden externen Vergleichswerten. Diese Messung beginnt später als die <a href="#tempo">Zeit ab Auftrag</a>.</p>
+   <p class="vorspann">Ein Pull Request (PR) ist ein Vorschlag, eine Änderung in die gemeinsame Version zu übernehmen. Bei den <strong>646 PRs mit Anwendungscode</strong> dauerte es vom Öffnen bis zur Übernahme im Median <strong>96 Minuten</strong>.</p>
+   <p>Hier beginnt die Messung erst, wenn der Vorschlag vorliegt. Bei der <a href="#tempo">Zeit ab Arbeitspaket</a> zählt auch die Arbeit vor dem Öffnen des PR.</p>
+   <p class="verfahren">Im Praxisprojekt entwickeln und prüfen in der Regel KI-Modelle verschiedener Anbieter den Code. Nach bestandener Prüfung kann die Übernahme automatisch erfolgen. Welche fachliche Regel gilt, entscheide ich.</p>
    <details class="quellen">
-    <summary>Wie vergleichbar sind die Zahlen?</summary>
-    <p>Die Auswertung vom 26. Dezember 2026 umfasst alle seit dem 15. Oktober in den Hauptzweig übernommenen PRs, auch für Dokumentation und Werkzeuge. Ein PR kann sowohl Anwendungscode als auch mindestens zehn Dateien betreffen.</p>
-    <p>Für den Vergleich zählt jeder übernommene PR einzeln. <a href="https://graphite.com/research/median-time-to-merge-prs" rel="noreferrer">Graphite</a> nennt dafür einen Median von 3,5 Stunden. <a href="https://www.greptile.com/blog/do-larger-prs-get-merged-faster" rel="noreferrer">Greptile</a> berichtet 3,84 Stunden aus rund 100 Organisationen.</p>
-    <p>Die Zeitangaben sind auf volle Minuten gerundet. Der Abstand bezieht sich nur auf die Zeit, in der ein PR offen ist. Daraus lässt sich keine Kostenersparnis ableiten.</p>
+    <summary>Welche Änderungen und Studien zählen mit?</summary>
+    <p>Von 1.547 zwischen dem 15. Oktober und dem 26. Dezember 2026 eröffneten PRs wurden 1.497 in den Hauptzweig übernommen, davon 1.450 in unter 24 Stunden. Über alle 1.497 lag der Median bei 61 Minuten. Darin stecken auch Dokumentation und Werkzeuge.</p>
+    <p>Für die 646 PRs mit Anwendungscode blieb der erste Import außen vor. Die Gruppe ab zehn geänderten Dateien umfasst alle Arten von Änderungen. Beide Gruppen können sich überschneiden.</p>
+    <p><a href="https://graphite.com/research/median-time-to-merge-prs" rel="noreferrer">Graphite</a> nennt 3,5 Stunden pro PR im Median, einschließlich PRs ohne Prüfung. Die Studie misst ab Veröffentlichung. Im Praxisprojekt zählt bereits das Öffnen als Entwurf. Für PRs mit Prüfung allein nennt Graphite in der Zusammenfassung und im Haupttext unterschiedliche Werte. Deshalb zeigt das Diagramm den Gesamtwert.</p>
+    <p><a href="https://www.greptile.com/blog/do-larger-prs-get-merged-faster" rel="noreferrer">Greptile</a> veröffentlichte im Mai 2025 eine Auswertung von rund 24.000 übernommenen PRs aus etwa 100 Entwicklungsorganisationen. Der Median lag bei 3,84 Stunden pro PR. Alle Zeiten im Diagramm sind auf volle Minuten gerundet.</p>
    </details>
   </div>
   <div class="prbild">
    <fieldset class="vergleich">
-    <legend>Zeit vom Öffnen bis zur Übernahme</legend>
+    <legend>Zeit bis zur Übernahme eines PR</legend>
     <input class="sr" id="median" type="radio" name="mass" aria-controls="medianwerte" checked>
     <label for="median">Median</label>
     <input class="sr" id="mittel" type="radio" name="mass" aria-controls="mittelwerte">
     <label for="mittel">Durchschnitt</label>
     <div class="prwerte" aria-live="polite" aria-atomic="true">
      <dl id="medianwerte">
-      <div class="projekt"><dt>Praxisprojekt <small>1.497 PRs</small></dt><dd>1 Std. 01 Min.</dd></div>
-      <div class="anwendung"><dt>Mit Anwendungscode <small>646 PRs</small></dt><dd>1 Std. 36 Min.</dd></div>
+      <div class="anwendung"><dt>Mit Anwendungscode <small>646 PRs</small></dt><dd>96 Min.</dd></div>
+      <div class="projekt"><dt>Gesamtes Projekt <small>1.497 PRs</small></dt><dd>61 Min.</dd></div>
       <div class="groesser"><dt>Ab zehn Dateien <small>467 PRs</small></dt><dd>1 Std. 57 Min.</dd></div>
       <div class="extern graphite"><dt>Graphite <small>Externe Studie</small></dt><dd>3 Std. 30 Min.</dd></div>
       <div class="extern greptile"><dt>Greptile <small>Externe Studie</small></dt><dd>3 Std. 50 Min.</dd></div>
      </dl>
      <dl id="mittelwerte">
-      <div class="projekt"><dt>Praxisprojekt <small>1.497 PRs</small></dt><dd>4 Std. 11 Min.</dd></div>
       <div class="anwendung"><dt>Mit Anwendungscode <small>646 PRs</small></dt><dd>5 Std. 04 Min.</dd></div>
+      <div class="projekt"><dt>Gesamtes Projekt <small>1.497 PRs</small></dt><dd>4 Std. 11 Min.</dd></div>
       <div class="groesser"><dt>Ab zehn Dateien <small>467 PRs</small></dt><dd>6 Std. 00 Min.</dd></div>
       <div class="extern graphite"><dt>Graphite <small>Externe Studie</small></dt><dd>47 Std. 00 Min.</dd></div>
       <div class="extern greptile"><dt>Greptile <small>Externe Studie</small></dt><dd>10 Std. 06 Min.</dd></div>
      </dl>
     </div>
    </fieldset>
-   <p class="klein">Die Studien dienen zur Orientierung. Aufgaben, Teams und Freigabewege unterscheiden sich. Die Skala passt sich jeweils dem längsten Balken an.</p>
+   <p class="klein">Die Studien dienen zur Orientierung. Aufgaben, Teams und Freigabewege unterscheiden sich. Aus den Abständen lässt sich keine Zeit- oder Kostenersparnis ableiten. Die Skala passt sich dem längsten Balken an.</p>
   </div>
  </section>
 
@@ -223,7 +284,7 @@
      </details>
     </div>
    </div>
-   <p class="klein grenze">Beide Werte lassen offen, wie viel Code die Tests abdecken und ob die Anwendung alle fachlichen Anforderungen erfüllt.</p>
+   <p class="klein grenze">Beide Werte lassen offen, wie viel Code die Tests abdecken und ob die Programme alle fachlichen Anforderungen erfüllen.</p>
   </div>
  </section>
 
@@ -232,11 +293,11 @@
     <div>
       <p class="rubrik">Leitstand · Projektumfang</p>
       <h2 id="titel-zahlen">Wie das Projekt gewachsen ist</h2>
-      <p class="vorspann">Am 25. Dezember umfasste das Projekt rund 538.000 nicht leere Zeilen. Die fünf Messpunkte zeigen, wie sich Anwendung, Tests und Dokumentation entwickelt haben.</p>
+      <p class="vorspann">Am 25. Dezember umfasste das Projekt rund 538.000 nicht leere Zeilen. Die fünf Messpunkte zeigen, wie sich Code, Tests und Dokumentation entwickelt haben.</p>
       <p class="schwerpunkt">Die Grafik zählt Zeilen. Wie viel vom Code durch Tests abgedeckt ist, lässt sich daraus nicht ableiten.</p>
       <details>
        <summary>Wie werden die Zeilen gezählt?</summary>
-       <p>Zum Code gehören die Anwendung und ihre Werkzeuge. Testcode und schriftliche Prüfpläne bilden den Prüfbereich. Die übrigen Texte zählen zur Dokumentation.</p>
+       <p>Zum Code gehören beide Programme und ihre Werkzeuge. Testcode und schriftliche Prüfpläne bilden den Prüfbereich. Die übrigen Texte zählen zur Dokumentation.</p>
        <p>Auf 100 Zeilen für Anwendung und Werkzeuge kommen am 25. Dezember rund 190 Zeilen für Tests und Prüfpläne.</p>
        <p>Gezählt werden nicht leere Zeilen in ausgewählten Dateitypen, einschließlich Kommentaren. Bekannte Verzeichnisse für Fremdcode und gekennzeichnete generierte Dateien sind ausgenommen.</p>
       </details>
@@ -327,15 +388,15 @@
    </div>
  </section>
 
- <section class="verantwortung" aria-labelledby="titel-schutz">
+ <section id="verantwortung" class="verantwortung" aria-labelledby="titel-schutz">
    <div class="breite paar">
     <div>
       <p class="rubrik">Meine Verantwortung</p>
-      <h2 id="titel-schutz">Was durfte die KI sehen?</h2>
+      <h2 id="titel-schutz">Wie behielt ich die Kontrolle über die Daten?</h2>
     </div>
     <div>
-      <p>Während der Entwicklung hatte keines der beteiligten KI-Systeme direkten Zugriff auf die Unternehmens-IT. Ich entschied, welche bereinigten Informationen ich für die jeweilige Aufgabe weitergab.</p>
-      <p>Das ist meine Erfahrung in diesem Projekt. Für einen neuen Einsatz müssen die Verantwortlichen die zulässigen Daten und Zugriffe vorab festlegen.</p>
+      <p>Während der Entwicklung hatte keines der beteiligten KI-Systeme direkten Zugriff auf die Unternehmens-IT. Ich prüfte beim Entwurf der Abfragen, welche Angaben ich für die jeweilige Aufgabe brauchte. Bevor ich Informationen an ein Modell weitergab, bereinigte ich sie und prüfte den Inhalt.</p>
+      <p>Für jedes neue Projekt legen die Verantwortlichen vorab fest, welche Daten die Modelle verarbeiten dürfen und wie die Übergabe erfolgen soll.</p>
     </div>
    </div>
  </section>
