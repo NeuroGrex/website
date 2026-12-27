@@ -1,0 +1,105 @@
+/* Gleiche Sprachauswahl im hellen und im dunklen Kopf. */
+.languages {
+  --side: max(24px, 50% - 576px);
+  --top: 73px;
+  flex: none;
+  grid-area: 1 / 3;
+}
+.breite .languages { --side: max(6.65%, 50% - 624px); }
+.globe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 11px;
+  min-height: 44px;
+  border: 1px solid #769daa;
+  border-radius: 6px;
+  font: 600 14px/1.2 Inter, system-ui, sans-serif;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.globe:hover, .globe:focus-visible { background: #fff7; border-color: currentColor; }
+.dunkel .globe:hover, .dunkel .globe:focus-visible { background: #ffffff19; }
+.globe:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.globe:has(+ :popover-open) .chevron { transform: rotate(180deg); }
+
+/* Natives Popover mit Escape, Schließen per Außentipp und Fokus-Rückgabe. */
+#locales {
+  position: absolute;
+  inset: var(--top) var(--side) auto auto;
+  margin: 0;
+  padding: 6px;
+  width: min(212px, 90vw);
+  max-height: calc(100dvh - var(--top) - 8px);
+  overflow: auto;
+  color: #062633;
+  background: #fff;
+  border: 1px solid #bdd4dc;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px #011b2730;
+}
+#locales a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  min-height: 46px;
+  font: 500 15px/1.35 Inter, system-ui, sans-serif;
+  color: inherit;
+  border-radius: 5px;
+  text-decoration: none;
+}
+#locales a span { width: 1.65em; color: #376072; font-size: 13px; font-weight: 600; }
+#locales a:hover { background: #edf6f9; text-decoration: underline; text-underline-offset: 4px; }
+#locales a:focus-visible { outline: 3px solid #a6134d; outline-offset: -2px; }
+#locales a[aria-current] { background: #dff1f7; font-weight: 600; }
+#locales a[aria-current]::after {
+  content: "";
+  margin-left: auto;
+  width: 6px;
+  height: 12px;
+  border: solid #aa114c;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.kopf .compact-only { display: none; }
+
+@media (max-width: 1260px) {
+  .breite .languages { --top: 61px; margin-inline: 16px 90px; }
+}
+@media (max-width: 1020px) {
+  .wrap .languages { --top: 62px; }
+  .praxislink + .languages { margin-inline: 16px 86px; }
+}
+@media (max-width: 560px) {
+  .kopf .praxislink, .kopf .rahmen { display: none; }
+  .kopf .compact-only { display: flex; }
+  .breite .languages, .praxislink + .languages { margin-inline: 6px 78px; }
+  .globe { padding-inline: 9px; gap: 6px; }
+}
+@media (max-width: 376px) {
+  .breite .languages, .praxislink + .languages { margin-inline: 3px 67px; }
+  .globe { padding-inline: 7px; font-size: 13px; }
+  .globe .chevron { display: none; }
+}
+
+/* Ältere Browser ohne Popover zeigen direkt die vier Links. */
+@supports not selector(:popover-open) {
+  .kopf { display: flex; flex-wrap: wrap; position: relative; }
+  .kopf .praxislink, .kopf .rahmen, .globe { display: none; }
+  .kopf .compact-only { display: flex; }
+  .kopf .languages, .kopf .menue { width: 100%; margin: 0; }
+  #locales {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-height: none;
+    padding: 0;
+    box-shadow: none;
+  }
+  #locales a { padding-inline: 8px; }
+  #locales a span { display: none; }
+}
