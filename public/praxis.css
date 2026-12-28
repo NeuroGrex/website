@@ -184,6 +184,7 @@ table+p{margin-top:17px}
 .bilanz a{display:block;position:relative;padding-right:24px;text-decoration:none}
 .bilanz svg{color:var(--cyan);position:absolute;top:.2em;right:0;font-size:24px}
 .bilanz strong{display:block;font:600 clamp(37px,3.55vw,53px)/1.08 var(--display);letter-spacing:-.04em}
+.bilanz strong small{font:500 .48em var(--body);letter-spacing:normal}
 .bilanz span{display:block;font-size:clamp(15px,1.15vw,17px);margin-top:7px;line-height:1.4;color:#c4e7ef}
 .bilanz a:hover span{text-decoration:underline}
 .bilanz a:hover svg{color:var(--pink)}
