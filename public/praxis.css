@@ -459,15 +459,22 @@ table+p{margin-top:17px}
   .punktbild svg{forced-color-adjust:none;background:white}
 }
 
-#leitstand .kunst {
-  margin-top: 20px; padding: 12px 17px 12px 6px; border-radius: 6px;
-  display: flex; align-items: center; gap: 16px;
-  background: radial-gradient(ellipse at 14% 50%, #164048, transparent 55%), #061418;
-  color: #f3ce93; font-size: 15px; font-weight: 500; text-decoration: none; line-height: 1.35;
+#leitstand .galerie {
+  margin-top: 24px; border-radius: 6px; background: #061418; display: grid; gap: 0;
 }
-#leitstand .kunst img { width: min(30%,120px); height: auto }
-#leitstand .kunst strong {
-  display: block; color: #fff7ec; letter-spacing: -.035em;
-  font: 400 clamp(25px,2.4vw,36px)/1.05 Georgia,serif; margin: 0 0 8px;
+#leitstand .galerie a {
+  display: flex; align-items: center; gap: 16px; padding: 9px 16px;
+  color: #fff7ec; line-height: 1.2; text-decoration: none;
+  background: radial-gradient(ellipse at 12% 50%, #163b43, transparent 55%);
 }
-#leitstand .kunst:hover > span { text-decoration: underline; text-underline-offset: .22em }
+#leitstand .galerie a + a { border-top: 1px solid #264145 }
+#leitstand .galerie img { width: min(23%,92px); height: auto }
+#leitstand .galerie strong { font: 400 clamp(22px,2.1vw,30px)/1.05 Georgia,serif; letter-spacing: -.03em }
+#leitstand .galerie small { display: none }
+#leitstand .galerie .oeffnen { font-size: 0; color: #f3ce93; margin-left: auto }
+#leitstand .galerie .oeffnen span { font-size: 21px }
+#leitstand .galerie a:hover strong { text-decoration: underline; text-underline-offset: .22em }
+@media (max-width: 400px) {
+  #leitstand .galerie a { gap: 9px; padding-inline: 8px }
+  #leitstand .galerie strong { font-size: 20px }
+}

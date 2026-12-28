@@ -9,11 +9,13 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote
 
+from sculptures import records
+
 SOURCE = Path(__file__).resolve().parent
 PUBLIC = SOURCE.parent / "public"
 SITE = "https://neurogrex.de"
 NAMES = {"en": "English", "de": "Deutsch", "nl": "Nederlands", "fr": "Français"}
-PAGES = ("index", "praxis", "rose", "impressum", "datenschutz", "404")
+PAGES = ("index", "praxis", "rose", "sculptures", "impressum", "datenschutz", "404")
 
 
 def url(lang, page):
@@ -73,17 +75,37 @@ def sculpture():
     return data, days
 
 
-def integrity():
-    digest = hashlib.sha256((PUBLIC / "rose.js").read_bytes()).digest()
+def integrity(name):
+    digest = hashlib.sha256((PUBLIC / name).read_bytes()).digest()
     return "sha256-" + base64.b64encode(digest).decode("ascii")
+
+
+def size_table(lang, classes):
+    rows = []
+    thousands = {"de": "1.000", "en": "1,000", "nl": "1.000", "fr": "1 000"}
+    for label, (repeated, total) in zip(("0–49", "50–249", "250–999", "≥ " + thousands[lang]), classes):
+        pct = f"{100 * repeated / total:.1f}" if total else "–"
+        if lang != "en":
+            pct = pct.replace(".", ",")
+        pct += " %" if lang in ("fr", "de") else "%"
+        rows.append(
+            f'          <tr><th scope="row">{label}</th><td>{repeated} / {total}</td>'
+            f'<td><meter aria-hidden="true" min="0" max="{max(1, total)}" value="{repeated}"></meter>'
+            f'{pct}</td></tr>'
+        )
+    return "\n".join(rows)
 
 
 def render():
     pages = {name: template(name) for name in PAGES}
     data, days = sculpture()
-    script_hash = integrity()
+    shapes = records(data["merges"])
+    classes = shapes.pop("classes")
+    hashes = {"art_hash": integrity("rose.js"), "sculptures_hash": integrity("sculptures.js")}
+    viewer = {key: template("viewer-" + key) for key in ("tools", "time")}
+    gallery = template("gallery")
     headers = Template((SOURCE / "headers.txt").read_text(encoding="utf-8"))
-    yield PUBLIC / "_headers", headers.substitute(art_hash=script_hash)
+    yield PUBLIC / "_headers", headers.substitute(hashes)
     required = None
     for lang in NAMES:
         catalog = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))
@@ -99,17 +121,24 @@ def render():
         fields["day_prefix"] = f"<small>{prefix}</small>" if prefix else ""
         fields.update(lang=lang, home_url=url(lang, "index"), mail_subject=quote(catalog["subject"]))
         separator = {"de": ".", "nl": ".", "en": ",", "fr": "\u202f"}[lang]
+        fields.update(hashes)
+        fields["comparison"] = size_table(lang, classes)
+        for key, value in shapes.items():
+            fields[key] = f"{value:,}".replace(",", separator) if isinstance(value, int) else value
         fields.update(
-            art_hash=script_hash, art_start=data["start"], art_end=data["end"],
+            art_start=data["start"], art_end=data["end"],
             art_merges=" ".join(map(str, data["merges"])),
             art_decisions=" ".join(map(str, data["decisions"])),
-            art_petals=" ".join(",".join(map(str, group)) for group in data["petals"]),
+            art_petal_data=" ".join(",".join(map(str, group)) for group in data["petals"]),
             art_days=days, art_bins=days + 1,
             art_total=f'{sum(data["merges"]):,}'.replace(",", separator),
             art_total_decisions=f'{sum(data["decisions"]):,}'.replace(",", separator),
         )
-        for name in ("praxis", "rose", "impressum", "datenschutz"):
+        for key, part in viewer.items():
+            fields[f"viewer_{key}"] = part.substitute(fields).rstrip()
+        for name in ("praxis", "rose", "sculptures", "impressum", "datenschutz"):
             fields[f"{name}_url"] = url(lang, name)
+        fields["gallery_links"] = gallery.substitute(fields).rstrip()
         for name, page in pages.items():
             original = ""
             if lang != "de" and name in ("impressum", "datenschutz"):

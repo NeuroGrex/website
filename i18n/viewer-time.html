@@ -1,0 +1,25 @@
+    <section class="timeline interactive" aria-label="$art_history">
+      <button type="button" id="play" title="$art_play" aria-label="$art_play" data-pause="$art_pause">
+        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
+          <path class="start" d="M7 4.5a1 1 0 0 1 1.53-.84l12 7.5a1 1 0 0 1 0 1.68l-12 7.5A1 1 0 0 1 7 19.5Z"/>
+          <path class="stop" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+      </button>
+      <div class="moment">
+        <span>$art_day <b id="day">$art_days</b> / $art_days</span>
+        <time id="date" datetime="$art_end">$art_end_label</time>
+      </div>
+      <div class="stepper">
+        <button type="button" id="prev" title="$art_prev" aria-label="$art_prev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <button type="button" id="next" title="$art_next" aria-label="$art_next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="scrub">
+        <svg id="activity" viewBox="0 0 $art_bins 32" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <input id="history" type="range" min="0" max="$art_days" step="1" value="$art_days" aria-label="$art_history">
+        <div class="ends" aria-hidden="true"><span>$art_first</span><span>$art_last</span></div>
+      </div>
+    </section>
