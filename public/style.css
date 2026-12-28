@@ -159,3 +159,26 @@ section .motto{padding-block:clamp(72px,10vw,128px);font:500 clamp(34px,6.6vw,84
   .menue summary,.praxislink{font-size:13px;gap:5px}
   .kopf .marke{font-size:19px;gap:6px}
 }
+
+/* Die Vorschau ist ein Standbild. Erst die Skulpturseite lädt den Renderer. */
+.einblick a.kunst {
+  display: grid; grid-template-columns: 19% 1fr auto; align-items: center;
+  gap: 24px; width: 100%; margin-bottom: clamp(32px,5vw,70px);
+  padding: 8px 4% 8px 2%; text-decoration: none; border-radius: 6px;
+  color: #fff7ec; background: radial-gradient(ellipse at 12% 50%, #164048, transparent 46%), #061418;
+}
+.kunst img { width: 100%; max-height: 174px; object-fit: contain }
+.kunst .werk { display: grid; gap: 8px; line-height: 1.4; font-size: 16px; color: #d3e2e1 }
+.kunst strong { font: 400 clamp(29px,3vw,42px)/1.08 Georgia,serif; letter-spacing: -.035em; color: #fff7ec }
+.kunst .oeffnen { color: #f3ce93; display: inline-flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 500 }
+.kunst:hover .oeffnen { text-decoration: underline }
+@media (max-width: 860px) {
+  .einblick a.kunst { grid-template-columns: min(28%,165px) 1fr; gap: 12px 20px; padding: 20px 4% }
+  .kunst img { grid-row: span 2; height: auto }
+  .kunst .werk { align-self: end; font-size: 15px }
+  .kunst .oeffnen { align-self: start; font-size: 14px }
+}
+@media (max-width: 530px) {
+  .einblick a.kunst { grid-template-columns: 1fr; text-align: center; justify-items: center; padding-bottom: 26px; gap: 13px }
+  .kunst img { width: 180px; grid-row: auto }
+}

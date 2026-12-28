@@ -458,3 +458,16 @@ table+p{margin-top:17px}
   input:checked+label{outline:2px solid Highlight;outline-offset:-3px}
   .punktbild svg{forced-color-adjust:none;background:white}
 }
+
+#leitstand .kunst {
+  margin-top: 20px; padding: 12px 17px 12px 6px; border-radius: 6px;
+  display: flex; align-items: center; gap: 16px;
+  background: radial-gradient(ellipse at 14% 50%, #164048, transparent 55%), #061418;
+  color: #f3ce93; font-size: 15px; font-weight: 500; text-decoration: none; line-height: 1.35;
+}
+#leitstand .kunst img { width: min(30%,120px); height: auto }
+#leitstand .kunst strong {
+  display: block; color: #fff7ec; letter-spacing: -.035em;
+  font: 400 clamp(25px,2.4vw,36px)/1.05 Georgia,serif; margin: 0 0 8px;
+}
+#leitstand .kunst:hover > span { text-decoration: underline; text-underline-offset: .22em }
