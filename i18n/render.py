@@ -57,6 +57,9 @@ def render():
         if any(not value.strip() for value in catalog.values()):
             raise ValueError(f"{lang}: Leerer Text")
         fields = {k: escape(v, quote=True) for k, v in catalog.items()}
+        # Die Überschrift erlaubt Text vor dem Prozentwert. Im Diagramm steht nur der Wert.
+        prefix, _, fields["day_label"] = fields["day_label"].rpartition("{day_share}")
+        fields["day_prefix"] = f"<small>{prefix}</small>" if prefix else ""
         fields.update(lang=lang, home_url=url(lang, "index"), mail_subject=quote(catalog["subject"]))
         for name in ("praxis", "impressum", "datenschutz"):
             fields[f"{name}_url"] = url(lang, name)

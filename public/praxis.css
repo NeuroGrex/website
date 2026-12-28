@@ -90,22 +90,25 @@ details>p:last-child{padding-bottom:22px}
 .wann{display:flex;gap:9px;align-items:center}
 .wann:before{content:'';display:inline-block;width:11px;height:11px;flex:none;box-shadow:0 0 0 1px #63828d;border-radius:50%}
 .steuern:checked+label .wann:before{box-shadow:0 0 0 1px var(--ink),inset 0 0 0 2px #e2f3f8;background:var(--ink)}
-/* Balkenlängen für die fünf gerundeten Bestände, bezogen auf den größten. */
-#z0+label .ton0{width:0.928%}
-#z0+label .ton1{width:2.226%}
-#z0+label .ton2{width:0.742%}
-#z1+label .ton0{width:22.078%}
-#z1+label .ton1{width:12.430%}
-#z1+label .ton2{width:5.751%}
-#z2+label .ton0{width:37.662%}
-#z2+label .ton1{width:20.779%}
-#z2+label .ton2{width:9.091%}
-#z3+label .ton0{width:45.083%}
-#z3+label .ton1{width:23.191%}
-#z3+label .ton2{width:10.019%}
-#z4+label .ton0{width:57.885%}
-#z4+label .ton1{width:30.612%}
-#z4+label .ton2{width:11.503%}
+/* Balkenlängen für die sechs gerundeten Bestände, bezogen auf den größten. */
+#z0+label .ton0{width:0.906%}
+#z0+label .ton1{width:2.174%}
+#z0+label .ton2{width:0.725%}
+#z1+label .ton0{width:21.558%}
+#z1+label .ton1{width:12.138%}
+#z1+label .ton2{width:5.616%}
+#z2+label .ton0{width:36.775%}
+#z2+label .ton1{width:20.290%}
+#z2+label .ton2{width:8.877%}
+#z3+label .ton0{width:44.022%}
+#z3+label .ton1{width:22.645%}
+#z3+label .ton2{width:9.783%}
+#z4+label .ton0{width:56.522%}
+#z4+label .ton1{width:29.891%}
+#z4+label .ton2{width:11.232%}
+#z5+label .ton0{width:57.790%}
+#z5+label .ton1{width:30.616%}
+#z5+label .ton2{width:11.594%}
 .balkenfeld{display:flex;height:20px;align-items:stretch}
 .ton0{background:#e02568}
 .ton1{background:#08617a}
@@ -117,6 +120,7 @@ details>p:last-child{padding-bottom:22px}
 #z2:checked~.auswahl #p2{display:block}
 #z3:checked~.auswahl #p3{display:block}
 #z4:checked~.auswahl #p4{display:block}
+#z5:checked~.auswahl #p5{display:block}
 .datum{font:500 clamp(14px,1.08vw,16px)/1.3 var(--body);letter-spacing:-.013em;margin:28px 0 15px}
 .aufteilung dl{display:flex;justify-content:space-between;gap:10px}
 .aufteilung dt{display:flex;align-items:baseline;gap:6px;line-height:1.4;font-size:clamp(13px,1vw,15px);font-weight:500}
@@ -184,6 +188,7 @@ table+p{margin-top:17px}
 .bilanz a{display:block;position:relative;padding-right:24px;text-decoration:none}
 .bilanz svg{color:var(--cyan);position:absolute;top:.2em;right:0;font-size:24px}
 .bilanz strong{display:block;font:600 clamp(37px,3.55vw,53px)/1.08 var(--display);letter-spacing:-.04em}
+.bilanz strong small{font:500 .48em var(--body);letter-spacing:normal}
 .bilanz span{display:block;font-size:clamp(15px,1.15vw,17px);margin-top:7px;line-height:1.4;color:#c4e7ef}
 .bilanz a:hover span{text-decoration:underline}
 .bilanz a:hover svg{color:var(--pink)}
@@ -237,14 +242,14 @@ table+p{margin-top:17px}
 #vergleich a{color:var(--teal);font-weight:600}
 .extern{--farbe:#65828c}
 .graphite{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}
-#medianwerte .projekt{--laenge:26.28%}
-#medianwerte .anwendung{--laenge:41.55%}
-#medianwerte .groesser{--laenge:50.73%}
+#medianwerte .projekt{--laenge:26.21%}
+#medianwerte .anwendung{--laenge:41.49%}
+#medianwerte .groesser{--laenge:50.67%}
 #medianwerte .graphite{--laenge:91.15%}
 #medianwerte .greptile{--laenge:100%}
-#mittelwerte .projekt{--laenge:8.91%}
-#mittelwerte .anwendung{--laenge:10.79%}
-#mittelwerte .groesser{--laenge:12.77%}
+#mittelwerte .projekt{--laenge:8.85%}
+#mittelwerte .anwendung{--laenge:10.68%}
+#mittelwerte .groesser{--laenge:12.64%}
 #mittelwerte .graphite{--laenge:100%}
 #mittelwerte .greptile{--laenge:21.49%}
 .prbild>p{margin-top:5px}
