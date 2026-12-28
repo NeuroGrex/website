@@ -65,7 +65,7 @@ $languages
   </div>
   <ul class="breite bilanz" aria-label="$metrics">
     <li><a href="#vergleich"><strong>$merged_count</strong><span>$merged_label</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li><a href="#frage"><strong>718</strong><span>$decision_label</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li><a href="#frage"><strong>726</strong><span>$decision_label</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
     <li><a href="#tempo"><strong>$day_prefix$day_share</strong><span>$day_label</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
   </ul>
  </section>
@@ -129,8 +129,8 @@ $languages
    <p class="vorspann">$time_before <strong>$time_count</strong> $time_after</p>
    <p>$time_sample</p>
    <dl class="dauer">
-    <div><dt>$median</dt><dd>7 <span>$hours</span> 26 <span>$minutes</span></dd></div>
-    <div><dt>$mean</dt><dd>19 <span>$hours</span> 02 <span>$minutes</span></dd></div>
+    <div><dt>$median</dt><dd>7 <span>$hours</span> 22 <span>$minutes</span></dd></div>
+    <div><dt>$mean</dt><dd>18 <span>$hours</span> 52 <span>$minutes</span></dd></div>
    </dl>
    <p class="klein">$time_scope</p>
    <details class="messung">
@@ -153,7 +153,7 @@ $languages
       <input class="sr" id="t48" type="radio" name="frist" aria-controls="wert48">
       <label for="t48"><span class="sr">$under </span>$limit48</label>
       <div class="punktbild">
-        <svg viewBox="0 0 552 156" width="552" height="156" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 528 168" width="528" height="168" aria-hidden="true" focusable="false">
           <defs>
             <pattern id="leer" width="12" height="12" patternUnits="userSpaceOnUse">
               <circle cx="6" cy="6" r="3.8" fill="none" stroke="#698a96" stroke-width="1.25"/>
@@ -166,20 +166,20 @@ $languages
               <path d="M0 -5.7L5.7 0 0 5.7 -5.7 0Z" fill="#bf1757"/>
             </g>
           </defs>
-          <rect width="552" height="156" fill="url(#leer)"/>
+          <path d="M0 0H528V156H492V168H0Z" fill="url(#leer)"/>
           <g fill="url(#voll)">
-            <path class="bis4" d="M0 0H552V48H276V60H0Z"/>
-            <path class="bis8" d="M0 0H552V72H336V84H0Z"/>
-            <path class="bis24" d="M0 0H552V120H120V132H0Z"/>
-            <path class="bis48" d="M0 0H552V132H300V144H0Z"/>
+            <path class="bis4" d="M0 0H528V48H468V60H0Z"/>
+            <path class="bis8" d="M0 0H528V84H96V96H0Z"/>
+            <path class="bis24" d="M0 0H528V120H516V132H0Z"/>
+            <path class="bis48" d="M0 0H528V144H192V156H0Z"/>
           </g>
           <!-- Six work items without changes to test files, ordered by elapsed time. -->
-          <use href="#raute" x="246" y="6"/>
-          <use href="#raute" x="282" y="6"/>
-          <use href="#raute" x="426" y="6"/>
-          <use class="ab8" href="#raute" x="498" y="54"/>
-          <use class="ab8" href="#raute" x="438" y="66"/>
-          <use class="ab24" href="#raute" x="102" y="102"/>
+          <use href="#raute" x="258" y="6"/>
+          <use href="#raute" x="294" y="6"/>
+          <use href="#raute" x="438" y="6"/>
+          <use class="ab8" href="#raute" x="174" y="66"/>
+          <use class="ab8" href="#raute" x="162" y="78"/>
+          <use class="ab24" href="#raute" x="450" y="102"/>
         </svg>
       </div>
       <div class="fristen" aria-live="polite" aria-atomic="true">
@@ -337,11 +337,17 @@ $languages
           <span class="balkenfeld" aria-hidden="true"><span class="ton0"></span><span class="ton1"></span><span class="ton2"></span></span>
           <span class="summe">$total_dec18<span class="sr"> $lines</span></span>
         </label>
-        <input class="steuern sr" type="radio" name="zeitpunkt" id="z4" checked aria-controls="p4">
+        <input class="steuern sr" type="radio" name="zeitpunkt" id="z4" aria-controls="p4">
         <label for="z4" class="balken">
           <span class="wann">$date_dec25</span>
           <span class="balkenfeld" aria-hidden="true"><span class="ton0"></span><span class="ton1"></span><span class="ton2"></span></span>
           <span class="summe">$total_dec25<span class="sr"> $lines</span></span>
+        </label>
+        <input class="steuern sr" type="radio" name="zeitpunkt" id="z5" checked aria-controls="p5">
+        <label for="z5" class="balken">
+          <span class="wann">$date_dec28</span>
+          <span class="balkenfeld" aria-hidden="true"><span class="ton0"></span><span class="ton1"></span><span class="ton2"></span></span>
+          <span class="summe">$total_dec28<span class="sr"> $lines</span></span>
         </label>
         <div class="auswahl" aria-live="polite" aria-atomic="true">
           <div class="aufteilung" id="p0">
@@ -386,6 +392,15 @@ $languages
               <div><dt><i class="ton0"></i>$tests</dt><dd>$tests_dec25</dd></div>
               <div><dt><i class="ton1"></i>$code</dt><dd>$code_dec25</dd></div>
               <div><dt><i class="ton2"></i>$docs</dt><dd>$docs_dec25</dd></div>
+            </dl>
+            <p class="klein anteil">$share_before <strong>$share_december</strong> $share_after</p>
+          </div>
+          <div class="aufteilung" id="p5">
+            <p class="datum">$at_dec28</p>
+            <dl>
+              <div><dt><i class="ton0"></i>$tests</dt><dd>$tests_dec28</dd></div>
+              <div><dt><i class="ton1"></i>$code</dt><dd>$code_dec28</dd></div>
+              <div><dt><i class="ton2"></i>$docs</dt><dd>$docs_dec28</dd></div>
             </dl>
             <p class="klein anteil">$share_before <strong>$share_december</strong> $share_after</p>
           </div>
