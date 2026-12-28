@@ -11,6 +11,7 @@ html{scroll-padding-top:12px}
 body{margin:0;color:var(--ink);background:#fff;font:normal clamp(17px,1.28vw,19px)/1.57 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,dl,ol,ul,dd,fieldset,legend{margin:0;padding:0}
 fieldset{border:0;min-inline-size:0}
+legend{width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 h1,h2,h3,.marke,.summe,.wahl b,.datum,.aufteilung dd,.demo legend,.daten span{font-family:var(--display);line-height:1.04;font-weight:500;letter-spacing:-.043em;text-wrap:balance}
 p,h2,h3{text-wrap:pretty}
 h2{font-size:clamp(43px,4vw,63px)}
@@ -43,6 +44,7 @@ p.klein,details p,.zeit legend,table,.agenda dl{font-size:clamp(14px,1.08vw,16px
 .kopf{min-height:84px;border-bottom:1px solid #385764}
 .abschnitte{margin-left:auto;margin-right:clamp(20px,2.4vw,36px)}
 .menue{display:none}
+.direkt{display:flex;align-items:center;gap:20px}
 .marke{gap:11px;font-size:clamp(24px,2vw,29px);font-weight:600}
 .kopf svg,.knopf svg,.link svg{display:block}
 .marke svg{width:1.11em;height:auto}
@@ -78,7 +80,7 @@ details p+p{margin-top:12px}
 details>p:last-child{padding-bottom:22px}
 
 .grafik{padding-top:2px}
-.zeit legend{font-weight:600;display:flex;justify-content:space-between;width:100%;margin-bottom:12px}
+.zeit legend{font-weight:600;display:flex;justify-content:space-between;margin-bottom:12px}
 .zeit legend span{color:var(--sub);font-weight:400}
 .zeit{font-variant-numeric:tabular-nums}
 .balken{display:grid;grid-template-columns:4.7em 1fr 5.3em;gap:11px;padding:13px 10px 13px 9px;min-height:48px;align-items:center;border-bottom:1px solid #d5e5e9;font-size:clamp(14px,1.16vw,17px);cursor:pointer}
@@ -172,7 +174,8 @@ table+p{margin-top:17px}
 .agenda+.knopf{margin-top:29px}
 .mail{overflow-wrap:anywhere;max-width:100%}
 .fuss{padding:26px 0 33px;border-top:1px solid var(--line);font-size:14px}
-.fuss nav{font-size:inherit;font-weight:400}
+.fuss nav{font-size:inherit;font-weight:400;flex-wrap:wrap;row-gap:0}
+.fuss nav a{white-space:nowrap}
 .fuss p{font-weight:600}
 .fuss p span{font-weight:400;margin-left:16px;color:#afd1db}
 
@@ -189,8 +192,8 @@ table+p{margin-top:17px}
 .dauer dt{font-size:.87em;color:var(--sub)}
 .dauer dd{font:600 clamp(28px,2.7vw,41px)/1.25 var(--display);letter-spacing:-.04em;white-space:nowrap;margin-top:3px}
 .dauer dd span{font-size:.6em;letter-spacing:-.025em}
-.zeitfeld,.vergleich{display:grid;gap:7px}
-.zeitfeld{grid-template-columns:repeat(4,1fr)}
+.optionen{display:grid;gap:7px}
+.zeitfeld .optionen{grid-template-columns:repeat(4,1fr)}
 .zeitfeld legend,.vergleich legend{font:500 clamp(21px,1.9vw,29px)/1.15 var(--display);letter-spacing:-.035em;margin-bottom:20px}
 .zeitfeld label,.vergleich label{font:500 clamp(14px,1.09vw,16px)/1.3 var(--body);display:flex;align-items:center;justify-content:center;text-align:center;min-height:45px;padding:8px 3px;border:1px solid #7999a2;border-radius:4px;cursor:pointer}
 .zeitfeld label:hover,.vergleich label:hover{background:#d9f3fb}
@@ -218,7 +221,7 @@ table+p{margin-top:17px}
 .quellen a{font-weight:600;color:var(--teal)}
 
 /* Ein gemeinsamer Maßstab pro Zeitmaß. Bezugswert ist der längste Balken. */
-.vergleich{grid-template-columns:repeat(2,1fr)}
+.vergleich .optionen{grid-template-columns:repeat(2,1fr)}
 .prwerte{margin-top:14px}
 .prwerte dl{display:none}
 #median:checked~.prwerte #medianwerte,#mittel:checked~.prwerte #mittelwerte{display:block}
@@ -273,12 +276,12 @@ table+p{margin-top:17px}
 }
 
 /* Das mobile Menü bleibt im Seitenfluss, damit es keine Sprungziele verdeckt. */
-@media(max-width:1020px){
-  .kopf{position:relative;display:grid;grid-template-columns:1fr auto;min-height:0}
+@media(max-width:1260px){
+  .kopf{position:relative;display:grid;grid-template-columns:1fr auto auto;min-height:0}
   .abschnitte{display:none}
   .direkt{display:contents}
   .kopf .marke{justify-self:start;min-height:68px}
-  .rahmen{grid-row:1;grid-column:2;margin-right:97px;font-size:15px;padding:8px 13px;gap:12px}
+  .rahmen{grid-row:1;grid-column:2;font-size:15px;padding:8px 13px;gap:12px}
   .menue{display:block;grid-column:1/-1;margin:0;border:0}
   .menue summary{position:absolute;right:0;top:12px;min-height:44px;padding:0 2px;gap:9px;font-size:15px}
   .menue nav{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:8px 0 16px;border-top:1px solid #385764}
@@ -313,7 +316,7 @@ table+p{margin-top:17px}
 
 @media(max-width:730px){
   .breite{width:87.8%}
-  .rahmen{font-size:14px;margin-right:88px}
+  .rahmen{font-size:14px}
   .menue summary{font-size:14px}
   .anfang{grid-template-columns:1fr;padding-block:24px 23px;justify-items:center}
   .anfang .textblock{display:contents}
@@ -347,7 +350,7 @@ table+p{margin-top:17px}
   .zeitfeld legend,.vergleich legend{font-size:23px}
   .testzahl{font-size:clamp(52px,12.7vw,74px)}
   .fuss{padding:25px 0 35px}
-  .fuss nav{gap:20px}
+  .fuss nav{column-gap:20px}
 }
 
 @media(max-width:535px){
@@ -373,11 +376,11 @@ table+p{margin-top:17px}
   .legende{font-size:15px}
   p.hinweis{font-size:13px}
   .demo legend{font-size:26px}
-  .rahmen{font-size:13px;margin-right:81px}
+  .rahmen{font-size:13px}
   .marke{font-size:23px;gap:8px}
   .fuss{font-size:13px}
   .fuss p span{margin-left:8px}
-  .fuss nav{gap:17px}
+  .fuss nav{column-gap:17px}
 }
 
 @media(max-width:417px){
@@ -404,8 +407,8 @@ table+p{margin-top:17px}
   .menue summary{font-size:13px;gap:5px}
   .menue nav a{font-size:14px}
   .zeitfeld label{font-size:13px}
-  .zeitfeld{gap:4px}
-  .rahmen{padding:9px 10px;gap:7px;margin-right:70px}
+  .zeitfeld .optionen{gap:4px}
+  .rahmen{padding:9px 10px;gap:7px}
   .rubrik{font-size:12px}
   .anfang{padding-top:21px}
   .marke{font-size:21px}
@@ -417,19 +420,19 @@ table+p{margin-top:17px}
   .wahl{min-height:105px}
   table{font-size:12px}
   .fuss p span{display:block;margin:4px 0 0}
-  .fuss nav{gap:13px}
+  .fuss nav{column-gap:13px}
 }
 
 @media(max-width:340px){
   .demo label{font-size:14px}
-  .rahmen{padding-inline:7px;margin-right:64px}
+  .rahmen{padding-inline:7px}
   .kopf .marke{font-size:19px;gap:6px}
   .aktion{gap:8px}
   .aktion .knopf{padding-inline:10px}
   .aktion .link{font-size:12px}
   .mail{font-size:14px;padding-inline:15px;gap:10px}
   .daten li:nth-child(2){flex:1.26}
-  .fuss nav{gap:10px}
+  .fuss nav{column-gap:10px}
 }
 
 @media(max-width:730px) and (max-height:680px){

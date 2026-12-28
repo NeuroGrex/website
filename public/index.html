@@ -1,80 +1,104 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroGrex – Softwareentwicklung mit einem KI-Schwarm</title>
-<meta name="description" content="Wie ein Fachanwender mit NeuroGrex zwei Programme entwickelt hat. Mehrere KI-Modelle setzen Regeln um und prüfen Grenzfälle. Der Fachbereich entscheidet.">
-<link rel="canonical" href="https://neurogrex.de/">
+<title>NeuroGrex – Software development with a swarm of AI models</title>
+<meta name="description" content="One domain expert built two applications with NeuroGrex. AI models implement the rules and check edge cases. The team that knows the work makes the decisions.">
 <meta name="theme-color" content="#dff1f7">
+<link rel="canonical" href="https://neurogrex.de/">
+<link rel="alternate" hreflang="en" href="https://neurogrex.de/">
+<link rel="alternate" hreflang="de" href="https://neurogrex.de/de/">
+<link rel="alternate" hreflang="nl" href="https://neurogrex.de/nl/">
+<link rel="alternate" hreflang="fr" href="https://neurogrex.de/fr/">
+<link rel="alternate" hreflang="x-default" href="https://neurogrex.de/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/languages.css">
 </head>
 <body>
-<a class="skip" href="#inhalt">Zum Inhalt</a>
+<a class="skip" href="#inhalt">Skip to content</a>
 
 <header class="wrap kopf">
-  <a class="marke" href="/"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
-  <nav class="abschnitte" aria-label="Hauptnavigation">
-    <a href="/praxis">Praxis</a>
-    <a href="#daten">Datenzugriff</a>
-    <a href="#ablauf">Ablauf</a>
-    <a href="#kontrolle">Kontrolle</a>
-    <a href="#einfuehrung">Einführung</a>
-    <a href="#kontakt">Kontakt</a>
+  <a aria-label="NeuroGrex home" class="marke" href="/"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
+  <nav class="abschnitte" aria-label="Main navigation">
+    <a href="/praxis">Case study</a>
+    <a href="#daten">Data access</a>
+    <a href="#ablauf">Process</a>
+    <a href="#kontrolle">Oversight</a>
+    <a href="#einfuehrung">Rollout</a>
+    <a href="#kontakt">Contact</a>
   </nav>
-  <a class="praxislink" href="/praxis">Praxis</a>
+  <a class="praxislink" href="/praxis">Case study</a>
+  <nav class="languages" aria-label="Choose language">
+    <button type="button" class="globe" popovertarget="locales" aria-label="EN · Choose language (English)" title="Choose language">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.75"/>
+        <ellipse cx="12" cy="12" rx="4.25" ry="9.75"/>
+        <path d="M2.25 12h19.5"/>
+      </svg>
+      <span>EN</span>
+      <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    </button>
+    <div id="locales" popover>
+      <a lang="en" hreflang="en" href="/" aria-current="true"><span aria-hidden="true">EN</span>English</a>
+      <a lang="de" hreflang="de" href="/de/"><span aria-hidden="true">DE</span>Deutsch</a>
+      <a lang="nl" hreflang="nl" href="/nl/"><span aria-hidden="true">NL</span>Nederlands</a>
+      <a lang="fr" hreflang="fr" href="/fr/"><span aria-hidden="true">FR</span>Français</a>
+    </div>
+  </nav>
   <details class="menue">
-    <summary>Menü</summary>
-    <nav aria-label="Hauptnavigation">
-      <a href="#daten">Datenzugriff</a>
-      <a href="#ablauf">Ablauf</a>
-      <a href="#kontrolle">Kontrolle</a>
-      <a href="#einfuehrung">Einführung</a>
-      <a href="#kontakt">Kontakt</a>
+    <summary>Menu</summary>
+    <nav aria-label="Menu">
+      <a class="compact-only" href="/praxis">Case study</a>
+      <a href="#daten">Data access</a>
+      <a href="#ablauf">Process</a>
+      <a href="#kontrolle">Oversight</a>
+      <a href="#einfuehrung">Rollout</a>
+      <a href="#kontakt">Contact</a>
     </nav>
   </details>
 </header>
 
 <main id="inhalt">
   <section class="wrap start">
-    <h1>KI-Modelle entwickeln und prüfen. Ihr Team entscheidet.</h1>
+    <h1>AI models write and review code. Your team decides.</h1>
     <div class="einstieg">
-      <p>Ein KI-Modell setzt Ihre Regel um. Ein zweites sucht den Fall, den sie offenlässt. Ihr Fachbereich entscheidet, was dann geschehen soll. Ein Test hält die Entscheidung fest.</p>
-      <a class="knopf" href="#kontakt">Gespräch anfragen</a>
+      <p>One AI model turns your rule into code. A second looks for the case the rule leaves open. Your team decides what should happen. A test records that decision.</p>
+      <a class="knopf" href="#kontakt">Get in touch</a>
     </div>
   </section>
 
   <section class="wrap einblick" aria-labelledby="praxis-titel">
     <div class="einblick-kopf">
-      <h2 id="praxis-titel">Ein Fachanwender. Zwei Programme. 79 Tage.</h2>
-      <a href="/praxis">Praxisbeispiel ansehen <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <h2 id="praxis-titel">One domain expert. Two applications. 79 days.</h2>
+      <a href="/praxis">Explore the case study <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
     </div>
-    <p class="programme">Mit dem KI-Schwarm von NeuroGrex entwickelte der Fachanwender selbst eine Benutzerverwaltung. Sein zweites Programm verwaltet Materialübertragungen.</p>
+    <p class="programme">A domain expert used the NeuroGrex AI swarm to build two applications. One manages users. The other handles material transfers.</p>
     <dl>
       <div>
-        <dt>Vom Arbeitspaket zur Codeübernahme</dt>
-        <dd>7 <span>Std.</span> 26 <span>Min.</span></dd>
-        <dd>Median aus 598 beschriebenen Arbeitspaketen, gemessen ab ihrer Erfassung. Ohne fachliche Abnahme und Inbetriebnahme.</dd>
+        <dt>From work item to code merge</dt>
+        <dd>7 <span>h</span> 26 <span>min</span></dd>
+        <dd>Median for 598 work items, measured from the time each was logged. Excludes business acceptance and deployment.</dd>
       </div>
       <div>
-        <dt>Code und Tests zusammen geändert</dt>
-        <dd>98,9 <span>%</span></dd>
-        <dd>Bei 639 von 646 Änderungen am Anwendungscode änderten sich auch Testdateien. Die Testabdeckung bleibt offen.</dd>
+        <dt>Code and tests updated together</dt>
+        <dd>98.9 <span>%</span></dd>
+        <dd>Of 646 changes to application code, 639 also touched test files. This figure does not measure test coverage.</dd>
       </div>
       <div>
-        <dt>Dokumentierte Projektentscheidungen</dt>
+        <dt>Documented project decisions</dt>
         <dd>718</dd>
-        <dd>Die Projektleitung legte fachliche Regeln, technische Details und die Zusammenarbeit der KI-Modelle fest.</dd>
+        <dd>The project lead set business rules, made technical decisions and defined how the AI models worked together.</dd>
       </div>
     </dl>
     <div class="wege">
-      <p>Projektstart am 8. Oktober 2026</p>
-      <nav aria-label="Im Praxisprojekt">
-        <a href="/praxis#frage">Preisbeispiel ausprobieren</a>
-        <a href="/praxis#tempo">Zeiten und Zählweise</a>
-        <a href="/praxis#leitstand">Zum Leitstand</a>
+      <p>Project started on 8 October 2026</p>
+      <nav aria-label="Explore the project">
+        <a href="/praxis#frage">Try the pricing example</a>
+        <a href="/praxis#tempo">Timings and methodology</a>
+        <a href="/praxis#leitstand">Open the dashboard</a>
       </nav>
     </div>
   </section>
@@ -82,13 +106,13 @@
   <section id="daten" class="weiss" aria-labelledby="daten-titel">
     <div class="wrap datenschutz">
       <div>
-        <p class="thema">Datenschutz im Praxisprojekt</p>
-        <h2 id="daten-titel">Was durfte die KI sehen?</h2>
+        <p class="thema">Data protection in this project</p>
+        <h2 id="daten-titel">What could the AI see?</h2>
       </div>
       <div>
-        <p><strong>Während der Entwicklung beider Programme hatte kein KI-System direkten Zugriff auf die Unternehmens-IT.</strong></p>
-        <p>Schon beim Entwurf der Abfragen prüfte der Fachanwender, welche Informationen zur Struktur der Daten nötig waren. Er entschied, welche bereinigten Angaben die Modelle erhielten.</p>
-        <a href="/praxis#verantwortung">Wie der Fachanwender die Übergabe kontrollierte</a>
+        <p><strong>No AI system had direct access to the company’s IT systems during the development of either application.</strong></p>
+        <p>While designing the queries, the domain expert identified which facts about the data structure were essential. He decided which details to share with the models after cleaning the data.</p>
+        <a href="/praxis#verantwortung">How the expert controlled what was shared</a>
       </div>
     </div>
   </section>
@@ -96,20 +120,20 @@
   <figure>
     <picture>
       <source media="(max-width: 640px)" srcset="/muster-hoch.svg" width="560" height="660">
-      <img class="muster" src="/muster.svg" width="1280" height="560" alt="Muster aus einzelnen Punkten, die sich zu Windungen und schließlich zu geraden, geordneten Linien verbinden. Eine Linie ist pink.">
+      <img class="muster" src="/muster.svg" width="1280" height="560" alt="Individual dots form curves that gradually settle into straight, orderly lines. One line is pink.">
     </picture>
-    <figcaption class="wrap">Viele einzelne Punkte bilden ein Muster. Im KI-Schwarm trägt jedes Modell eine andere Sicht auf dieselbe Aufgabe bei.</figcaption>
+    <figcaption class="wrap">Many individual dots form a pattern. In the AI swarm, each model brings a different perspective to the same task.</figcaption>
   </figure>
 
   <section class="dunkel" id="ablauf">
     <div class="wrap">
-      <h2>Ein zweites Modell prüft die Umsetzung</h2>
-      <p class="vorspann">NeuroGrex kann Entwicklung und Prüfung auf Modelle unterschiedlicher Anbieter verteilen. So lässt sich für jede Aufgabe festlegen, wer umsetzt, wer prüft und wer entscheidet.</p>
+      <h2>A second model reviews the work</h2>
+      <p class="vorspann">NeuroGrex can assign development and review to models from different providers. For each task, you choose who builds, who reviews and who decides.</p>
       <ol class="schritte">
-        <li><h3>Auftrag</h3><p>Ihr Team beschreibt, was sich ändern soll. Ein Koordinator zerlegt es in Arbeitspakete.</p></li>
-        <li><h3>Umsetzung</h3><p>Spezialisierte Agenten arbeiten parallel an Architektur, Code, Datenbank und Oberfläche.</p></li>
-        <li class="pruefung"><h3>Prüfung</h3><p>Ein zweites Modell sucht nach Fehlern und offenen Fragen. Es kann die Änderung zur Überarbeitung zurückgeben.</p></li>
-        <li class="freigabe"><h3>Freigabe</h3><p>Sie bestimmen, wer eine Änderung freigibt und wann sie nach bestandener Prüfung automatisch in den Code einfließen darf.</p></li>
+        <li><h3>Brief</h3><p>Your team describes what needs to change. A coordinator breaks it down into work items.</p></li>
+        <li><h3>Development</h3><p>Specialist agents work in parallel on the architecture, code, database and user interface.</p></li>
+        <li class="pruefung"><h3>Review</h3><p>A second model looks for errors and unresolved questions. It can send the change back for revision.</p></li>
+        <li class="freigabe"><h3>Approval</h3><p>You decide who approves changes and when they can be merged automatically after passing review.</p></li>
       </ol>
     </div>
   </section>
@@ -117,38 +141,38 @@
   <section class="weiss" id="kontrolle">
     <div class="wrap fragen">
       <div>
-        <h2>Was IT, Revision und Recht vorab klären</h2>
-        <p>Vor dem Start legen wir gemeinsam fest, wer was entscheiden darf.</p>
+        <h2>What IT, audit and legal teams agree on first</h2>
+        <p>Before work begins, we agree on who can make each decision.</p>
       </div>
       <dl>
-        <div><dt>Wer entscheidet bei einer unklaren Regel?</dt><dd>Ihr Fachbereich benennt die Verantwortlichen. Sie legen fest, welches Ergebnis die Software im Grenzfall liefern soll.</dd></div>
-        <div><dt>Was lässt sich später nachvollziehen?</dt><dd>Die Projekthistorie verknüpft Änderungsvorschläge mit Prüfungen und dokumentierten Entscheidungen.</dd></div>
-        <div><dt>Welche KI-Modelle kommen infrage?</dt><dd>Sie können Modelle mehrerer Anbieter kombinieren. Die Auswahl richtet sich nach der Aufgabe und Ihren Vorgaben für die Datenverarbeitung.</dd></div>
-        <div><dt>Wer darf auf welche Daten zugreifen?</dt><dd>Fachbereich, IT und Datenschutz legen gemeinsam fest, welche Informationen den Modellen zur Verfügung stehen und wer die Weitergabe freigibt.</dd></div>
+        <div><dt>Who decides when a rule is unclear?</dt><dd>Your business team names the people responsible. They specify the result the software should produce in an edge case.</dd></div>
+        <div><dt>What can we trace later?</dt><dd>The project history links each proposed change to its reviews and documented decisions.</dd></div>
+        <div><dt>Which AI models can we use?</dt><dd>You can combine models from several providers. The choice depends on the task and your data processing requirements.</dd></div>
+        <div><dt>Who can access which data?</dt><dd>Your business, IT and data protection teams agree on what the models can see and who can approve sharing that information.</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="hell" id="einfuehrung">
     <div class="wrap">
-      <h2>Klein anfangen, dann ausrollen</h2>
+      <h2>Start small, then roll out</h2>
       <div class="phasen">
-        <div><h3>Pilot</h3><p>Ein abgegrenztes Projekt, ein Ansprechpartner, klare Kriterien für Erfolg oder Abbruch.</p></div>
-        <div><h3>Anpassung</h3><p>Rollen, Prüftiefe und Freigabewege richten sich nach Ihren bestehenden Vorgaben.</p></div>
-        <div><h3>Betrieb</h3><p>Weitere Teams kommen dazu, mit denselben Regeln und demselben Nachweis.</p></div>
+        <div><h3>Pilot</h3><p>One clearly scoped project, one point of contact and clear criteria for success or stopping.</p></div>
+        <div><h3>Adaptation</h3><p>We tailor roles, the depth of review and approval steps to your existing policies.</p></div>
+        <div><h3>Operations</h3><p>More teams join, following the same rules and keeping the same records.</p></div>
       </div>
     </div>
   </section>
 
   <section class="dunkel">
-    <p class="wrap motto"><span>Vertrauen entsteht</span> <span>durch Kontrolle.</span></p>
+    <p class="wrap motto"><span>Trust grows</span> <span>through verification.</span></p>
   </section>
 
   <section class="pink" id="kontakt">
     <div class="wrap gespraech">
       <div>
-        <h2>Welches Projekt eignet sich für den Anfang?</h2>
-        <p>Das klären wir in einem ersten Gespräch, gern gleich mit Ihrer IT&#8209;Sicherheit am Tisch.</p>
+        <h2>Which project should we start with?</h2>
+        <p>Let’s find out in a first conversation. Your IT security team is welcome to join from the start.</p>
       </div>
       <a class="knopf" href="mailto:kontakt@neurogrex.com">kontakt@neurogrex.com</a>
     </div>
@@ -157,8 +181,8 @@
 
 <footer class="dunkel">
   <div class="wrap fuss">
-    <span>NeuroGrex leitet sich von „grex“ ab, lateinisch für Schar oder Herde.</span>
-    <span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span>
+    <span>NeuroGrex takes its name from “grex”, Latin for a flock or herd.</span>
+    <span><a href="/impressum">Legal notice</a><a href="/datenschutz">Privacy</a></span>
   </div>
 </footer>
 </body>
