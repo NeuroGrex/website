@@ -6,9 +6,9 @@ import json
 import unittest
 from datetime import date
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
-from render import PUBLIC, SOURCE, NAMES, PAGES, SITE, url
+from render import CONTACT_EMAIL, PUBLIC, SOURCE, NAMES, PAGES, SITE, url
 from sculptures import validate
 
 
@@ -62,6 +62,18 @@ class SiteTest(unittest.TestCase):
                         self.assertEqual(choice["hreflang"], choice["lang"])
                     if name not in ("rose", "sculptures"):
                         self.assertFalse(page.find("script"))
+
+    def test_contact_links(self):
+        for lang in NAMES:
+            subject = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))["subject"]
+            for name in ("index", "praxis", "impressum", "datenschutz"):
+                with self.subTest(lang=lang, page=name):
+                    page = self.pages[url(lang, name)]
+                    links = [urlsplit(a["href"]) for a in page.find("a") if a["href"].startswith("mailto:")]
+                    self.assertEqual([link.path for link in links], [CONTACT_EMAIL])
+                    self.assertIn(CONTACT_EMAIL, [text.strip() for text in page.strings])
+                    expected = {"subject": [subject]} if name == "praxis" else {}
+                    self.assertEqual(parse_qs(links[0].query, keep_blank_values=True), expected)
 
     def test_script_hashes(self):
         headers = (PUBLIC / "_headers").read_text(encoding="utf-8")

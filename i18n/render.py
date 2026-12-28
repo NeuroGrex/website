@@ -14,6 +14,7 @@ from sculptures import records
 SOURCE = Path(__file__).resolve().parent
 PUBLIC = SOURCE.parent / "public"
 SITE = "https://neurogrex.de"
+CONTACT_EMAIL = "contact@neurogrex.com"
 NAMES = {"en": "English", "de": "Deutsch", "nl": "Nederlands", "fr": "Français"}
 PAGES = ("index", "praxis", "rose", "sculptures", "impressum", "datenschutz", "404")
 
@@ -119,7 +120,8 @@ def render():
         # Die Überschrift erlaubt Text vor dem Prozentwert. Im Diagramm steht nur der Wert.
         prefix, _, fields["day_label"] = fields["day_label"].rpartition("{day_share}")
         fields["day_prefix"] = f"<small>{prefix}</small>" if prefix else ""
-        fields.update(lang=lang, home_url=url(lang, "index"), mail_subject=quote(catalog["subject"]))
+        fields.update(lang=lang, home_url=url(lang, "index"), contact_email=CONTACT_EMAIL,
+                      mail_subject=quote(catalog["subject"]))
         separator = {"de": ".", "nl": ".", "en": ",", "fr": "\u202f"}[lang]
         fields.update(hashes)
         fields["comparison"] = size_table(lang, classes)
