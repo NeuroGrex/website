@@ -326,3 +326,5 @@ footer a:first-child { margin-right: auto; font-size: 18px; font-weight: 600; te
   header { flex-wrap: wrap }
   header .languages { width: 100% }
 }
+
+.siblings { display: grid; align-content: start; gap: 12px; font-size: 15px }

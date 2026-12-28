@@ -1,20 +1,32 @@
 """Regressionstests für die ausgelieferten Dateien, ohne Netz oder Zusatzpakete."""
 import base64
+import copy
 import hashlib
+import json
 import unittest
 from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
-from render import PUBLIC, NAMES, PAGES, SITE, url
+from render import PUBLIC, SOURCE, NAMES, PAGES, SITE, url
+from sculptures import validate
+
+
+def digest(filename):
+    value = hashlib.sha256((PUBLIC / filename).read_bytes()).digest()
+    return "sha256-" + base64.b64encode(value).decode("ascii")
 
 
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.tags = []
+        self.strings = []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
+
+    def handle_data(self, content):
+        self.strings.append(content)
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
@@ -48,14 +60,17 @@ class SiteTest(unittest.TestCase):
                                      {code: url(code, target) for code in NAMES})
                     for choice in choices:
                         self.assertEqual(choice["hreflang"], choice["lang"])
-                    if name != "rose":
+                    if name not in ("rose", "sculptures"):
                         self.assertFalse(page.find("script"))
 
-    def test_sculpture(self):
-        digest = hashlib.sha256((PUBLIC / "rose.js").read_bytes()).digest()
-        integrity = "sha256-" + base64.b64encode(digest).decode("ascii")
+    def test_script_hashes(self):
         headers = (PUBLIC / "_headers").read_text(encoding="utf-8")
-        self.assertIn(f"default-src 'none'; script-src '{integrity}';", headers)
+        allowed = " ".join(f"'{digest(file)}'" for file in ("rose.js", "sculptures.js"))
+        self.assertIn(f"default-src 'none'; script-src {allowed};", headers)
+        self.assertEqual(headers.count("script-src"), 1)
+
+    def test_sculpture(self):
+        integrity = digest("rose.js")
         for lang in NAMES:
             with self.subTest(lang=lang):
                 path = url(lang, "rose")
@@ -83,8 +98,77 @@ class SiteTest(unittest.TestCase):
                 petals = [list(map(int, group.split(","))) for group in main["data-petals"].split()]
                 self.assertEqual(len(petals), 42)
                 self.assertEqual(sum(group[0] for group in petals), sum(merges))
+                catalog = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))
+                self.assertIn(catalog["art_petals"], page.strings)
                 self.assertEqual({b["data-mode"] for b in page.find("button") if "data-mode" in b},
                                  {"both", "rose", "strata"})
+
+    def test_gallery(self):
+        integrity = digest("sculptures.js")
+        for lang in NAMES:
+            with self.subTest(lang=lang):
+                path = url(lang, "sculptures")
+                for source in ("index", "praxis", "rose"):
+                    links = [a["href"] for a in self.pages[url(lang, source)].find("a")]
+                    self.assertIn(path, links)
+                    self.assertIn(path + "#nautilus", links)
+                page = self.pages[path]
+                self.assertEqual(page.find("script"), [
+                    {"src": "/sculptures.js", "integrity": integrity, "defer": None}])
+                self.assertEqual([el["src"] for el in page.find("img")], ["/knot.webp", "/nautilus.webp"])
+                self.assertIn(url(lang, "rose"), [a["href"] for a in page.find("a")])
+                slider = page.find("input")[0]
+                self.assertEqual([slider[k] for k in ("min", "max", "step", "value")], ["0", "81", "1", "81"])
+                rose = self.pages[url(lang, "rose")].find("main")[0]
+                data = page.find("main")[0]
+                self.assertEqual(data["data-start"], rose["data-start"])
+                self.assertRegex(data["data-records"], r"^[0-9,\[\]]+$")
+                rows = json.loads(data["data-records"])
+                validate(rows, list(map(int, rose["data-merges"].split())))
+                self.assertEqual(rows, json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8")))
+                self.assertEqual([(m["value"], m["max"]) for m in page.find("meter")],
+                                 [("20", "169"), ("54", "306"), ("122", "446"), ("89", "203")])
+
+    def test_counts(self):
+        rows = json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 82)
+        self.assertEqual(sum(bool(day[1]) for day in rows), 72)
+        self.assertEqual([sum(col) for col in zip(*(d[0] for d in rows))], [4091, 835, 409, 8, 942])
+        sizes, depths = [0] * 5, [0] * 10
+        for _, bins, _, _ in rows:
+            for size, depth, count in bins:
+                sizes[size] += count
+                depths[depth] += count
+        self.assertEqual(sizes, [400, 169, 306, 446, 203])
+        self.assertEqual(depths, [267, 931, 215, 72, 26, 10, 0, 1, 1, 1])
+        self.assertEqual(sum(depths[2:]), 326)
+        self.assertEqual(sum(i * count for i, count in enumerate(depths)), 1755)
+        self.assertEqual(sum((i - 1) * depths[i] for i in range(2, 10)), 498)
+        actors = [item for day in rows for item in day[2]]
+        pairs = [item for day in rows for item in day[3]]
+        self.assertEqual(len(actors), 685)
+        self.assertEqual(sum(a[1] for a in actors), 16871)
+        self.assertEqual(sum(a[2] for a in actors), 105)
+        self.assertEqual([sum(a[3] == flags for a in actors) for flags in range(4)], [148, 285, 174, 78])
+        self.assertEqual((len(pairs), len({(a, b) for a, b, _ in pairs})), (1719, 183))
+        self.assertEqual(sum(k for _, _, k in pairs), 10045)
+
+    def test_rejects_bad_data(self):
+        rows = json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8"))
+        merges = json.loads((SOURCE / "rose-data.json").read_text(encoding="utf-8"))["merges"]
+        day = next(i for i, d in enumerate(rows) if d[3])
+        for field, wrong in (
+            (0, [0, 0, 0, 0, True]), (0, [0, 0, 0, 0, 0, "name"]),
+            (1, [[4, 10, 1]]), (1, [[2, 1, 1.5]]), (1, []),
+            (2, [[1, "identifier", 1, 0]]), (2, [[30, 2, 1, 0]]), (2, [[1, 2, 1, 4]]),
+            (3, [[1, 1, 1]]), (3, [[1, 30, 1]]), (3, {"a": 1}),
+            (3, rows[day][3] * 2),
+        ):
+            with self.subTest(field=field, value=wrong):
+                changed = copy.deepcopy(rows)
+                changed[day][field] = wrong
+                with self.assertRaises(ValueError):
+                    validate(changed, merges)
 
     def test_links_and_controls(self):
         for path, page in self.pages.items():

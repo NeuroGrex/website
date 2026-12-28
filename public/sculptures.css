@@ -1,0 +1,190 @@
+/* The two sculptures share the Rose's typography, stage, tools and timeline. */
+#nautilus { position: absolute; top: 0 }
+.exhibit .intro { min-width: 0 }
+.exhibit h1 { font-size: clamp(42px,5.25vw,77px); line-height: 1.03; margin-block: 18px }
+.exhibit .lead { max-width: 42ch; min-height: 4.8em }
+.modes { margin-top: 21px }
+.exhibit .metrics { gap: clamp(12px,1.56vw,24px); margin-block: 24px }
+.exhibit .metrics div + div { padding-left: clamp(12px,1.56vw,24px) }
+.metrics dd { font-size: clamp(26px,2.52vw,38px) }
+.metrics dt { max-width: 14ch }
+.focus { width: 100%; max-width: 420px }
+.lens { display: flex; position: relative; align-items: center; gap: 6px }
+.lens > svg { position: absolute; left: 15px; pointer-events: none }
+.lens select {
+  display: block; min-width: 0; flex: 1; background: #0b2328; color: var(--text);
+  height: 45px; padding: 0 8px 0 40px; font: 500 15px/1.3 Inter,sans-serif;
+  border: 1px solid #536e6f; border-radius: 6px; cursor: pointer; text-overflow: ellipsis;
+}
+.lens select:focus-visible, summary:focus-visible, #model:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+#clear { display: grid; place-items: center; border: 1px solid #536e6f; height: 44px; width: 44px; border-radius: 50% }
+#clear:disabled { display: none }
+#trace-note { font-size: 13px; line-height: 1.5; color: #bed4d3; margin-top: 9px; min-height: 3em }
+#functions { display: flex; flex-wrap: wrap; gap: 1px 14px; padding-top: 3px }
+#functions span { white-space: nowrap }
+#functions b { font-weight: 500; color: #fff7ec }
+#functions :is(.verdict,.proposal)::before {
+  content: ""; display: inline-block; vertical-align: .04em; margin-right: .4em;
+  width: 7px; height: 7px; background: var(--trace, #bed4d3);
+}
+#functions .verdict::before { border: 1.5px solid var(--gold); border-radius: 50%; background: transparent }
+#today { margin-top: 1px; color: #bed4d3; font: 400 12px/1.4 Inter,sans-serif }
+#activity .elapsed { fill: var(--signal,#d5ab70) }
+#activity .current { fill: #fff9f1 }
+.object::before { display: none }
+#still, #model { position: absolute; inset: 0 }
+#still { display: grid; grid-template-columns: repeat(2, 1fr); align-content: center; pointer-events: none }
+#still img { position: static; height: auto }
+body:not(.ready) .object { margin-right: 0 }
+#model {
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; display: grid; place-items: center;
+}
+#model:active { cursor: grabbing }
+#model:focus-visible { outline-offset: -3px }
+#model canvas { pointer-events: none }
+#origin {
+  align-self: center; position: relative; padding-top: 55px; max-width: 25ch;
+  font: 400 clamp(18px,2vw,29px)/1.4 var(--display); text-wrap: balance; text-align: center;
+}
+#origin::before {
+  content: ""; position: absolute; top: 14px; left: calc(50% - 8px); width: 16px; height: 16px;
+  border-radius: 50%; background: #fff1c6; box-shadow: 0 0 14px 5px #ffcc80, 0 0 65px 18px #ffa34773;
+}
+.explanation .finding {
+  grid-column: 1/-1; display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 5%;
+  border-block: 1px solid var(--line); padding-block: 32px; margin: 6px 0 0;
+}
+.finding h3 { font: 400 clamp(28px,2.7vw,40px)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance }
+.finding p { color: var(--text); max-width: 54ch; line-height: 1.5 }
+.finding button { color: #ffacc2; min-height: 44px; font-size: 15px; font-weight: 500; margin-top: 8px; text-align: left }
+.finding button:hover { text-decoration: underline; text-underline-offset: .26em }
+.finding button svg { vertical-align: -.2em }
+.finding table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums }
+.finding th { text-align: left; font-weight: 500 }
+.finding :is(th,td) { padding: 10px 0 10px 10px; text-align: right }
+.finding th:first-child { padding-left: 0; text-align: left }
+.finding thead { color: var(--muted); font-size: 13px }
+.finding tbody tr { border-top: 1px solid var(--line) }
+.finding tbody tr:last-child { color: #ffacc2 }
+.finding td:last-child { width: 48%; white-space: nowrap }
+.finding meter { display: inline-block; width: calc(100% - 6em); height: 13px; vertical-align: middle; margin-right: 1.4em }
+.finding meter::-webkit-meter-bar { background: var(--line); border: none }
+.finding meter::-webkit-meter-optimum-value { background: var(--gold) }
+.finding tr:last-child meter::-webkit-meter-optimum-value { background: #ff91ae }
+.finding meter::-moz-meter-bar { background: var(--gold) }
+.finding tr:last-child meter::-moz-meter-bar { background: #ff91ae }
+.explanation details { grid-column: 1/-1 }
+.explanation summary { cursor: pointer; color: var(--gold); padding-block: 10px; font-weight: 500 }
+.explanation details p { margin-top: 16px; max-width: 83ch; font-size: 15px }
+.evidence { border-bottom: 1px solid var(--line); padding-block: 20px }
+.evidence h3 { font-size: 17px; color: var(--muted) }
+.evidence dl { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit,minmax(min(126px,44%),1fr)) }
+.evidence dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; font-size: 13px }
+.evidence dd { color: var(--gold); font: 500 26px/1.5 var(--numbers) }
+@media (min-width: 851px) and (max-height: 800px) {
+  .exhibit h1 { margin-block: 11px }
+  .exhibit .lead { min-height: 0 }
+  .exhibit .metrics { margin-block: 17px }
+  .modes { margin-top: 15px }
+}
+@media (max-width: 850px) {
+  .exhibit {
+    grid-template-areas: "identity" "modes" "stage" "metrics" "focus" "timeline" "lead";
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exhibit h1 { font-size: clamp(34px,7vw,55px); margin-block: 15px; text-align: center }
+  .exhibit .lead { min-height: 0 }
+  .modes { margin: 0 }
+  .exhibit .metrics { margin-block: 12px 15px; gap: clamp(12px,4vw,32px) }
+  .exhibit .metrics div + div { padding-left: clamp(12px,4vw,32px) }
+  .metrics dt { font-size: clamp(11px,2.9vw,13px) }
+  .metrics dd { font-size: clamp(23px,6.6vw,32px) }
+  .focus { grid-area: focus; min-width: 0 }
+  .lens select { font-size: 16px }
+  #trace-note { min-height: 1.5em; margin: 7px 0 12px; text-align: center; font-size: 12px; text-wrap: balance }
+  #functions { justify-content: center }
+  .stage { height: clamp(252px, min(91vw,42svh), 510px) }
+  .timeline { padding-block: 11px; row-gap: 9px }
+  .explanation .finding { grid-template-columns: 1fr; gap: 15px; padding-block: 24px }
+  .finding table { font-size: 14px }
+}
+@media (max-width: 550px) {
+  .exhibit h1 { margin-block: 11px }
+  .exhibit .metrics { margin-block: 10px 12px }
+  .stage { height: clamp(248px,min(88vw,40svh),378px) }
+  .object { margin-right: 36px }
+  #hint { font-size: 10.5px }
+  #today { font-size: 11px }
+  .metrics div { flex: 1 1 0 }
+  .metrics { width: 100%; justify-content: center }
+  .metrics dt { max-width: none }
+  .exhibit .metrics { gap: 8px }
+  .exhibit .metrics div + div { padding-left: 8px }
+  .finding td:last-child { width: 37% }
+  .finding meter { width: max(0px,100% - 5em); margin-right: .55em }
+  .finding thead { font-size: 12px }
+  .evidence dl { grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width: 400px) {
+  .timeline { grid-template-columns: auto minmax(0,1fr) auto; gap: 7px }
+  time { font-size: 14px }
+  #today, .metrics dt { font-size: 10.5px }
+  .lens select { padding-left: 31px }
+  .lens > svg { left: 9px }
+  .finding td:last-child { width: auto }
+  .finding meter { display: none }
+}
+@media (max-height: 740px) and (max-width: 550px) {
+  .stage { height: clamp(233px,100svh - 398px,300px) }
+  .exhibit h1 { margin-block: 6px; font-size: 29px }
+  .exhibit .metrics { margin-block: 4px 8px }
+  #trace-note { margin-block: 3px 7px }
+  #hint { display: none }
+  .timeline { padding-block: 6px; row-gap: 3px }
+}
+.expanded .focus { display: none }
+.expanded .modes { margin-top: 0 }
+@media (min-height: 640px) and (max-width: 760px) {
+  .expanded .exhibit {
+    grid-template-areas: "modes" "stage" "focus" "timeline";
+    grid-template-rows: auto minmax(0,1fr) auto auto;
+  }
+  .expanded .focus { display: block }
+}
+@media (min-height: 521px) and (min-width: 761px) {
+  .expanded .exhibit {
+    grid-template-areas: "modes focus" "stage stage" "timeline timeline";
+    grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 22px;
+  }
+  .expanded .focus { display: block; grid-area: focus; justify-self: start; max-width: 345px }
+  .expanded .modes { justify-self: end }
+  .expanded #trace-note { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+}
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 530px) {
+  .ready:not(.expanded) .exhibit {
+    grid-template-columns: minmax(0,1fr) 263px;
+    grid-template-areas: "stage identity" "stage modes" "stage metrics" "stage timeline" "focus focus" "lead lead";
+  }
+  .exhibit h1 { font-size: 27px; margin: 4px 0 }
+  .exhibit .lead { min-height: 0; margin-top: 5px }
+  .exhibit .metrics { gap: 7px; margin: 3px 0 }
+  .exhibit .metrics div + div { padding-left: 7px }
+  .metrics dd { font-size: 22px }
+  .metrics dt { font-size: 10px }
+  .focus { grid-area: focus; margin-top: 15px }
+  #trace-note { text-align: center; min-height: 0 }
+  .modes { margin-top: 0 }
+  .ready:not(.expanded) .stage { height: max(250px, 100svh - 52px) }
+  .timeline { gap: 2px 6px; padding-block: 3px }
+  #today { font-size: 10px }
+}
+@media (max-height: 366px) and (orientation: landscape) {
+  .ready:not(.expanded) #today { display: none }
+}
+@media (forced-colors: active) {
+  #activity rect { fill: GrayText }
+  #activity .elapsed { fill: CanvasText }
+  #activity .current { fill: Highlight }
+  #model { forced-color-adjust: none }
+}

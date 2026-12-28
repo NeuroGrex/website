@@ -160,25 +160,37 @@ section .motto{padding-block:clamp(72px,10vw,128px);font:500 clamp(34px,6.6vw,84
   .kopf .marke{font-size:19px;gap:6px}
 }
 
-/* Die Vorschau ist ein Standbild. Erst die Skulpturseite lädt den Renderer. */
-.einblick a.kunst {
-  display: grid; grid-template-columns: 19% 1fr auto; align-items: center;
-  gap: 24px; width: 100%; margin-bottom: clamp(32px,5vw,70px);
-  padding: 8px 4% 8px 2%; text-decoration: none; border-radius: 6px;
-  color: #fff7ec; background: radial-gradient(ellipse at 12% 50%, #164048, transparent 46%), #061418;
+/* Alle drei Werke sind hier Standbilder. Erst die Werkseiten laden 3D-Code. */
+.einblick .galerie {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  background: #061418; border-radius: 6px; margin-bottom: clamp(32px,5vw,70px);
 }
-.kunst img { width: 100%; max-height: 174px; object-fit: contain }
-.kunst .werk { display: grid; gap: 8px; line-height: 1.4; font-size: 16px; color: #d3e2e1 }
-.kunst strong { font: 400 clamp(29px,3vw,42px)/1.08 Georgia,serif; letter-spacing: -.035em; color: #fff7ec }
-.kunst .oeffnen { color: #f3ce93; display: inline-flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 500 }
-.kunst:hover .oeffnen { text-decoration: underline }
-@media (max-width: 860px) {
-  .einblick a.kunst { grid-template-columns: min(28%,165px) 1fr; gap: 12px 20px; padding: 20px 4% }
-  .kunst img { grid-row: span 2; height: auto }
-  .kunst .werk { align-self: end; font-size: 15px }
-  .kunst .oeffnen { align-self: start; font-size: 14px }
+.einblick .galerie a {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 14px; align-items: start;
+  padding: clamp(16px,2.4vw,36px); color: #fff7ec; text-decoration: none;
+  background: radial-gradient(ellipse at 50% 30%, #17434a, transparent 63%);
 }
-@media (max-width: 530px) {
-  .einblick a.kunst { grid-template-columns: 1fr; text-align: center; justify-items: center; padding-bottom: 26px; gap: 13px }
-  .kunst img { width: 180px; grid-row: auto }
+.galerie a + a { border-left: 1px solid #264145 }
+.galerie img { width: 100%; height: clamp(155px,17vw,224px); object-fit: contain }
+.galerie strong { font: 400 clamp(27px,2.9vw,40px)/1.08 Georgia,serif; letter-spacing: -.035em }
+.galerie small { display: block; margin-top: 9px; font: 400 15px/1.5 Inter,sans-serif; color: #c5d8d8 }
+.galerie .oeffnen { color: #f3ce93; font-size: 15px; line-height: 1.4 }
+.galerie .oeffnen span { margin-left: .35em }
+.galerie a:hover .oeffnen { text-decoration: underline }
+@media (max-width: 820px) {
+  .einblick .galerie { grid-template-columns: 1fr }
+  .einblick .galerie a {
+    grid-template-columns: min(28%,148px) 1fr; grid-template-rows: auto auto;
+    gap: 12px 20px; padding: 18px 4%; background: radial-gradient(ellipse at 15% 50%, #163b43, transparent 55%);
+  }
+  .galerie a + a { border-left: 0; border-top: 1px solid #264145 }
+  .galerie img { grid-row: span 2; height: auto; align-self: center }
+  .galerie img + span { align-self: end }
+  .galerie small { margin-top: 5px }
+}
+@media (max-width: 520px) {
+  .einblick .galerie a { grid-template-columns: 29% 1fr; gap: 6px 12px }
+  .galerie strong { font-size: clamp(20px,5.9vw,28px) }
+  .galerie small { font-size: 13px }
+  .galerie .oeffnen { font-size: 12px }
 }
