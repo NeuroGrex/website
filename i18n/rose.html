@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061418">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="$art_intro">
+<title>$art_name · NeuroGrex</title>
+$alternates
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/languages.css">
+<link rel="stylesheet" href="/rose.css">
+<script src="/rose.js" defer integrity="$art_hash"></script>
+</head>
+<body>
+<a class="skip" href="#werk">$skip</a>
+<header class="wrap dunkel">
+  <a class="brand" href="$home_url" aria-label="$home_label">
+    <svg viewBox="7 7 86 86" width="31" height="31" aria-hidden="true"><g fill="currentColor"><circle cx="17" cy="83" r="10"/><circle cx="17" cy="50" r="10"/><circle cx="17" cy="17" r="10"/></g><path d="M17 17C52 17 38 83 76 83" fill="none" stroke="currentColor" stroke-width="20"/><path d="M83 93V7" stroke="#ff397d" stroke-width="20"/></svg>NeuroGrex
+  </a>
+  <a class="back" href="$praxis_url#leitstand">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>$dashboard_nav
+  </a>
+$languages
+</header>
+
+<main class="wrap" id="werk" data-start="$art_start" data-merges="$art_merges"
+      data-decisions="$art_decisions" data-petals="$art_petals">
+  <div class="exhibit">
+    <section class="intro" aria-labelledby="name">
+      <div class="identity">
+        <p class="eyebrow">$art_label</p>
+        <h1 id="name">$art_title <em>$art_subtitle</em></h1>
+        <p class="lead">$art_intro</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>$art_prs</dt><dd id="total">$art_total</dd></div>
+        <div><dt>$art_choices</dt><dd id="choices">$art_total_decisions</dd></div>
+      </dl>
+      <div class="modes interactive" role="group" aria-label="$art_view">
+        <button type="button" data-mode="both" aria-pressed="true">$art_both</button>
+        <button type="button" data-mode="rose" aria-pressed="false">$art_rose</button>
+        <button type="button" data-mode="strata" aria-pressed="false">$art_layers</button>
+      </div>
+    </section>
+
+    <div class="stage">
+      <div class="object">
+        <img id="still" src="/rose.webp" width="1000" height="1000" alt="$art_alt">
+        <canvas id="model" width="800" height="800" tabindex="0" role="img" aria-label="$art_alt" aria-describedby="hint keys" hidden></canvas>
+      </div>
+      <div class="tools interactive" role="group" aria-label="$art_camera">
+        <button type="button" id="expand" title="$art_expand" aria-label="$art_expand" aria-pressed="false" data-close="$art_shrink">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="normal" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path class="wide" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg>
+        </button>
+        <button type="button" id="closer" title="$art_in" aria-label="$art_in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+        <button type="button" id="further" title="$art_out" aria-label="$art_out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <button type="button" id="turn" title="$art_turn" aria-label="$art_turn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7c-8 2-8 9 4 9s12-7 4-9M9 13l4 3-4 3M12 3v7"/></svg>
+        </button>
+        <button type="button" id="reset" title="$art_reset" aria-label="$art_reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.4 7"/></svg>
+        </button>
+      </div>
+      <p id="hint" class="interactive">
+        <svg viewBox="0 0 26 20" width="26" height="20" aria-hidden="true"><path d="M6 6C-2 9 2 15 13 15c12 0 15-6 7-9M9 12l4 3-4 3M13 2v7"/></svg>
+        $art_drag
+      </p>
+    </div>
+
+    <section class="timeline interactive" aria-label="$art_history">
+      <button type="button" id="play" title="$art_play" aria-label="$art_play" data-pause="$art_pause">
+        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
+          <path class="start" d="M7 4.5a1 1 0 0 1 1.53-.84l12 7.5a1 1 0 0 1 0 1.68l-12 7.5A1 1 0 0 1 7 19.5Z"/>
+          <path class="stop" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+      </button>
+      <div class="moment">
+        <span>$art_day <b id="day">$art_days</b> / $art_days</span>
+        <time id="date" datetime="$art_end">$art_end_label</time>
+      </div>
+      <div class="stepper">
+        <button type="button" id="prev" title="$art_prev" aria-label="$art_prev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <button type="button" id="next" title="$art_next" aria-label="$art_next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="scrub">
+        <svg id="activity" viewBox="0 0 $art_bins 32" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <input id="history" type="range" min="0" max="$art_days" step="1" value="$art_days" aria-label="$art_history">
+        <div class="ends" aria-hidden="true"><span>$art_first</span><span>$art_last</span></div>
+      </div>
+    </section>
+  </div>
+  <noscript><p class="offline">$art_static</p></noscript>
+  <p class="offline" id="unavailable" hidden>$art_static</p>
+  <section class="explanation" aria-labelledby="reading">
+    <h2 id="reading">$art_read</h2>
+    <div>
+      <h3>$art_rose</h3>
+      <p>$art_petals</p>
+    </div>
+    <div>
+      <h3>$art_layers</h3>
+      <p>$art_strata</p>
+    </div>
+    <div>
+      <h3>$art_time</h3>
+      <p>$art_clock</p>
+    </div>
+    <p class="interactive" id="keys">$art_keys</p>
+    <a href="$praxis_url#leitstand">$art_data <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </section>
+</main>
+<footer class="wrap"><a href="$home_url">NeuroGrex</a><a href="$impressum_url">$legal</a><a href="$datenschutz_url">$privacy</a></footer>
+</body>
+</html>

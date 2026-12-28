@@ -1,5 +1,8 @@
 """Regressionstests für die ausgelieferten Dateien, ohne Netz oder Zusatzpakete."""
+import base64
+import hashlib
 import unittest
+from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -45,7 +48,43 @@ class SiteTest(unittest.TestCase):
                                      {code: url(code, target) for code in NAMES})
                     for choice in choices:
                         self.assertEqual(choice["hreflang"], choice["lang"])
-                    self.assertFalse(page.find("script"))
+                    if name != "rose":
+                        self.assertFalse(page.find("script"))
+
+    def test_sculpture(self):
+        digest = hashlib.sha256((PUBLIC / "rose.js").read_bytes()).digest()
+        integrity = "sha256-" + base64.b64encode(digest).decode("ascii")
+        headers = (PUBLIC / "_headers").read_text(encoding="utf-8")
+        self.assertIn(f"default-src 'none'; script-src '{integrity}';", headers)
+        for lang in NAMES:
+            with self.subTest(lang=lang):
+                path = url(lang, "rose")
+                for source in ("index", "praxis"):
+                    links = self.pages[url(lang, source)].find("a")
+                    self.assertIn(path, [link["href"] for link in links])
+                page = self.pages[path]
+                self.assertEqual(page.find("script"), [
+                    {"src": "/rose.js", "integrity": integrity, "defer": None}])
+                self.assertEqual(page.find("img")[0]["src"], "/rose.webp")
+                self.assertIn("hidden", page.find("canvas")[0])
+                main = page.find("main")[0]
+                start = date.fromisoformat(main["data-start"])
+                end = date.fromisoformat(page.find("time")[0]["datetime"])
+                days = (end - start).days
+                self.assertEqual((start, end, days), (date(2026, 10, 8), date(2026, 12, 28), 81))
+                slider = page.find("input")[0]
+                self.assertEqual([slider[k] for k in ("min", "max", "step", "value")],
+                                 ["0", str(days), "1", str(days)])
+                merges = list(map(int, main["data-merges"].split()))
+                choices = list(map(int, main["data-decisions"].split()))
+                self.assertEqual((len(merges), len(choices)), (days + 1, days + 1))
+                self.assertEqual(merges[:8], [0] * 7 + [4])
+                self.assertEqual((sum(merges), sum(choices)), (1524, 726))
+                petals = [list(map(int, group.split(","))) for group in main["data-petals"].split()]
+                self.assertEqual(len(petals), 42)
+                self.assertEqual(sum(group[0] for group in petals), sum(merges))
+                self.assertEqual({b["data-mode"] for b in page.find("button") if "data-mode" in b},
+                                 {"both", "rose", "strata"})
 
     def test_links_and_controls(self):
         for path, page in self.pages.items():
@@ -53,7 +92,7 @@ class SiteTest(unittest.TestCase):
                 ids = [a["id"] for _, a in page.tags if "id" in a]
                 self.assertEqual(len(ids), len(set(ids)))
                 for tag, attrs in page.tags:
-                    for key in ("aria-controls", "aria-labelledby", "for", "popovertarget"):
+                    for key in ("aria-controls", "aria-labelledby", "aria-describedby", "for", "popovertarget"):
                         for ref in attrs.get(key, "").split():
                             self.assertIn(ref, ids)
                     for key in ("href", "src", "srcset"):
