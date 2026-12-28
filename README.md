@@ -24,6 +24,8 @@ Englisch ist die Standardsprache unter `/`. Der Globus öffnet die entsprechende
 
 Die Texte stehen in `i18n/{en,de,nl,fr}.json`. Für gemeinsame Änderungen die HTML-Vorlagen in `i18n/` bearbeiten. Der deutsche Wortlaut von Impressum und Datenschutzerklärung ist aus jeder Übersetzung verlinkt. Neue Textschlüssel in allen vier Sprachdateien ergänzen.
 
+Die Kontaktadresse für alle Sprachen steht als `CONTACT_EMAIL` in `i18n/render.py`. Die Weiterleitung in Cloudflare Email Routing wird separat verwaltet.
+
 Nach Änderungen die statischen Seiten mit Python ab 3.9 neu erzeugen, prüfen und zusammen mit den Quellen einchecken. Es sind keine zusätzlichen Python-Pakete nötig.
 
 ```sh
@@ -78,8 +80,9 @@ Jede Änderung kommt als Pull Request und wird vom Inhaber freigegeben. Dieses R
 - [x] Impressum und Datenschutzerklärung ausfüllen
 - [x] `neurogrex.de` als Hauptdomain in Betrieb nehmen
 - [x] `neurogrex.com` mit und ohne `www` per HTTP 301 auf `https://neurogrex.de` weiterleiten und Pfad sowie Abfrageparameter erhalten
-- [x] E-Mail-Empfang für `kontakt@neurogrex.com` über Cloudflare Email Routing einrichten und Zustellung im Zielpostfach testen
-- [ ] E-Mail-Versand mit `kontakt@neurogrex.com` als Absender einrichten und testen
+- [x] Cloudflare Email Routing einrichten und Zustellung für die bisherige Kontaktadresse testen
+- [ ] Zustellung für die neue Kontaktadresse im Zielpostfach bestätigen
+- [ ] E-Mail-Versand mit der Kontaktadresse als Absender einrichten und testen
 - [ ] Aussagen auf der Startseite bestätigen
 - [x] `noindex` auf der Startseite entfernen (Praxis, Skulpturen, Impressum, Datenschutz und 404 bleiben in allen Sprachfassungen ausgenommen)
 
