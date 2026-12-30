@@ -1,12 +1,12 @@
 /* NeuroGrex · Schwarmknoten & Nautilus
- * All counts are local, numerical aggregates. No network, identifiers or storage.
+ * Local counts and pseudonymous activity bands. No network calls or storage.
  * Run python3 i18n/render.py after editing to renew the script integrity hash.
  */
 (() => {
 'use strict';
 
 // Data model. A row is a calendar day. Within a day the order is artistic.
-const { cos, sin, sqrt, abs, min, max, PI, log1p } = Math;
+const { cos, sin, sqrt, abs, min, max, PI } = Math;
 const TAU = 2 * PI;
 const clamp = (x, lo = 0, hi = 1) => max(lo, min(hi, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -31,14 +31,18 @@ const colors = [
 
 // Lenses are disjoint from strand indices. A pearl is never assigned to a
 // particular role. The aggregate describes only size and review history.
-const LARGE = colors.length, REVISED = LARGE + 1, BOTH = LARGE + 2;
+const LARGE = 64, REVISED = LARGE + 1, BOTH = LARGE + 2;
+const originalColors = colors.length;
+for (let i = originalColors; i < LARGE; i++) {
+  colors.push(mix(colors[i % originalColors], colors[(i + 7) % originalColors], 0.41).map(Math.round));
+}
 const accents = [[79, 245, 214], [255, 190, 84], [255, 113, 157]];
 const shade = id => id < 0 ? ivory : colors[id] || accents[id - LARGE];
 const matches = (id, pearl) => (id === REVISED || pearl.size === 4) && (id === LARGE || pearl.rounds > 1);
 function activity(d, id) {
   if (id < 0) return d.local.prs;
   if (id >= LARGE) return d.pearls.filter(p => matches(id, p)).length;
-  return d.actors.find(a => a.id === id)?.posts || 0;
+  return d.actors.find(a => a.id === id)?.level || 0;
 }
 
 // Stable arrangement of equal observations. This never contributes to a count.
@@ -52,12 +56,13 @@ function layoutSeed(day) {
 
 function timeline(rows) {
   const links = new Set(), active = new Set();
-  const byTrack = Array.from({ length: colors.length }, () => ({
-    posts: 0, asks: 0, days: 0, proposed: 0, judged: 0, peers: new Set()
+  const trackCount = max(...rows.map(row => max(0, ...row[2].map(a => a[0]))));
+  const byTrack = Array.from({ length: trackCount }, () => ({
+    askDays: 0, days: 0, proposed: 0, judged: 0, peers: new Set()
   }));
   const counts = {
     prs: 0, work: 0, reviewed: 0, repeated: 0, versions: 0, votes: 0, extra: 0, large: 0,
-    runs: 0, marked: 0, children: 0, quick: 0, posts: 0, asks: 0, arches: 0, chambers: 0, both: 0
+    runs: 0, marked: 0, children: 0, quick: 0, arches: 0, chambers: 0, both: 0
   };
   const days = rows.map(([[votes, runs, marked, children, quick], bins, roles, pairs], day) => {
     const pearls = [], random = layoutSeed(day);
@@ -71,15 +76,14 @@ function timeline(rows) {
     const reviewed = pearls.filter(p => p.rounds > 0).length;
     const versions = sum(pearls, p => p.rounds);
     const work = pearls.filter(p => p.size > 0).length;
-    const actors = roles.map(([number, posts, asks, flags]) => {
+    const actors = roles.map(([number, level, asked, flags]) => {
       const id = number - 1, stats = byTrack[id];
       stats.days++;
-      stats.posts += posts;
-      stats.asks += asks;
+      stats.askDays += asked;
       if (flags & 1) stats.proposed++;
       if (flags & 2) stats.judged++;
       active.add(id);
-      return { id, posts, asks, flags };
+      return { id, level, asked, flags };
     });
     const edges = pairs.map(([a, b, count]) => {
       links.add(a * 100 + b);
@@ -93,7 +97,7 @@ function timeline(rows) {
       large: pearls.filter(p => p.size === 4).length,
       both: pearls.filter(p => matches(BOTH, p)).length,
       votes, runs, marked, children, quick, chambers: Number(pearls.length > 0),
-      posts: sum(actors, a => a.posts), asks: sum(actors, a => a.asks), arches: edges.length
+      arches: edges.length
     };
     for (const key of Object.keys(local)) counts[key] += local[key];
     return {
@@ -251,10 +255,10 @@ function trefoil(t) {
 function knot(days) {
   const mesh = new Mesh();
   const active = days.filter(d => d.local.prs);
-  const spans = active.map(({ actors, size, local }) => {
-    const weights = colors.map((_, i) => {
+  const spans = active.map(({ actors, size, local, tracks }) => {
+    const weights = tracks.map((_, i) => {
       const role = actors.find(a => a.id === i);
-      return role ? 0.35 + log1p(role.posts) ** 1.42 : 0;
+      return role ? 0.35 + role.level ** 1.42 : 0;
     });
     return { r: 0.275 + 0.028 * size + 0.05 * sqrt(local.prs / 40), weights };
   });
@@ -310,31 +314,28 @@ function knot(days) {
       };
       mesh.wire(orbit, j % 3 ? 0.007 : 0.011, j % 2 ? bronze : gold, -1, n, 4);
     }
-    for (const { id, asks, posts, flags } of actors) {
+    for (const { id, asked, level, flags } of actors) {
       const hue = colors[id];
-      mesh.grid(posts > 10 ? 7 : 4, n, (u, v) => strand(id, u, v),
+      mesh.grid(level >= 3 ? 7 : 4, n, (u, v) => strand(id, u, v),
         (u, v) => mul(hue, 0.78 + 0.19 * cos(23 * u + 50 * along(v)) + 0.2 * sin(PI * u)), id, 0.9);
       const points = mesh.wire(v => strand(id, 0.02, v), 0.0085, gold, id, n, 5);
       mesh.paths.push({ id, day, points, flags });
       mesh.wire(v => strand(id, 0.93, v, 0.003), 0.006, hue, id, n, 4);
-      if (posts > 7) {
+      if (level >= 3) {
         mesh.wire(v => strand(id, 0.48 + 0.33 * cos(128 * along(v)), v, 0.037 + 0.04 * sin(95 * along(v) + id)),
           0.012, hue, id, n, 5);
       }
-      for (let i = 0; i < asks; i++) {
-        const v = (i + 1) / (asks + 1);
-        mesh.bead(strand(id, 0.47, v, 0.102), 0.039, aqua, 0.43, id);
-      }
+      if (asked) mesh.bead(strand(id, 0.47, 0.5, 0.102), 0.039, aqua, 0.43, id);
     }
 
-    // One arch per pair and date. Weight is the number of shared threads.
+    // One arch per visible pair and date. Its weight is a band, never a count.
     for (const [a, b, weight] of edges) {
       const v0 = 0.06 + rnd() * 0.65, v1 = v0 + 0.23;
       const u0 = position(a, 0.5, v0), u1 = position(b, 0.5, v1);
       const delta = u1 - u0 - Math.round(u1 - u0);
-      const lift = 0.052 + 0.042 * log1p(weight) + rnd() * 0.09;
+      const lift = 0.052 + 0.034 * weight + rnd() * 0.09;
       const arch = t => outside(u0 + delta * t, lerp(v0, v1, t), 0.022 + lift * sin(PI * t));
-      mesh.wire(arch, 0.0026 + log1p(weight) * 0.0016, weight > 5 ? gold : bronze, a, 5 + Math.ceil(abs(delta) * 16), 3, b);
+      mesh.wire(arch, 0.0026 + weight * 0.0014, weight >= 3 ? gold : bronze, a, 5 + Math.ceil(abs(delta) * 16), 3, b);
     }
     for (const [i, pearl] of pearls.entries()) {
       const v = (i + 0.5) / pearls.length, angle = i * 0.618034 + day * 0.237;
@@ -435,12 +436,12 @@ function nautilus(days) {
         r * 0.0042, gold, -1, 33, 5);
     }
     // Each observed trace has its own strip along the wall of its active days.
-    for (const [j, { id, posts, asks, flags }] of actors.entries()) {
+    for (const [j, { id, level, asked, flags }] of actors.entries()) {
       const v = (0.5 + j) / actors.length;
       const line = t => at(0.072 + 0.388 * t, 0.04 + 0.88 * v + 0.04 * sin(TAU * t), 0.54 + 0.13 * cos(t * PI + v));
-      const points = mesh.wire(line, r * (0.0018 + log1p(posts) * 0.00072), colors[id], id, 14, 4);
+      const points = mesh.wire(line, r * (0.0018 + level * 0.00064), colors[id], id, 14, 4);
       mesh.paths.push({ id, day, points, flags });
-      for (let k = 0; k < asks; k++) mesh.bead(line((k + 1) / (asks + 1)), 0.009 * r, aqua, 0.43, id);
+      if (asked) mesh.bead(line(0.5), 0.009 * r, aqua, 0.43, id);
     }
     // Porcelain filigree. Cell contents retain the joint size / revision histogram.
     const lattice = (u, v) => {
@@ -1119,6 +1120,11 @@ function exhibit() {
     return rect;
   });
   const format = (pattern, values) => pattern.replace(/\{(\w+)\}/g, (_, key) => num.format(values[key]));
+  const limits = el.dataset.levels.split(' ').map(Number);
+  const bands = ['0', ...limits.map((lo, i) => {
+    const hi = limits[i + 1];
+    return hi ? num.format(lo) + '–' + num.format(hi - 1) : '≥ ' + num.format(lo);
+  })];
   function label(control, value) {
     control.title = value;
     control.setAttribute('aria-label', value);
@@ -1133,7 +1139,9 @@ function exhibit() {
     id('next').disabled = day === last;
     range.value = day;
     range.style.setProperty('--progress', day / last * 100 + '%');
-    const caption = format(t ? names.posts : selected < 0 ? names.merges : names.matches, { n: activity(d, selected) });
+    const value = activity(d, selected);
+    const caption = t ? names.posts.replace('{band}', bands[value])
+      : format(selected < 0 ? names.merges : names.matches, { n: value });
     range.setAttribute('aria-valuetext', date + ' · ' + caption);
     id('today').textContent = caption;
     for (let i = 0; i <= last; i++) {
@@ -1228,8 +1236,11 @@ function exhibit() {
   for (const [name, key] of Object.entries({ closer: '+', further: '-', turn: 'turn', reset: 'Home' })) {
     id(name).addEventListener('click', () => command(key));
   }
-  for (let i = 0; i < colors.length; i++) {
-    id('strands').appendChild(new Option(focus.dataset.prefix + ' ' + String(i + 1).padStart(2, '0'), i));
+  const trackCount = days[last].tracks.length;
+  for (let i = 0; i < trackCount; i++) {
+    const group = i === trackCount - 1 && Number(focus.dataset.grouped) > 0;
+    const label = group ? focus.dataset.group : focus.dataset.prefix + ' ' + String(i + 1).padStart(2, '0');
+    id('strands').appendChild(new Option(label, i));
   }
   focus.addEventListener('change', () => choose(Number(focus.value)));
   id('clear').addEventListener('click', () => { choose(-1); focus.focus({ preventScroll: true }); });

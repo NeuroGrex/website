@@ -57,6 +57,13 @@ body:not(.ready) .object { margin-right: 0 }
 }
 .finding h3 { font: 400 clamp(28px,2.7vw,40px)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance }
 .finding p { color: var(--text); max-width: 54ch; line-height: 1.5 }
+.finding .periods { font: 500 14px/1.5 Inter,sans-serif; margin: 16px 0 12px; font-variant-numeric: tabular-nums }
+.periods div { display: grid; grid-template-columns: minmax(0,1fr) 4.8em 3.5em; gap: .6em; padding-block: 7px; border-block-start: 1px solid var(--line) }
+.periods time { font: inherit; white-space: nowrap }
+.periods dd { text-align: right }
+.periods dd:last-child { color: var(--gold) }
+.finding .trend { font-size: 14px; color: var(--muted) }
+.finding caption { margin-bottom: 12px; text-align: left; font-weight: 500 }
 .finding button { color: #ffacc2; min-height: 44px; font-size: 15px; font-weight: 500; margin-top: 8px; text-align: left }
 .finding button:hover { text-decoration: underline; text-underline-offset: .26em }
 .finding button svg { vertical-align: -.2em }
@@ -124,6 +131,7 @@ body:not(.ready) .object { margin-right: 0 }
   .finding td:last-child { width: 37% }
   .finding meter { width: max(0px,100% - 5em); margin-right: .55em }
   .finding thead { font-size: 12px }
+  .finding .periods { font-size: 13px }
   .evidence dl { grid-template-columns: repeat(2,1fr) }
 }
 @media (max-width: 400px) {
