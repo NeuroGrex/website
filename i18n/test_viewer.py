@@ -78,6 +78,19 @@ def check(browser, javascript):
             assert "90" in page.locator("#summary").text_content()
             page.locator("#clear").click()
             assert trace.input_value() == "-1"
+    if javascript:
+        page.goto(ORIGIN + "/de/praxis")
+        gallery = page.locator("nav.galerie")
+        gallery.scroll_into_view_if_needed()
+        page.wait_for_function("""() => [...document.querySelectorAll('nav.galerie img')]
+            .every(img => img.complete && img.naturalWidth)""")
+        # In WebKit blieben nach Breitenwechseln gelegentlich alte Zeilenhöhen stehen.
+        for width in (320, 390, 810, 375):
+            page.set_viewport_size({"width": width, "height": 844})
+            assert gallery.evaluate("""nav => {
+                const end = nav.getBoundingClientRect().bottom;
+                return Math.abs(nav.lastElementChild.getBoundingClientRect().bottom - end) < 1;
+            }"""), width
     context.close()
     assert not errors, errors
 
