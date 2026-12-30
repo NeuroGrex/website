@@ -6,7 +6,7 @@ Quelltext von [neurogrex.de](https://neurogrex.de/). Cloudflare liefert die stat
 
 - `public/` enthält alles, was ausgeliefert wird
 - `public/index.html` ist die englische Startseite. `public/de/`, `public/nl/` und `public/fr/` enthalten die drei weiteren Sprachfassungen.
-- `public/style.css`, `public/praxis.css` und `public/languages.css` gestalten Seiten und Sprachwahl.
+- `public/style.css`, `public/praxis.css`, `public/quality.css` und `public/languages.css` gestalten Seiten und Sprachwahl.
 - `public/fonts/` enthält die Schriften Inter und Space Grotesk (SIL Open Font License)
 - `public/_headers` setzt die Sicherheits-Header und wird aus `i18n/headers.txt` erzeugt
 - `wrangler.jsonc` ist die Konfiguration für Cloudflare Workers
@@ -15,12 +15,12 @@ Quelltext von [neurogrex.de](https://neurogrex.de/). Cloudflare liefert die stat
 
 Englisch ist die Standardsprache unter `/`. Der Globus öffnet die entsprechende Seite auf Deutsch, Englisch, Niederländisch oder Französisch. Die Adresse enthält die Sprachwahl. Cookies, externe Übersetzungsdienste und eine Erkennung der Browsersprache sind nicht nötig. Für fehlerhafte Adressen gibt es je Sprache eine eigene Fehlerseite mit Links zu den vier Startseiten.
 
-| Sprache | Startseite | Praxis und Leitstand | Rose | Schwarmknoten und Nautilus |
-| --- | --- | --- | --- | --- |
-| English | `/` | `/praxis#leitstand` | `/rose` | `/sculptures` |
-| Deutsch | `/de/` | `/de/praxis#leitstand` | `/de/rose` | `/de/sculptures` |
-| Nederlands | `/nl/` | `/nl/praxis#leitstand` | `/nl/rose` | `/nl/sculptures` |
-| Français | `/fr/` | `/fr/praxis#leitstand` | `/fr/rose` | `/fr/sculptures` |
+| Sprache | Startseite | Praxis und Leitstand | Rose | Schwarmknoten und Nautilus | Artikel zur Qualität |
+| --- | --- | --- | --- | --- | --- |
+| English | `/` | `/praxis#leitstand` | `/rose` | `/sculptures` | `/quality` |
+| Deutsch | `/de/` | `/de/praxis#leitstand` | `/de/rose` | `/de/sculptures` | `/de/quality` |
+| Nederlands | `/nl/` | `/nl/praxis#leitstand` | `/nl/rose` | `/nl/sculptures` | `/nl/quality` |
+| Français | `/fr/` | `/fr/praxis#leitstand` | `/fr/rose` | `/fr/sculptures` | `/fr/quality` |
 
 Die Texte stehen in `i18n/{en,de,nl,fr}.json`. Für gemeinsame Änderungen die HTML-Vorlagen in `i18n/` bearbeiten. Der deutsche Wortlaut von Impressum und Datenschutzerklärung ist aus jeder Übersetzung verlinkt. Neue Textschlüssel in allen vier Sprachdateien ergänzen.
 
@@ -33,6 +33,12 @@ python3 -B i18n/render.py
 python3 -B i18n/render.py --check
 python3 -B i18n/test_site.py
 ```
+
+## Artikel zur Qualität
+
+Startseite und Praxisbericht verlinken den Artikel in der gewählten Sprache. In `i18n/quality.html` wechseln zwei Optionsfelder zwischen der ursprünglichen und der korrigierten Spaltenübergabe. Die Darstellung arbeitet mit HTML und CSS, lädt keine externen Inhalte und erzeugt keine Datei. Die Links zu den drei Studien öffnen sich erst auf Wunsch und übertragen keinen Referrer.
+
+Die Preisdaten der Abbildung sind erfunden. Die Zahlen zu den bestandenen Tests beziehen sich auf eine einzelne Ansicht und drei nachgestellte Testläufe. Sie gehören zum beschriebenen Fall und bleiben bei einer Aktualisierung der Galerie unverändert.
 
 ## Rose der Zeit
 
@@ -92,7 +98,7 @@ Jede Änderung kommt als Pull Request und wird vom Inhaber freigegeben. Dieses R
 - [ ] Zustellung für die neue Kontaktadresse im Zielpostfach bestätigen
 - [ ] E-Mail-Versand mit der Kontaktadresse als Absender einrichten und testen
 - [ ] Aussagen auf der Startseite bestätigen
-- [x] `noindex` auf der Startseite entfernen (Praxis, Skulpturen, Impressum, Datenschutz und 404 bleiben in allen Sprachfassungen ausgenommen)
+- [x] `noindex` auf der Startseite entfernen (Praxis, Artikel, Skulpturen, Impressum, Datenschutz und 404 bleiben in allen Sprachfassungen ausgenommen)
 
 ## Rechte
 

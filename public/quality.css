@@ -1,0 +1,220 @@
+/* Der Artikel übernimmt Farben, Schriften, Kopf und Fuß der Startseite. */
+.kopf .report {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  min-height: 44px;
+}
+a { text-underline-offset: .22em }
+article { overflow-wrap: anywhere }
+article p { text-wrap: pretty }
+.opening {
+  padding-block: clamp(36px, 5vw, 72px) clamp(56px, 6vw, 94px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+}
+h1 { font-size: clamp(44px, 5.2vw, 68px); letter-spacing: -.035em }
+h1 span { display: block; color: #a21350 }
+.thema::before { flex: none }
+.intro { margin-top: 24px; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px) }
+
+/* Die Wahl ändert nur den dargestellten Programmstand. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.export-demo {
+  background: var(--tinte);
+  color: #effaff;
+  border-radius: 6px;
+  padding: clamp(18px, 2.5vw, 36px);
+  --flow: #74d5eb;
+  --accent: #ff76a7;
+}
+.export-demo figcaption {
+  font: 500 14px/1.45 Inter, sans-serif;
+  color: var(--dunst);
+  padding: 0 0 16px;
+  text-wrap: pretty;
+}
+.export-demo fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.export-demo label {
+  cursor: pointer;
+  min-height: 46px;
+  border: 1px solid #78a1ae;
+  border-radius: 4px;
+  text-align: center;
+  font: 600 15px/1.25 Inter, sans-serif;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  display: grid;
+  place-items: center;
+}
+.export-demo label:hover { background: #14485c }
+.export-demo input:checked + label { background: var(--eis); color: var(--tinte); border-color: var(--eis) }
+.export-demo input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 3px }
+.flow { grid-column: 1 / -1; margin-top: 16px; font-size: 14px; line-height: 1.4 }
+.flow table { border-spacing: 0; width: 100%; table-layout: fixed; text-align: center }
+.flow caption { text-align: start; padding: 0 0 9px }
+.flow th, .flow td { border-inline: 2px solid var(--tinte); background: #174356 }
+.flow th { padding: 10px 1px 3px; overflow-wrap: anywhere; font-weight: 500; color: var(--dunst) }
+.flow td { padding: 0 1px 9px; font: 600 clamp(21px, 1.8vw, 27px)/1.3 "Space Grotesk", sans-serif }
+.flow svg { display: block; width: 100%; height: clamp(50px, 5vw, 74px); color: var(--flow) }
+.flow .broken { color: var(--accent) }
+.flow > table tr > :last-child, #example-after tr > :last-child { background: #245c68 }
+.flow [aria-live] { display: grid }
+#example-before, #example-after { display: grid; grid-area: 1 / 1; align-content: start }
+#example-before { grid-template-columns: 3fr 1fr }
+#before:checked ~ .flow :is(#example-after, .joined),
+#after:checked ~ .flow :is(#example-before, .broken) { visibility: hidden }
+#before:checked ~ .flow > table tr > :last-child { background: #652f4c; color: #fff }
+.missing {
+  display: grid;
+  place-items: center;
+  margin-inline: 2px;
+  border: 2px dashed currentColor;
+  color: var(--accent);
+  font: 500 30px "Space Grotesk", sans-serif;
+}
+#out-three, #out-four { grid-column: 1 / -1; margin-top: 9px }
+.flow p {
+  grid-column: 1 / -1;
+  border-top: 1px solid #376371;
+  margin-top: 18px;
+  padding-top: 16px;
+  font: 500 clamp(20px, 1.6vw, 24px)/1.25 "Space Grotesk", sans-serif;
+  text-wrap: pretty;
+}
+@media (max-width: 470px) {
+  .export-demo { padding: 18px 12px }
+  .export-demo label { font-size: 14px; padding-inline: 4px }
+  .flow { font-size: 13px }
+  .flow th { font-size: clamp(12px, 3.2vw, 13px) }
+  .flow td { font-size: 20px }
+}
+@media (forced-colors: active) {
+  .export-demo input:checked + label { outline: 3px solid Highlight; outline-offset: -5px }
+  .flow th, .flow td { border: 1px solid CanvasText }
+  .flow svg, .flow .broken { color: CanvasText }
+}
+
+section .wrap, .next { padding-block: clamp(42px, 5vw, 72px) }
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(25px, 6vw, 92px);
+}
+.weiss + .weiss .chapter { border-top: 1px solid #b7d4df }
+.chapter h2 { font-size: clamp(30px, 3vw, 41px); letter-spacing: -.025em }
+.copy, .evidence { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.63 }
+.copy p + p, .evidence h2 + p { margin-top: 1em }
+.evidence h2 { max-width: 32ch }
+.evidence p { max-width: 70ch; color: var(--eis) }
+.evidence ol {
+  margin-block: 36px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.evidence li {
+  border-top: 2px solid var(--himmel);
+  padding-top: 18px;
+  line-height: 1.45;
+  max-width: 36ch;
+}
+.evidence li span {
+  display: block;
+  font: 500 clamp(42px, 4vw, 56px)/1.1 "Space Grotesk", sans-serif;
+  letter-spacing: -.045em;
+  margin-bottom: 12px;
+}
+.evidence li:nth-child(2) { border-color: #ff76a7 }
+.evidence li:nth-child(2) span { color: #ff91b9 }
+article details { margin-top: 1em; font-size: 16px; max-width: 75ch }
+article summary {
+  cursor: pointer;
+  padding-block: 10px;
+  font-weight: 600;
+  color: #075874;
+}
+.evidence summary { color: #9bdff3 }
+article summary:hover { text-decoration: underline; text-underline-offset: .2em }
+article summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+article details p + p, details li + li { margin-top: .75em }
+article details ul { padding-left: 1.25em; margin: .25em 0 }
+article details a { color: #075874; font-weight: 600 }
+.outcomes { margin: 1em 0 0; padding-left: 1.15em }
+.outcomes li { padding-left: .35em }
+.outcomes li + li { margin-top: .55em }
+.outcomes li::marker { color: #a21350 }
+.next .question { font: 500 clamp(32px, 4vw, 53px)/1.15 "Space Grotesk", sans-serif; max-width: 32ch; letter-spacing: -.03em }
+.next div { display: flex; flex-wrap: wrap; gap: .3em 2em; margin-top: 28px }
+.next a { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600 }
+.next a span { flex: none }
+@media (min-width: 881px) {
+  h1:lang(en) { font-size: clamp(43px, 4.9vw, 60px) }
+}
+@media (max-width: 1020px) {
+  .kopf { column-gap: 22px }
+  .kopf .report { font-size: 15px }
+}
+@media (max-width: 880px) {
+  .opening, .chapter { grid-template-columns: 1fr }
+  .opening, .chapter, .evidence, .next { max-width: 700px }
+  .intro { max-width: none }
+  h1 { font-size: clamp(36px, 7vw, 54px) }
+  .evidence ol { gap: 18px }
+  .evidence li { font-size: 16px }
+}
+@media (max-width: 640px) {
+  .opening { padding-block: 22px 40px }
+  .intro { margin-top: 16px }
+  .evidence ol { grid-template-columns: 1fr; gap: 19px; margin-block: 25px }
+  .evidence li {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 16px;
+    align-items: center;
+    max-width: none;
+    padding-top: 16px;
+  }
+  .evidence li span { font-size: clamp(25px, 7vw, 38px); margin-bottom: 0 }
+}
+@media (max-width: 490px) {
+  .kopf .report { display: none }
+  .chapter { gap: 17px }
+}
+@media (max-width: 370px) {
+  .wrap { padding-inline: 16px }
+  .evidence li { display: block }
+  .evidence li span { margin-bottom: 8px; font-size: 32px }
+}
+@media print {
+  html, body { background: white }
+  .kopf .report, .languages, .skip { display: none }
+  .opening, .chapter { display: block }
+  .opening, section .wrap, .next { padding-block: 1em }
+  .export-demo { margin: 18px auto 0; max-width: 500px }
+  .export-demo, .dunkel { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .export-demo, .evidence, .outcomes li { break-inside: avoid }
+  .chapter h2 { margin-bottom: .5em }
+  h1 { font-size: 32pt }
+  h2 { font-size: 24pt }
+  h1, h2 { break-after: avoid }
+}

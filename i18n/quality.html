@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#dff1f7">
+<meta name="description" content="$quality_description">
+<title>$quality_title</title>
+$alternates
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/languages.css">
+<link rel="stylesheet" href="/quality.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">$skip</a>
+<header class="wrap kopf">
+  <a aria-label="$home_label" class="marke" href="$home_url"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
+  <a class="report" href="$praxis_url">$case_link</a>
+$languages
+</header>
+
+<main id="inhalt">
+  <article>
+    <header class="wrap opening">
+      <div>
+        <p class="thema">$q_topic</p>
+        <h1>$q_screen <span>$q_export</span></h1>
+        <p class="intro">$q_lead</p>
+      </div>
+      <figure class="export-demo">
+        <figcaption>$q_example</figcaption>
+        <fieldset>
+          <legend class="visually-hidden">$q_toggle</legend>
+          <input class="visually-hidden" type="radio" name="version" id="before" aria-controls="example-before" checked>
+          <label for="before">$q_before</label>
+          <input class="visually-hidden" type="radio" name="version" id="after" aria-controls="example-after">
+          <label for="after">$q_after</label>
+          <div class="flow">
+            <table>
+              <caption>$q_view</caption>
+              <thead><tr><th scope="col">$q_item</th><th scope="col">$q_quantity</th><th scope="col">$price</th><th scope="col">$q_currency</th></tr></thead>
+              <tbody><tr><td>A12</td><td>6</td><td>42</td><td>EUR</td></tr></tbody>
+            </table>
+            <svg viewBox="0 0 400 72" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+              <defs>
+                <g id="thread">
+                  <path d="M-21 0C-21 29 22 40 22 72M20 0C20 29-20 40-20 72" opacity=".38"/>
+                  <path d="M-13 0C-13 30 14 42 14 72M12 0C12 28-13 42-13 72" opacity=".64"/>
+                  <path d="M-6 0C-6 30 6 42 6 72M5 0C5 30-6 42-6 72M0 0V72" stroke-width="1.5"/>
+                  <circle cy="36" r="4" fill="currentColor"/>
+                </g>
+              </defs>
+              <use href="#thread" x="50"/>
+              <use href="#thread" x="150"/>
+              <use href="#thread" x="250"/>
+              <use href="#thread" x="350" class="joined"/>
+              <g transform="translate(350)" class="broken">
+                <path d="M-20 0Q-18 17 0 29M20 0Q18 17 0 29M-11 0Q-9 17 0 29M11 0Q9 17 0 29M0 0V29" stroke-width="1.5"/>
+                <circle cy="29" r="4" fill="currentColor"/>
+                <path d="M0 37V72" stroke-dasharray="3 5"/>
+              </g>
+            </svg>
+            <div aria-live="polite" aria-atomic="true">
+              <div id="example-before">
+                <table aria-labelledby="out-three">
+                  <thead><tr><th scope="col">$q_item</th><th scope="col">$q_quantity</th><th scope="col">$price</th></tr></thead>
+                  <tbody><tr><td>A12</td><td>6</td><td>42</td></tr></tbody>
+                </table>
+                <span class="missing" aria-hidden="true">?</span>
+                <span id="out-three">$q_handoff</span>
+                <p>$q_lost</p>
+              </div>
+              <div id="example-after">
+                <table aria-labelledby="out-four">
+                  <thead><tr><th scope="col">$q_item</th><th scope="col">$q_quantity</th><th scope="col">$price</th><th scope="col">$q_currency</th></tr></thead>
+                  <tbody><tr><td>A12</td><td>6</td><td>42</td><td>EUR</td></tr></tbody>
+                </table>
+                <span id="out-four">$q_handoff</span>
+                <p>$q_match</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </figure>
+    </header>
+
+    <section class="weiss" aria-labelledby="case">
+      <div class="wrap chapter">
+        <h2 id="case">$q_case</h2>
+        <div class="copy">
+          <p>$q_steps</p>
+          <p>$q_objection</p>
+          <p>$q_rule</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dunkel" aria-labelledby="proof">
+      <div class="wrap evidence">
+        <h2 id="proof">$q_proof</h2>
+        <p>$q_unit</p>
+        <ol>
+          <li><span>44 / 44</span>$q_original</li>
+          <li><span>44 / 45</span>$q_added</li>
+          <li><span>45 / 45</span>$q_corrected</li>
+        </ol>
+        <p>$q_bound</p>
+        <details>
+          <summary>$q_method</summary>
+          <p>$q_protocol</p>
+          <p>$q_second_test</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="roles">
+      <div class="wrap chapter">
+        <h2 id="roles">$q_roles</h2>
+        <div class="copy">
+          <p>$q_user</p>
+          <p>$q_other</p>
+          <p>$q_remember</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="limits">
+      <div class="wrap chapter">
+        <h2 id="limits">$q_limits</h2>
+        <div class="copy">
+          <p>$q_reason</p>
+          <p>$q_checklist</p>
+          <details>
+            <summary>$q_sources</summary>
+            <ul>
+              <li><a href="https://www.cs.umd.edu/~mvz/handouts/emp_pbr.pdf" rel="noreferrer" hreflang="en">Basili et al. (1996, PDF)</a> $q_basili</li>
+              <li><a href="https://sel.ist.osaka-u.ac.jp/lab-db/betuzuri/archive/380/380.pdf" rel="noreferrer" hreflang="en">Sabaliauskaite et al. (2002, PDF)</a> $q_sabaliauskaite</li>
+              <li><a href="https://proceedings.mlr.press/v267/kim25e.html" rel="noreferrer" hreflang="en">Kim et al. (2025)</a> $q_kim</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="value">
+      <div class="wrap chapter">
+        <h2 id="value">$q_value</h2>
+        <div class="copy">
+          <p>$q_budget</p>
+          <p>$q_cost</p>
+          <p>$q_trial</p>
+          <ul class="outcomes">
+            <li>$q_accepted</li>
+            <li>$q_manual</li>
+            <li>$q_defects</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap next">
+      <p class="thema">$q_takeaway</p>
+      <p class="question">$q_question</p>
+      <div>
+        <a href="$praxis_url#pruefungen">$q_return <span aria-hidden="true">→</span></a>
+        <a href="mailto:$contact_email">$contact_email</a>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<footer class="dunkel">
+  <div class="wrap fuss">
+    <span>$grex</span>
+    <span><a href="$impressum_url">$legal</a><a href="$datenschutz_url">$privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -259,6 +259,8 @@ table+p{margin-top:17px}
 .pruefwerte h3{font-size:clamp(24px,2.1vw,33px);letter-spacing:-.026em;line-height:1.2}
 .testzahl{display:block;color:var(--cyan);font-size:clamp(49px,5.55vw,84px);line-height:1.09;letter-spacing:-.045em;font-weight:600;margin-bottom:14px}
 #pruefungen .grenze{color:#c3e6ee;margin-top:2em}
+#pruefungen .link{color:var(--cyan);text-decoration:underline;text-underline-offset:.2em}
+#pruefungen .link span{flex:none}
 #pruefungen .paar{grid-template-columns:1fr 1fr}
 #pruefungen .lauf{font-size:15px}
 #pruefungen table{margin-top:8px}
