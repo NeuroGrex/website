@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#dff1f7">
+<meta name="description" content="All 44 tests passed, yet a column went missing on export. A case from our development work shows how AI models in different roles can improve software quality.">
+<title>Four columns on screen, three in the export | NeuroGrex</title>
+<link rel="canonical" href="https://neurogrex.de/quality">
+<link rel="alternate" hreflang="en" href="https://neurogrex.de/quality">
+<link rel="alternate" hreflang="de" href="https://neurogrex.de/de/quality">
+<link rel="alternate" hreflang="nl" href="https://neurogrex.de/nl/quality">
+<link rel="alternate" hreflang="fr" href="https://neurogrex.de/fr/quality">
+<link rel="alternate" hreflang="x-default" href="https://neurogrex.de/quality">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/languages.css">
+<link rel="stylesheet" href="/quality.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="wrap kopf">
+  <a aria-label="NeuroGrex home" class="marke" href="/"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
+  <a class="report" href="/praxis">Case study</a>
+  <nav class="languages" aria-label="Choose language">
+    <button type="button" class="globe" popovertarget="locales" aria-label="EN · Choose language (English)" title="Choose language">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.75"/>
+        <ellipse cx="12" cy="12" rx="4.25" ry="9.75"/>
+        <path d="M2.25 12h19.5"/>
+      </svg>
+      <span>EN</span>
+      <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    </button>
+    <div id="locales" popover>
+      <a lang="en" hreflang="en" href="/quality" aria-current="true"><span aria-hidden="true">EN</span>English</a>
+      <a lang="de" hreflang="de" href="/de/quality"><span aria-hidden="true">DE</span>Deutsch</a>
+      <a lang="nl" hreflang="nl" href="/nl/quality"><span aria-hidden="true">NL</span>Nederlands</a>
+      <a lang="fr" hreflang="fr" href="/fr/quality"><span aria-hidden="true">FR</span>Français</a>
+    </div>
+  </nav>
+</header>
+
+<main id="inhalt">
+  <article>
+    <header class="wrap opening">
+      <div>
+        <p class="thema">Software quality and productivity</p>
+        <h1>Four columns on screen. <span>Three in the export.</span></h1>
+        <p class="intro">All 44 tests for this table view passed. The architecture review raised one more question. What happens if I hide a column, reload the table and then export it?</p>
+      </div>
+      <figure class="export-demo">
+        <figcaption>A real test case with fictional columns and values</figcaption>
+        <fieldset>
+          <legend class="visually-hidden">Compare the results before and after the fix</legend>
+          <input class="visually-hidden" type="radio" name="version" id="before" aria-controls="example-before" checked>
+          <label for="before">Before the fix</label>
+          <input class="visually-hidden" type="radio" name="version" id="after" aria-controls="example-after">
+          <label for="after">After the fix</label>
+          <div class="flow">
+            <table>
+              <caption>Table after reloading</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Price</th><th scope="col">Currency</th></tr></thead>
+              <tbody><tr><td>A12</td><td>6</td><td>42</td><td>EUR</td></tr></tbody>
+            </table>
+            <svg viewBox="0 0 400 72" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+              <defs>
+                <g id="thread">
+                  <path d="M-21 0C-21 29 22 40 22 72M20 0C20 29-20 40-20 72" opacity=".38"/>
+                  <path d="M-13 0C-13 30 14 42 14 72M12 0C12 28-13 42-13 72" opacity=".64"/>
+                  <path d="M-6 0C-6 30 6 42 6 72M5 0C5 30-6 42-6 72M0 0V72" stroke-width="1.5"/>
+                  <circle cy="36" r="4" fill="currentColor"/>
+                </g>
+              </defs>
+              <use href="#thread" x="50"/>
+              <use href="#thread" x="150"/>
+              <use href="#thread" x="250"/>
+              <use href="#thread" x="350" class="joined"/>
+              <g transform="translate(350)" class="broken">
+                <path d="M-20 0Q-18 17 0 29M20 0Q18 17 0 29M-11 0Q-9 17 0 29M11 0Q9 17 0 29M0 0V29" stroke-width="1.5"/>
+                <circle cy="29" r="4" fill="currentColor"/>
+                <path d="M0 37V72" stroke-dasharray="3 5"/>
+              </g>
+            </svg>
+            <div aria-live="polite" aria-atomic="true">
+              <div id="example-before">
+                <table aria-labelledby="out-three">
+                  <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Price</th></tr></thead>
+                  <tbody><tr><td>A12</td><td>6</td><td>42</td></tr></tbody>
+                </table>
+                <span class="missing" aria-hidden="true">?</span>
+                <span id="out-three">Data sent to the export function</span>
+                <p>42 in which currency? The entire column is missing.</p>
+              </div>
+              <div id="example-after">
+                <table aria-labelledby="out-four">
+                  <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Price</th><th scope="col">Currency</th></tr></thead>
+                  <tbody><tr><td>A12</td><td>6</td><td>42</td><td>EUR</td></tr></tbody>
+                </table>
+                <span id="out-four">Data sent to the export function</span>
+                <p>42 euros. All four columns match.</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </figure>
+    </header>
+
+    <section class="weiss" aria-labelledby="case">
+      <div class="wrap chapter">
+        <h2 id="case">Which view counts?</h2>
+        <div class="copy">
+          <p>You save a layout with four columns as your default. You temporarily hide the fourth. When you reload the table, it returns to the saved layout. All four columns are back on screen.</p>
+          <p>While we were building our user management application, two AI reviewers looked at the same version from different angles. One recommended approval. The other traced what happened to the data after the reload. The export function still received the previous selection of just three columns.</p>
+          <p>One counterexample was enough to settle the question. The business team had specified that the export must include all visible columns in the order shown. Now when the table reloads, the export function picks up the saved layout too.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dunkel" aria-labelledby="proof">
+      <div class="wrap evidence">
+        <h2 id="proof">What the 45th test revealed</h2>
+        <p>We recreated the sequence using test data. Here’s how many tests passed in each run for this one view.</p>
+        <ol>
+          <li><span>44 / 44</span>The original version passes every existing test.</li>
+          <li><span>44 / 45</span>On the same version, only the new test fails. It expects four column headings and receives three.</li>
+          <li><span>45 / 45</span>The corrected version passes the same 45 tests. The columns are in the right order too.</li>
+        </ol>
+        <p>The test checks what the view sends to a simulated export function. It tells us nothing about the contents of a finished file.</p>
+        <details>
+          <summary>Could the table and the export both be wrong?</summary>
+          <p>Yes. That’s why the test specifies the four expected headings in order. It first checks the table against that list. Only then does it compare the headings sent for export with those on screen.</p>
+          <p>The test also checks two rows. It then applies a filter to the restored column that leaves no matching rows. Clicking the export button again must have no effect.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="roles">
+      <div class="wrap chapter">
+        <h2 id="roles">Who has to ask again?</h2>
+        <div class="copy">
+          <p>In the example above, anyone who receives the number 42 on its own has to ask which currency it refers to. That question could come up every time a new list arrives. The question raised in the architecture review is now a test that runs on future changes. Nobody has to remember the original discussion.</p>
+          <p>A second case from the same project shows how easily a display can mislead. The application correctly blocked a switch to another environment while saving. Yet the dropdown could show the very environment it had rejected. How would a user know? A review of the interface caught the discrepancy. Now the dropdown shows the active environment again, and screen readers can explain why the switch is unavailable.</p>
+          <p>With the NeuroGrex AI swarm, a domain expert can give several models different questions to investigate, even for a small change. Which setting does the application use? Which one does the user believe is active? If the answers differ, the people responsible for the business process decide what should happen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="limits">
+      <div class="wrap chapter">
+        <h2 id="limits">When does an extra review add little?</h2>
+        <div class="copy">
+          <p>Five reviewers can count four columns and all miss the fact that two have swapped places. Even different AI models can make the same mistaken assumption.</p>
+          <p>An experienced domain expert with a good checklist might have found the export issue just as quickly. Every additional concern takes time to investigate, even if it turns out to be a false alarm.</p>
+          <details>
+            <summary>What does the research say?</summary>
+            <ul>
+              <li><a href="https://www.cs.umd.edu/~mvz/handouts/emp_pbr.pdf" rel="noreferrer" hreflang="en">Basili et al. (1996, PDF)</a> In the second experiment, the researchers combined individual reviews into simulated teams. Teams using different perspectives found more defects in requirements documents than teams using their usual methods.</li>
+              <li><a href="https://sel.ist.osaka-u.ac.jp/lab-db/betuzuri/archive/380/380.pdf" rel="noreferrer" hreflang="en">Sabaliauskaite et al. (2002, PDF)</a> In a study of students reviewing software designs, simulated teams of three found more defects using checklists.</li>
+              <li><a href="https://proceedings.mlr.press/v267/kim25e.html" rel="noreferrer" hreflang="en">Kim et al. (2025)</a> On other tasks, different language models often made the same mistakes. None of these studies evaluated NeuroGrex.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="value">
+      <div class="wrap chapter">
+        <h2 id="value">When does better quality improve productivity?</h2>
+        <div class="copy">
+          <p>Imagine two teams delivering the same number of changes for the same effort. In one application, the export still matches the table after a reload. In the other, recipients have to check every list by hand. If you measure development speed alone, the teams are tied.</p>
+          <p>With NeuroGrex, we aim to make this level of care affordable even for small changes. Two examples alone can’t tell us whether we’ve succeeded. To find out, we would randomly split comparable tasks into two groups. Experienced staff would use their usual checklist for one set of tasks and add NeuroGrex for the other.</p>
+          <p>Both groups would have the same budget for staff time and AI, including follow-up questions, false alarms and fixes. An independent assessor would test scenarios agreed in advance, without knowing which approach was used.</p>
+          <ul class="outcomes">
+            <li>How many of the assigned tasks met every essential requirement within budget?</li>
+            <li>How much time did users then spend checking and correcting the results by hand?</li>
+            <li>For how many tasks did users report serious defects in the first 30 days after acceptance?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap next">
+      <p class="thema">A question for your next acceptance test</p>
+      <p class="question">After that click, what would you assume was done? How could you check?</p>
+      <div>
+        <a href="/praxis#pruefungen">See the test results in the case study <span aria-hidden="true">→</span></a>
+        <a href="mailto:contact@neurogrex.com">contact@neurogrex.com</a>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<footer class="dunkel">
+  <div class="wrap fuss">
+    <span>NeuroGrex takes its name from “grex”, Latin for a flock or herd.</span>
+    <span><a href="/impressum">Legal notice</a><a href="/datenschutz">Privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>

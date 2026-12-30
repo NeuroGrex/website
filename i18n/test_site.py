@@ -22,14 +22,27 @@ class Page(HTMLParser):
         super().__init__()
         self.tags = []
         self.strings = []
+        self.table_rows = []
+        self.in_cell = False
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_data(self, content):
         self.strings.append(content)
+        if self.in_cell:
+            self.table_rows[-1][-1] += content
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
+        if tag == "tr":
+            self.table_rows.append([])
+        elif tag in ("th", "td"):
+            self.table_rows[-1].append("")
+            self.in_cell = True
+
+    def handle_endtag(self, tag):
+        if tag in ("th", "td"):
+            self.in_cell = False
 
     def find(self, tag):
         return [attrs for name, attrs in self.tags if name == tag]
@@ -66,7 +79,7 @@ class SiteTest(unittest.TestCase):
     def test_contact_links(self):
         for lang in NAMES:
             subject = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))["subject"]
-            for name in ("index", "praxis", "impressum", "datenschutz"):
+            for name in ("index", "praxis", "quality", "impressum", "datenschutz"):
                 with self.subTest(lang=lang, page=name):
                     page = self.pages[url(lang, name)]
                     links = [urlsplit(a["href"]) for a in page.find("a") if a["href"].startswith("mailto:")]
@@ -74,6 +87,35 @@ class SiteTest(unittest.TestCase):
                     self.assertIn(CONTACT_EMAIL, [text.strip() for text in page.strings])
                     expected = {"subject": [subject]} if name == "praxis" else {}
                     self.assertEqual(parse_qs(links[0].query, keep_blank_values=True), expected)
+
+    def test_quality_article(self):
+        for lang in NAMES:
+            with self.subTest(lang=lang):
+                path = url(lang, "quality")
+                for name in ("index", "praxis"):
+                    links = [a["href"] for a in self.pages[url(lang, name)].find("a")]
+                    self.assertIn(path, links)
+                page = self.pages[path]
+                self.assertEqual(len(page.find("article")), 1)
+                self.assertEqual(len(page.find("h1")), 1)
+                self.assertIn(url(lang, "praxis") + "#pruefungen", [a["href"] for a in page.find("a")])
+                self.assertEqual([a["rel"] for a in page.find("a") if urlsplit(a["href"]).netloc],
+                                 ["noreferrer"] * 3)
+                radios = [a for a in page.find("input") if a.get("type") == "radio"]
+                self.assertEqual([(a["name"], a["id"], "checked" in a) for a in radios],
+                                 [("version", "before", True), ("version", "after", False)])
+                self.assertEqual([a["for"] for a in page.find("label")], ["before", "after"])
+                # Jede Tabelle gegen die Vorgabe prüfen. Auch zwei identische Tabellen
+                # könnten dieselben Spalten vertauschen.
+                catalog = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))
+                headers = [catalog[k] for k in ("q_item", "q_quantity", "price", "q_currency")]
+                values = ["A12", "6", "42", "EUR"]
+                self.assertEqual(len(page.find("table")), 3)
+                self.assertEqual([a.get("scope") for a in page.find("th")], ["col"] * 11)
+                self.assertEqual(page.table_rows,
+                                 [headers, values, headers[:3], values[:3], headers, values])
+                for passed in ("44 / 44", "44 / 45", "45 / 45"):
+                    self.assertEqual(page.strings.count(passed), 1)
 
     def test_script_hashes(self):
         headers = (PUBLIC / "_headers").read_text(encoding="utf-8")

@@ -16,7 +16,7 @@ PUBLIC = SOURCE.parent / "public"
 SITE = "https://neurogrex.de"
 CONTACT_EMAIL = "contact@neurogrex.com"
 NAMES = {"en": "English", "de": "Deutsch", "nl": "Nederlands", "fr": "Français"}
-PAGES = ("index", "praxis", "rose", "sculptures", "impressum", "datenschutz", "404")
+PAGES = ("index", "praxis", "quality", "rose", "sculptures", "impressum", "datenschutz", "404")
 
 
 def url(lang, page):
@@ -138,7 +138,7 @@ def render():
         )
         for key, part in viewer.items():
             fields[f"viewer_{key}"] = part.substitute(fields).rstrip()
-        for name in ("praxis", "rose", "sculptures", "impressum", "datenschutz"):
+        for name in ("praxis", "quality", "rose", "sculptures", "impressum", "datenschutz"):
             fields[f"{name}_url"] = url(lang, name)
         fields["gallery_links"] = gallery.substitute(fields).rstrip()
         for name, page in pages.items():

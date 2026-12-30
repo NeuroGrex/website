@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#dff1f7">
+<meta name="description" content="Les 44 tests ont réussi. Pourtant, une colonne manquait à l’export. Un cas concret montre comment des modèles d’IA aux rôles distincts peuvent améliorer un logiciel.">
+<title>Quatre colonnes à l’écran, trois à l’export | NeuroGrex</title>
+<link rel="canonical" href="https://neurogrex.de/fr/quality">
+<link rel="alternate" hreflang="en" href="https://neurogrex.de/quality">
+<link rel="alternate" hreflang="de" href="https://neurogrex.de/de/quality">
+<link rel="alternate" hreflang="nl" href="https://neurogrex.de/nl/quality">
+<link rel="alternate" hreflang="fr" href="https://neurogrex.de/fr/quality">
+<link rel="alternate" hreflang="x-default" href="https://neurogrex.de/quality">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/languages.css">
+<link rel="stylesheet" href="/quality.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Aller au contenu</a>
+<header class="wrap kopf">
+  <a aria-label="Accueil de NeuroGrex" class="marke" href="/fr/"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
+  <a class="report" href="/fr/praxis">Étude de cas</a>
+  <nav class="languages" aria-label="Choisir la langue">
+    <button type="button" class="globe" popovertarget="locales" aria-label="FR · Choisir la langue (Français)" title="Choisir la langue">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.75"/>
+        <ellipse cx="12" cy="12" rx="4.25" ry="9.75"/>
+        <path d="M2.25 12h19.5"/>
+      </svg>
+      <span>FR</span>
+      <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    </button>
+    <div id="locales" popover>
+      <a lang="en" hreflang="en" href="/quality"><span aria-hidden="true">EN</span>English</a>
+      <a lang="de" hreflang="de" href="/de/quality"><span aria-hidden="true">DE</span>Deutsch</a>
+      <a lang="nl" hreflang="nl" href="/nl/quality"><span aria-hidden="true">NL</span>Nederlands</a>
+      <a lang="fr" hreflang="fr" href="/fr/quality" aria-current="true"><span aria-hidden="true">FR</span>Français</a>
+    </div>
+  </nav>
+</header>
+
+<main id="inhalt">
+  <article>
+    <header class="wrap opening">
+      <div>
+        <p class="thema">Qualité logicielle et productivité</p>
+        <h1>Quatre colonnes à l’écran. <span>Trois à l’export.</span></h1>
+        <p class="intro">Les 44 tests de cette vue du tableau ont réussi. Une question s’est posée lors de la revue d’architecture. Que se passe-t-il si je masque une colonne, que je recharge le tableau, puis que j’exporte les données ?</p>
+      </div>
+      <figure class="export-demo">
+        <figcaption>Cas de test réel, colonnes et valeurs fictives</figcaption>
+        <fieldset>
+          <legend class="visually-hidden">Comparer les résultats avant et après correction</legend>
+          <input class="visually-hidden" type="radio" name="version" id="before" aria-controls="example-before" checked>
+          <label for="before">Avant la correction</label>
+          <input class="visually-hidden" type="radio" name="version" id="after" aria-controls="example-after">
+          <label for="after">Après la correction</label>
+          <div class="flow">
+            <table>
+              <caption>Tableau après rechargement</caption>
+              <thead><tr><th scope="col">Article</th><th scope="col">Quantité</th><th scope="col">Prix</th><th scope="col">Devise</th></tr></thead>
+              <tbody><tr><td>A12</td><td>6</td><td>42</td><td>EUR</td></tr></tbody>
+            </table>
+            <svg viewBox="0 0 400 72" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+              <defs>
+                <g id="thread">
+                  <path d="M-21 0C-21 29 22 40 22 72M20 0C20 29-20 40-20 72" opacity=".38"/>
+                  <path d="M-13 0C-13 30 14 42 14 72M12 0C12 28-13 42-13 72" opacity=".64"/>
+                  <path d="M-6 0C-6 30 6 42 6 72M5 0C5 30-6 42-6 72M0 0V72" stroke-width="1.5"/>
+                  <circle cy="36" r="4" fill="currentColor"/>
+                </g>
+              </defs>
+              <use href="#thread" x="50"/>
+              <use href="#thread" x="150"/>
+              <use href="#thread" x="250"/>
+              <use href="#thread" x="350" class="joined"/>
+              <g transform="translate(350)" class="broken">
+                <path d="M-20 0Q-18 17 0 29M20 0Q18 17 0 29M-11 0Q-9 17 0 29M11 0Q9 17 0 29M0 0V29" stroke-width="1.5"/>
+                <circle cy="29" r="4" fill="currentColor"/>
+                <path d="M0 37V72" stroke-dasharray="3 5"/>
+              </g>
+            </svg>
+            <div aria-live="polite" aria-atomic="true">
+              <div id="example-before">
+                <table aria-labelledby="out-three">
+                  <thead><tr><th scope="col">Article</th><th scope="col">Quantité</th><th scope="col">Prix</th></tr></thead>
+                  <tbody><tr><td>A12</td><td>6</td><td>42</td></tr></tbody>
+                </table>
+                <span class="missing" aria-hidden="true">?</span>
+                <span id="out-three">Données transmises à la fonction d’export</span>
+                <p>42, mais dans quelle devise ? Il manque toute la colonne.</p>
+              </div>
+              <div id="example-after">
+                <table aria-labelledby="out-four">
+                  <thead><tr><th scope="col">Article</th><th scope="col">Quantité</th><th scope="col">Prix</th><th scope="col">Devise</th></tr></thead>
+                  <tbody><tr><td>A12</td><td>6</td><td>42</td><td>EUR</td></tr></tbody>
+                </table>
+                <span id="out-four">Données transmises à la fonction d’export</span>
+                <p>42 euros. Les quatre colonnes correspondent.</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </figure>
+    </header>
+
+    <section class="weiss" aria-labelledby="case">
+      <div class="wrap chapter">
+        <h2 id="case">Quel affichage fait foi ?</h2>
+        <div class="copy">
+          <p>Vous enregistrez une disposition à quatre colonnes comme affichage par défaut. Vous masquez temporairement la quatrième. Lorsque vous rechargez le tableau, il reprend sa disposition par défaut. Les quatre colonnes sont de nouveau visibles.</p>
+          <p>Lors du développement de notre application de gestion des utilisateurs, deux assistants d’IA ont examiné la même version dans des rôles différents. L’un a recommandé de valider la modification. L’autre a suivi le cheminement des données après le rechargement. La fonction d’export recevait encore la sélection précédente, limitée à trois colonnes.</p>
+          <p>Un seul contre-exemple a suffi pour trancher. L’équipe métier avait demandé que l’export reprenne toutes les colonnes visibles, dans l’ordre où elles apparaissent à l’écran. Depuis la correction, la fonction d’export reprend elle aussi les préférences enregistrées à chaque rechargement du tableau.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dunkel" aria-labelledby="proof">
+      <div class="wrap evidence">
+        <h2 id="proof">Ce que le 45e test a révélé</h2>
+        <p>Nous avons reproduit la séquence avec des données de test. Les chiffres indiquent le nombre de tests réussis sur le total des tests exécutés pour cette vue.</p>
+        <ol>
+          <li><span>44 / 44</span>La version initiale réussit tous les tests existants.</li>
+          <li><span>44 / 45</span>Sur cette même version, seul le nouveau test échoue. Il attend quatre en-têtes de colonne et en reçoit trois.</li>
+          <li><span>45 / 45</span>Après correction, on relance les mêmes tests. Les 45 passent et l’ordre des colonnes est respecté.</li>
+        </ol>
+        <p>Le test vérifie les données transmises à une fonction d’export simulée. Il ne permet pas de conclure sur le contenu d’un fichier final.</p>
+        <details>
+          <summary>Le tableau et l’export pourraient-ils présenter la même erreur ?</summary>
+          <p>Oui. C’est pourquoi le test définit à l’avance les quatre en-têtes attendus et leur ordre. Il vérifie d’abord que le tableau respecte cette référence. Ensuite seulement, il compare les en-têtes transmis à la fonction d’export avec ceux du tableau.</p>
+          <p>Le test vérifie aussi deux lignes de données. Il applique ensuite à la colonne réapparue un filtre qui ne renvoie aucun résultat. Un nouveau clic sur le bouton d’export ne doit alors rien déclencher.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="roles">
+      <div class="wrap chapter">
+        <h2 id="roles">Qui devra demander une précision ?</h2>
+        <div class="copy">
+          <p>Dans notre exemple, la personne qui reçoit le prix de 42 sans indication de devise doit se renseigner. La question risque de revenir à chaque nouvelle liste. La question posée lors de la revue d’architecture a donné lieu à un test qui s’exécute à chaque nouvelle modification. Personne n’a besoin de se souvenir de la discussion initiale.</p>
+          <p>Un deuxième cas tiré du même projet montre à quel point l’affichage peut induire en erreur. Pendant l’enregistrement, l’application empêchait bien de changer d’environnement de travail. Pourtant, la liste déroulante pouvait afficher l’environnement refusé. Comment s’en rendre compte ? À la suite d’une remarque lors de la revue de l’interface, la liste affiche de nouveau l’environnement actif. Un lecteur d’écran peut aussi indiquer la raison du blocage.</p>
+          <p>Avec l’essaim d’IA de NeuroGrex, un spécialiste métier peut confier une question différente à chaque modèle, même pour une petite modification. Quel réglage l’application utilise-t-elle ? Quel réglage l’utilisateur croit-il avoir activé ? En cas de divergence, il revient à l’équipe métier de préciser le comportement attendu.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="limits">
+      <div class="wrap chapter">
+        <h2 id="limits">Quand un avis de plus est-il peu utile ?</h2>
+        <div class="copy">
+          <p>Cinq personnes peuvent compter quatre colonnes sans remarquer que deux ont changé de place. Des modèles d’IA différents peuvent eux aussi partir de la même hypothèse erronée.</p>
+          <p>Un spécialiste du métier muni d’une bonne liste de contrôle aurait peut-être repéré le problème d’export tout aussi vite. Examiner chaque objection prend du temps, même quand il s’agit d’une fausse alerte.</p>
+          <details>
+            <summary>Qu’en dit la recherche ?</summary>
+            <ul>
+              <li><a href="https://www.cs.umd.edu/~mvz/handouts/emp_pbr.pdf" rel="noreferrer" hreflang="en">Basili et al. (1996, PDF)</a> Dans la deuxième expérience, les chercheurs ont regroupé les résultats individuels pour simuler des équipes. Celles qui ont adopté des points de vue différents ont relevé davantage d’erreurs dans les cahiers des charges que celles qui ont appliqué leur méthode habituelle.</li>
+              <li><a href="https://sel.ist.osaka-u.ac.jp/lab-db/betuzuri/archive/380/380.pdf" rel="noreferrer" hreflang="en">Sabaliauskaite et al. (2002, PDF)</a> Dans une étude sur la revue de documents de conception logicielle par des étudiants, les équipes de trois reconstituées après coup ont détecté davantage d’erreurs avec des listes de contrôle.</li>
+              <li><a href="https://proceedings.mlr.press/v267/kim25e.html" rel="noreferrer" hreflang="en">Kim et al. (2025)</a> Dans d’autres tâches, différents modèles de langage ont souvent commis les mêmes erreurs. Aucune de ces études ne portait sur NeuroGrex.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="weiss" aria-labelledby="value">
+      <div class="wrap chapter">
+        <h2 id="value">Quand la qualité fait-elle gagner en productivité ?</h2>
+        <div class="copy">
+          <p>Imaginez deux équipes qui livrent le même nombre de modifications pour un effort identique. Chez l’une, l’export correspond au tableau même après rechargement. Chez l’autre, les destinataires doivent vérifier chaque liste à la main. Si l’on mesure uniquement la vitesse de développement, les deux équipes sont à égalité.</p>
+          <p>Avec NeuroGrex, nous cherchons à rendre ce niveau de vigilance abordable même pour les petites modifications. Deux exemples ne suffisent pas à le démontrer. Pour le vérifier, nous répartirions des tâches comparables par tirage au sort. Des experts métier utiliseraient leur liste de contrôle habituelle pour les unes et y ajouteraient NeuroGrex pour les autres.</p>
+          <p>Les deux groupes disposeraient du même budget pour le temps de travail et l’IA, y compris les demandes de précisions, les fausses alertes et les corrections. Une personne indépendante vérifierait des scénarios définis à l’avance, sans connaître la méthode utilisée.</p>
+          <ul class="outcomes">
+            <li>Parmi les tâches confiées à chaque groupe, combien répondent à toutes les exigences essentielles dans le budget prévu ?</li>
+            <li>Combien de temps les utilisateurs consacrent-ils ensuite à vérifier et à corriger les résultats à la main ?</li>
+            <li>Pour combien de tâches signale-t-on des défauts graves dans les 30 jours suivant la validation ?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap next">
+      <p class="thema">Une question pour votre prochaine recette</p>
+      <p class="question">Après ce clic, que penseriez-vous avoir accompli ? Comment le vérifier ?</p>
+      <div>
+        <a href="/fr/praxis#pruefungen">Voir les résultats des tests dans l’étude de cas <span aria-hidden="true">→</span></a>
+        <a href="mailto:contact@neurogrex.com">contact@neurogrex.com</a>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<footer class="dunkel">
+  <div class="wrap fuss">
+    <span>Le nom NeuroGrex vient de « grex », qui signifie « groupe » ou « troupeau » en latin.</span>
+    <span><a href="/fr/impressum">Mentions légales</a><a href="/fr/datenschutz">Confidentialité</a></span>
+  </div>
+</footer>
+</body>
+</html>
