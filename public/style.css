@@ -99,10 +99,15 @@ figcaption{padding-block:28px 32px;font:500 clamp(20px,2vw,26px)/1.3 "Space Grot
 .pink{background:var(--pink)}
 
 .vorspann{margin-top:12px;max-width:640px;font-size:18px;color:var(--dunst)}
-.schritte{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px 24px}
+.fachrollen{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;color:var(--eis);font-weight:600;text-underline-offset:.2em}
+.fachrollen span{flex:none}
+.schritte{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px 24px}
 .schritte li{border-top:6px solid var(--himmel);padding-top:20px;color:var(--eis)}
 .schritte .pruefung{border-color:var(--pink)}
 .schritte .freigabe{border-color:#fff}
+@media(min-width:532px) and (max-width:1039px){
+  .schritte{grid-template-columns:1fr 1fr}
+}
 
 .fragen{display:flex;flex-wrap:wrap;gap:40px 72px}
 .fragen>div{flex:1 1 320px}

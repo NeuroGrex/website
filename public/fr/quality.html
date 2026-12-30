@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#dff1f7">
-<meta name="description" content="Les 44 tests ont réussi. Pourtant, une colonne manquait à l’export. Un cas concret montre comment des modèles d’IA aux rôles distincts peuvent améliorer un logiciel.">
+<meta name="description" content="Les 44 tests ont réussi. Pourtant, il manquait une colonne. Avec NeuroGrex, des agents d’IA spécialisés peuvent soulever les questions clés dès la conception.">
 <title>Quatre colonnes à l’écran, trois à l’export | NeuroGrex</title>
 <link rel="canonical" href="https://neurogrex.de/fr/quality">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/quality">
@@ -143,9 +143,34 @@
         <h2 id="roles">Qui devra demander une précision ?</h2>
         <div class="copy">
           <p>Dans notre exemple, la personne qui reçoit le prix de 42 sans indication de devise doit se renseigner. La question risque de revenir à chaque nouvelle liste. La question posée lors de la revue d’architecture a donné lieu à un test qui s’exécute à chaque nouvelle modification. Personne n’a besoin de se souvenir de la discussion initiale.</p>
-          <p>Un deuxième cas tiré du même projet montre à quel point l’affichage peut induire en erreur. Pendant l’enregistrement, l’application empêchait bien de changer d’environnement de travail. Pourtant, la liste déroulante pouvait afficher l’environnement refusé. Comment s’en rendre compte ? À la suite d’une remarque lors de la revue de l’interface, la liste affiche de nouveau l’environnement actif. Un lecteur d’écran peut aussi indiquer la raison du blocage.</p>
-          <p>Avec l’essaim d’IA de NeuroGrex, un spécialiste métier peut confier une question différente à chaque modèle, même pour une petite modification. Quel réglage l’application utilise-t-elle ? Quel réglage l’utilisateur croit-il avoir activé ? En cas de divergence, il revient à l’équipe métier de préciser le comportement attendu.</p>
+          <p>L’affichage aussi peut induire en erreur. Pendant l’enregistrement, l’application empêchait bien de changer d’environnement de travail. Pourtant, la liste déroulante pouvait afficher l’environnement refusé. À la suite d’une remarque lors de la revue de l’interface, la liste affiche de nouveau l’environnement actif. Un lecteur d’écran peut aussi indiquer la raison du blocage.</p>
+          <p>Quel réglage l’application utilise-t-elle ? Quel réglage l’utilisateur croit-il avoir activé ? Dans l’essaim d’IA de NeuroGrex, on peut confier chacune de ces questions à un modèle différent. L’équipe métier décide du comportement attendu.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="specialists" aria-labelledby="specialists-title">
+      <div class="wrap specialists">
+        <h2 id="specialists-title">Qui intervient dès la conception ?</h2>
+        <p>Avec NeuroGrex, vous définissez vos propres rôles spécialisés pour les modèles d’IA. Vous précisez quand chacun intervient, la question à traiter et le résultat attendu. Les agents chargés de la sécurité et des bases de données ont ainsi participé dès le départ à la conception de notre assistant de création de comptes.</p>
+        <ul>
+          <li>
+            <h3>Sécurité et assurance qualité</h3>
+            <p>Que doit faire la touche Entrée ?</p>
+            <p>Sur les conseils de l’agent chargé de la sécurité, nous avons ajouté un critère d’acceptation dès la conception. Si l’utilisateur change d’environnement juste avant de confirmer, le bouton « Retour » doit recevoir le focus clavier. Appuyer sur Entrée ne doit alors créer aucun compte.</p>
+          </li>
+          <li>
+            <h3>Bases de données et SQL</h3>
+            <p>L’identifiant est-il encore libre à l’enregistrement ?</p>
+            <p>L’identifiant est libre lors de la vérification, mais déjà pris au moment de l’enregistrement. L’application ne doit alors rien enregistrer pour le nouveau compte. L’agent spécialisé en SQL a décrit ce cas et six autres dès la conception. Tous les sept ont donné lieu à des tests automatisés sur des données fictives.</p>
+          </li>
+          <li>
+            <h3>Identité visuelle</h3>
+            <p>Quelles actions font partie de la recherche ?</p>
+            <p>Sur l’écran d’accueil de notre application de gestion des utilisateurs, plusieurs fonctions distinctes semblaient faire partie de la recherche. L’agent chargé de l’identité visuelle a proposé de les regrouper sous un titre commun. L’équipe a repris cette suggestion et ajouté un titre dans le style des autres rubriques.</p>
+          </li>
+        </ul>
+        <p>Au stade de la conception, il suffit parfois de modifier une phrase. Si la même question se pose une fois le code écrit, il faudra peut-être revoir l’interface, l’accès aux données et les tests.</p>
       </div>
     </section>
 
@@ -172,7 +197,7 @@
         <h2 id="value">Quand la qualité fait-elle gagner en productivité ?</h2>
         <div class="copy">
           <p>Imaginez deux équipes qui livrent le même nombre de modifications pour un effort identique. Chez l’une, l’export correspond au tableau même après rechargement. Chez l’autre, les destinataires doivent vérifier chaque liste à la main. Si l’on mesure uniquement la vitesse de développement, les deux équipes sont à égalité.</p>
-          <p>Avec NeuroGrex, nous cherchons à rendre ce niveau de vigilance abordable même pour les petites modifications. Deux exemples ne suffisent pas à le démontrer. Pour le vérifier, nous répartirions des tâches comparables par tirage au sort. Des experts métier utiliseraient leur liste de contrôle habituelle pour les unes et y ajouteraient NeuroGrex pour les autres.</p>
+          <p>Avec NeuroGrex, nous cherchons à rendre ce niveau de vigilance abordable même pour les petites modifications. Ces exemples ne suffisent pas à le démontrer. Pour le vérifier, nous répartirions des tâches comparables par tirage au sort. Des experts métier utiliseraient leur liste de contrôle habituelle pour les unes et y ajouteraient NeuroGrex pour les autres.</p>
           <p>Les deux groupes disposeraient du même budget pour le temps de travail et l’IA, y compris les demandes de précisions, les fausses alertes et les corrections. Une personne indépendante vérifierait des scénarios définis à l’avance, sans connaître la méthode utilisée.</p>
           <ul class="outcomes">
             <li>Parmi les tâches confiées à chaque groupe, combien répondent à toutes les exigences essentielles dans le budget prévu ?</li>
