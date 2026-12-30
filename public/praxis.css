@@ -462,6 +462,12 @@ table+p{margin-top:17px}
 #leitstand .galerie {
   margin-top: 24px; border-radius: 6px; background: #061418; display: grid; gap: 0;
 }
+#leitstand .galerie .galeriedatum {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  grid-column: 1 / -1; padding: 14px 18px; border-bottom: 1px solid #264145;
+  font: 500 14px/1.45 Inter,sans-serif; color: #fff7ec;
+}
+#leitstand .galerie time { color: #c5d8d8 }
 #leitstand .galerie a {
   display: flex; align-items: center; gap: 16px; padding: 9px 16px;
   color: #fff7ec; line-height: 1.2; text-decoration: none;

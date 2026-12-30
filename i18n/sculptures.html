@@ -28,7 +28,7 @@ $alternates
 $languages
 </header>
 
-<main class="wrap" id="werk" data-start="$art_start" data-records="$sculpture_data">
+<main class="wrap" id="werk" data-start="$art_start" data-levels="$levels" data-records="$sculpture_data">
   <div class="exhibit">
     <section class="intro" aria-labelledby="name">
       <div class="identity">
@@ -50,12 +50,13 @@ $languages
       <div class="focus interactive">
         <div class="lens">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle id="tint" cx="8" cy="8" r="6"/></svg>
-          <select id="trace" aria-label="$highlight" data-prefix="$strand" aria-describedby="trace-note">
+          <select id="trace" aria-label="$highlight" data-prefix="$strand" aria-describedby="trace-note"
+                  data-grouped="$grouped" data-group="$group_trail">
             <option value="-1">$everything</option>
             <optgroup label="$highlight">
-              <option value="29" data-note="$large_note">$by_size</option>
-              <option value="30" data-note="$repeated_note">$by_round</option>
-              <option value="31" data-note="$both_note">$by_both</option>
+              <option value="$large_filter" data-note="$large_note">$by_size</option>
+              <option value="$revised_filter" data-note="$repeated_note">$by_round</option>
+              <option value="$both_filter" data-note="$both_note">$by_both</option>
             </optgroup>
             <optgroup id="strands" label="$tracks"></optgroup>
           </select>
@@ -114,11 +115,16 @@ $viewer_time
       <figcaption>
         <h3>$forms_question</h3>
         <p>$finding</p>
+        <dl class="periods" aria-label="$period_label">
+$period_rows
+        </dl>
+        <p class="trend">$period_note</p>
         <button type="button" class="interactive" id="intersect">$show_finding
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
         </button>
       </figcaption>
       <table>
+        <caption>$all_periods</caption>
         <thead><tr><th scope="col">$change_size</th><th scope="col">$many_heads</th><th scope="col">$share</th></tr></thead>
         <tbody>
 $comparison
@@ -139,9 +145,11 @@ $comparison
         </dl>
       </div>
       <p>$when</p>
+      <p>$scale_note</p>
       <p>$which_sizes</p>
       <p>$which_reviews</p>
       <p>$which_roles</p>
+      <p>$trace_limits</p>
       <p>$geometry</p>
     </details>
     <p class="interactive" id="keys">$art_keys $pick_hint</p>

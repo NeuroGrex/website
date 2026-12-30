@@ -165,6 +165,12 @@ section .motto{padding-block:clamp(72px,10vw,128px);font:500 clamp(34px,6.6vw,84
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
   background: #061418; border-radius: 6px; margin-bottom: clamp(32px,5vw,70px);
 }
+.einblick .galerie .galeriedatum {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  grid-column: 1 / -1; padding: 14px 18px; border-bottom: 1px solid #264145;
+  font: 500 14px/1.45 Inter,sans-serif; color: #fff7ec;
+}
+.einblick .galerie time { color: #c5d8d8 }
 .einblick .galerie a {
   display: grid; grid-template-rows: auto 1fr auto; gap: 14px; align-items: start;
   padding: clamp(16px,2.4vw,36px); color: #fff7ec; text-decoration: none;

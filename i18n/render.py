@@ -3,13 +3,13 @@ import argparse
 import base64
 import hashlib
 import json
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 from string import Template
 from urllib.parse import quote
 
-from sculptures import records
+from sculptures import MAX_TRACKS, records
 
 SOURCE = Path(__file__).resolve().parent
 PUBLIC = SOURCE.parent / "public"
@@ -57,8 +57,8 @@ def sculpture():
     if set(data) != {"start", "end", "merges", "decisions", "petals"}:
         raise ValueError("Nur Zeitgrenzen, Tagessummen und Blütengruppen sind zulässig.")
     days = (date.fromisoformat(data["end"]) - date.fromisoformat(data["start"])).days
-    if not 1 <= days <= 90:
-        raise ValueError("Die Geometrie unterstützt bis zu 90 Schichten.")
+    if days < 1:
+        raise ValueError("Die Rose braucht mindestens einen Tag nach dem Projektstart.")
     for key in ("merges", "decisions"):
         series = data[key]
         if (len(series) != days + 1 or series[0] != 0 or
@@ -97,11 +97,37 @@ def size_table(lang, classes):
     return "\n".join(rows)
 
 
+def period_rows(lang, start, days, periods):
+    """Zwei aufeinanderfolgende Zeiträume, bei ungerader Tageszahl ist der zweite länger."""
+    months = {
+        "de": "Jan. Feb. März Apr. Mai Juni Juli Aug. Sept. Okt. Nov. Dez.",
+        "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+        "nl": "jan. feb. mrt. apr. mei jun. jul. aug. sep. okt. nov. dec.",
+        "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.",
+    }[lang].split()
+
+    def label(day):
+        stamp = date.fromisoformat(start) + timedelta(days=day)
+        suffix = "." if lang == "de" else "er" if lang == "fr" and stamp.day == 1 else ""
+        return f'<time datetime="{stamp}">{stamp.day}{suffix} {months[stamp.month - 1]}</time>'
+
+    cut = (days + 1) // 2
+    rows = []
+    for (first, last), values in zip(((0, cut - 1), (cut, days)), periods):
+        n, total = values[-1]
+        suffix = " %" if lang in ("fr", "de") else "%"
+        share = f"{100 * n / total:.0f}{suffix}" if total else "–"
+        rows.append(f'          <div><dt>{label(first)} – {label(last)}</dt>'
+                    f'<dd>{n} / {total}</dd><dd>{share}</dd></div>')
+    return "\n".join(rows)
+
+
 def render():
     pages = {name: template(name) for name in PAGES}
     data, days = sculpture()
     shapes = records(data["merges"])
     classes = shapes.pop("classes")
+    periods = shapes.pop("periods")
     hashes = {"art_hash": integrity("rose.js"), "sculptures_hash": integrity("sculptures.js")}
     viewer = {key: template("viewer-" + key) for key in ("tools", "time")}
     gallery = template("gallery")
@@ -125,8 +151,11 @@ def render():
         separator = {"de": ".", "nl": ".", "en": ",", "fr": "\u202f"}[lang]
         fields.update(hashes)
         fields["comparison"] = size_table(lang, classes)
+        fields["period_rows"] = period_rows(lang, data["start"], days, periods)
         for key, value in shapes.items():
             fields[key] = f"{value:,}".replace(",", separator) if isinstance(value, int) else value
+        # Erst mit aktuellen Summen und Daten in die übersetzten Sätze einsetzen.
+        fields.update(large_filter=MAX_TRACKS, revised_filter=MAX_TRACKS + 1, both_filter=MAX_TRACKS + 2)
         fields.update(
             art_start=data["start"], art_end=data["end"],
             art_merges=" ".join(map(str, data["merges"])),
@@ -136,6 +165,12 @@ def render():
             art_total=f'{sum(data["merges"]):,}'.replace(",", separator),
             art_total_decisions=f'{sum(data["decisions"]):,}'.replace(",", separator),
         )
+        for key in ("art_teaser", "art_petals", "forms_intro", "shell_teaser", "which_sizes",
+                    "which_reviews", "which_roles", "trace_limits", "group_trail", "finding", "show_finding"):
+            fields[key] = fields[key].format(
+                **fields, posts=fields["total_posts"], requests=fields["total_requests"],
+                large_count=classes[-1][0], large_total=classes[-1][1],
+            )
         for key, part in viewer.items():
             fields[f"viewer_{key}"] = part.substitute(fields).rstrip()
         for name in ("praxis", "rose", "sculptures", "impressum", "datenschutz"):

@@ -4,12 +4,14 @@ import copy
 import hashlib
 import json
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from html.parser import HTMLParser
+from unittest.mock import patch
 from urllib.parse import parse_qs, urljoin, urlsplit
 
-from render import CONTACT_EMAIL, PUBLIC, SOURCE, NAMES, PAGES, SITE, url
-from sculptures import validate
+from prepare_traces import prepare
+from render import CONTACT_EMAIL, PUBLIC, SOURCE, NAMES, PAGES, SITE, sculpture, url
+from sculptures import LEVELS, MAX_TRACKS, classes, validate
 
 
 def digest(filename):
@@ -39,6 +41,8 @@ class SiteTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pages = {}
+        cls.gallery = json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8"))
+        cls.rose = json.loads((SOURCE / "rose-data.json").read_text(encoding="utf-8"))
         for lang in NAMES:
             for name in PAGES:
                 file = PUBLIC / url(lang, "index").lstrip("/") / f"{name}.html"
@@ -98,7 +102,7 @@ class SiteTest(unittest.TestCase):
                 start = date.fromisoformat(main["data-start"])
                 end = date.fromisoformat(page.find("time")[0]["datetime"])
                 days = (end - start).days
-                self.assertEqual((start, end, days), (date(2026, 10, 8), date(2026, 12, 28), 81))
+                self.assertEqual((start, end, days), (date(2026, 10, 8), date(2026, 12, 30), 83))
                 slider = page.find("input")[0]
                 self.assertEqual([slider[k] for k in ("min", "max", "step", "value")],
                                  ["0", str(days), "1", str(days)])
@@ -106,14 +110,24 @@ class SiteTest(unittest.TestCase):
                 choices = list(map(int, main["data-decisions"].split()))
                 self.assertEqual((len(merges), len(choices)), (days + 1, days + 1))
                 self.assertEqual(merges[:8], [0] * 7 + [4])
-                self.assertEqual((sum(merges), sum(choices)), (1524, 726))
+                self.assertEqual((sum(merges), sum(choices)), (1540, 733))
                 petals = [list(map(int, group.split(","))) for group in main["data-petals"].split()]
                 self.assertEqual(len(petals), 42)
                 self.assertEqual(sum(group[0] for group in petals), sum(merges))
                 catalog = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))
-                self.assertIn(catalog["art_petals"], page.strings)
+                total = {"en": "1,540", "de": "1.540", "nl": "1.540", "fr": "1 540"}[lang]
+                self.assertIn(catalog["art_petals"].format(art_total=total), page.strings)
                 self.assertEqual({b["data-mode"] for b in page.find("button") if "data-mode" in b},
                                  {"both", "rose", "strata"})
+
+    def test_long_rose(self):
+        for length in (91, 365):
+            data = copy.deepcopy(self.rose)
+            data["end"] = (date.fromisoformat(data["start"]) + timedelta(days=length)).isoformat()
+            for field in ("merges", "decisions"):
+                data[field].extend([0] * (length + 1 - len(data[field])))
+            with self.subTest(days=length), patch("render.json.loads", return_value=data):
+                self.assertEqual(sculpture(), (data, length))
 
     def test_gallery(self):
         integrity = digest("sculptures.js")
@@ -130,55 +144,98 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual([el["src"] for el in page.find("img")], ["/knot.webp", "/nautilus.webp"])
                 self.assertIn(url(lang, "rose"), [a["href"] for a in page.find("a")])
                 slider = page.find("input")[0]
-                self.assertEqual([slider[k] for k in ("min", "max", "step", "value")], ["0", "81", "1", "81"])
+                self.assertEqual([slider[k] for k in ("min", "max", "step", "value")], ["0", "83", "1", "83"])
                 rose = self.pages[url(lang, "rose")].find("main")[0]
                 data = page.find("main")[0]
                 self.assertEqual(data["data-start"], rose["data-start"])
                 self.assertRegex(data["data-records"], r"^[0-9,\[\]]+$")
                 rows = json.loads(data["data-records"])
-                validate(rows, list(map(int, rose["data-merges"].split())))
-                self.assertEqual(rows, json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8")))
+                validate(self.gallery, list(map(int, rose["data-merges"].split())))
+                self.assertEqual(rows, self.gallery["days"])
+                self.assertEqual(list(map(int, data["data-levels"].split())), list(LEVELS))
+                self.assertEqual(page.find("select")[0]["data-grouped"], str(self.gallery["grouped"]))
+                filters = [int(el["value"]) for el in page.find("option") if "data-note" in el]
+                self.assertEqual(filters, [MAX_TRACKS, MAX_TRACKS + 1, MAX_TRACKS + 2])
+                self.assertEqual([el["datetime"] for el in page.find("time")[1:]],
+                                 ["2026-10-08", "2026-11-18", "2026-11-19", "2026-12-30"])
+                text = " ".join(page.strings).replace(" ", "")
+                for label in ("65 / 114", "25 / 96", "57%", "26%"):
+                    self.assertIn(label, text)
+                self.assertNotRegex(text, r"\{\w+\}|(?i:anonym|anoniem)")
                 self.assertEqual([(m["value"], m["max"]) for m in page.find("meter")],
-                                 [("20", "169"), ("54", "306"), ("122", "446"), ("89", "203")])
+                                 [("20", "170"), ("54", "309"), ("123", "449"), ("90", "210")])
 
     def test_counts(self):
-        rows = json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(rows), 82)
-        self.assertEqual(sum(bool(day[1]) for day in rows), 72)
-        self.assertEqual([sum(col) for col in zip(*(d[0] for d in rows))], [4091, 835, 409, 8, 942])
+        rows = self.gallery["days"]
+        self.assertEqual(classes(rows[:42]), [(15, 111), (48, 214), (105, 332), (65, 114)])
+        self.assertEqual(classes(rows[42:]), [(5, 59), (6, 95), (18, 117), (25, 96)])
+        self.assertEqual(len(rows), 84)
+        self.assertEqual(sum(bool(day[1]) for day in rows), 74)
+        self.assertEqual([sum(col) for col in zip(*(d[0] for d in rows))], [4121, 835, 409, 8, 954])
         sizes, depths = [0] * 5, [0] * 10
         for _, bins, _, _ in rows:
             for size, depth, count in bins:
                 sizes[size] += count
                 depths[depth] += count
-        self.assertEqual(sizes, [400, 169, 306, 446, 203])
-        self.assertEqual(depths, [267, 931, 215, 72, 26, 10, 0, 1, 1, 1])
-        self.assertEqual(sum(depths[2:]), 326)
-        self.assertEqual(sum(i * count for i, count in enumerate(depths)), 1755)
-        self.assertEqual(sum((i - 1) * depths[i] for i in range(2, 10)), 498)
+        self.assertEqual(sizes, [402, 170, 309, 449, 210])
+        self.assertEqual(depths, [269, 943, 217, 72, 26, 10, 0, 1, 1, 1])
+        self.assertEqual(sum(depths[2:]), 328)
+        self.assertEqual(sum(i * count for i, count in enumerate(depths)), 1771)
+        self.assertEqual(sum((i - 1) * depths[i] for i in range(2, 10)), 500)
         actors = [item for day in rows for item in day[2]]
         pairs = [item for day in rows for item in day[3]]
-        self.assertEqual(len(actors), 685)
-        self.assertEqual(sum(a[1] for a in actors), 16871)
-        self.assertEqual(sum(a[2] for a in actors), 105)
-        self.assertEqual([sum(a[3] == flags for a in actors) for flags in range(4)], [148, 285, 174, 78])
-        self.assertEqual((len(pairs), len({(a, b) for a, b, _ in pairs})), (1719, 183))
-        self.assertEqual(sum(k for _, _, k in pairs), 10045)
+        self.assertEqual((self.gallery["sources"], self.gallery["grouped"]), (29, 7))
+        self.assertEqual((self.gallery["posts"], self.gallery["requests"]), (17047, 114))
+        self.assertEqual(len(actors), 700)
+        self.assertEqual(sum(a[2] for a in actors), 31)
+        self.assertEqual([sum(a[3] == flags for a in actors) for flags in range(4)], [154, 290, 178, 78])
+        self.assertEqual((len(pairs), len({(a, b) for a, b, _ in pairs})), (1734, 168))
+
+    def test_prepare_traces(self):
+        actors = [[i, 128, 0, 0] for i in range(1, 31)]
+        rare = [[31, 5, 3, 1], [32, 3, 1, 2]]
+        links = [[1, 31, 4], [1, 32, 2], [31, 32, 1]]
+        rows = [
+            [[0, 0, 0, 0, 0], [], actors + [[31, 0, 2, 0]], [[1, 2, 1]]],
+            [[10, 0, 0, 0, 0], [[4, 10, 1]], actors + rare, links],
+        ] + [[[0, 0, 0, 0, 0], [[1, 0, 1]], actors, []]] * 2
+        data = prepare(rows, [0, 1, 1, 1])
+        self.assertEqual((data["sources"], data["grouped"]), (32, 2))
+        self.assertEqual((data["posts"], data["requests"]), (4 * 30 * 128 + 8, 6))
+        first, second = data["days"][:2]
+        self.assertEqual(len(first[2]), 30)
+        self.assertEqual(first[2][0], [1, 7, 0, 0])
+        self.assertFalse(first[3])
+        self.assertEqual(second[2][-1], [31, 3, 1, 3])
+        self.assertEqual(len(second[3]), 1)
+        self.assertEqual(second[3][0][1:], [31, 1])
+        second[3][0][-1] = 2
+        with self.assertRaises(ValueError):
+            validate(data, [0, 1, 1, 1])
 
     def test_rejects_bad_data(self):
-        rows = json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8"))
-        merges = json.loads((SOURCE / "rose-data.json").read_text(encoding="utf-8"))["merges"]
+        rows = self.gallery["days"]
+        merges = self.rose["merges"]
+        exposed = copy.deepcopy(self.gallery)
+        exposed.update(sources=24, grouped=0)
+        exposed["days"][0][2].append([24, 1, 0, 0])
+        for invalid in (rows, exposed, dict(self.gallery, extra="name"), dict(self.gallery, grouped=1),
+                        dict(self.gallery, sources=True), dict(self.gallery, posts=1),
+                        dict(self.gallery, requests=-1), dict(self.gallery, sources=31)):
+            with self.assertRaises(ValueError):
+                validate(invalid, merges)
         day = next(i for i, d in enumerate(rows) if d[3])
         for field, wrong in (
             (0, [0, 0, 0, 0, True]), (0, [0, 0, 0, 0, 0, "name"]),
-            (1, [[4, 10, 1]]), (1, [[2, 1, 1.5]]), (1, []),
+            (1, [[4, 100000, 1]]), (1, [[2, 1, 1.5]]), (1, []),
+            (2, [[1, 8, 0, 0]]), (2, [[1, 1, 2, 0]]), (2, rows[day][2] * 2),
             (2, [[1, "identifier", 1, 0]]), (2, [[30, 2, 1, 0]]), (2, [[1, 2, 1, 4]]),
             (3, [[1, 1, 1]]), (3, [[1, 30, 1]]), (3, {"a": 1}),
             (3, rows[day][3] * 2),
         ):
             with self.subTest(field=field, value=wrong):
-                changed = copy.deepcopy(rows)
-                changed[day][field] = wrong
+                changed = copy.deepcopy(self.gallery)
+                changed["days"][day][field] = wrong
                 with self.assertRaises(ValueError):
                     validate(changed, merges)
 

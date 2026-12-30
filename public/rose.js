@@ -248,13 +248,13 @@ function camera(state, width, pixelHeight, focus) {
 
 // A single, fixed studio light casts shadows between the overlapping sheets.
 // One depth pass is sufficient until the shape changes.
-const vertex = `#version 300 es
+const vertex = count => `#version 300 es
 precision highp float;
 layout(location=0) in vec3 position;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec4 design;
 layout(location=3) in vec2 part;
-uniform vec4 pieces[240];
+layout(std140) uniform Parts { vec4 pieces[${count}]; };
 uniform mat3 camera;
 uniform vec2 scale;
 uniform float focus;
@@ -439,7 +439,8 @@ function program(gl, vsSource, fsSource) {
     throw new Error(logs.join(' ') || gl.getProgramInfoLog(handle));
   }
   const uniforms = {};
-  for (const key of ['pieces', 'camera', 'scale', 'focus', 'depthPass', 'material', 'lightMap']) {
+  gl.uniformBlockBinding(handle, gl.getUniformBlockIndex(handle, 'Parts'), 0);
+  for (const key of ['camera', 'scale', 'focus', 'depthPass', 'material', 'lightMap']) {
     uniforms[key] = gl.getUniformLocation(handle, key);
   }
   return { handle, uniforms };
@@ -498,8 +499,16 @@ function upload(gl, mesh, resolution) {
 }
 
 function renderer(gl, mesh, quick = mesh) {
-  const paint = program(gl, vertex, fragment);
-  const depth = program(gl, vertex, '#version 300 es\nvoid main(){}');
+  // One vec4 per part, shared between both passes and both levels of detail.
+  const bytes = mesh.parts.length * 4 * Float32Array.BYTES_PER_ELEMENT;
+  if (bytes > gl.getParameter(gl.MAX_UNIFORM_BLOCK_SIZE)) throw new Error('Use Canvas for a long timeline');
+  const source = vertex(mesh.parts.length);
+  const paint = program(gl, source, fragment);
+  const depth = program(gl, source, '#version 300 es\nvoid main(){}');
+  const parts = gl.createBuffer();
+  gl.bindBuffer(gl.UNIFORM_BUFFER, parts);
+  gl.bufferData(gl.UNIFORM_BUFFER, bytes, gl.DYNAMIC_DRAW);
+  gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, parts);
   const full = upload(gl, mesh, 1536);
   const light = upload(gl, quick, 512);
   gl.enable(gl.DEPTH_TEST);
@@ -515,7 +524,6 @@ function renderer(gl, mesh, quick = mesh) {
       gl.viewport(0, 0, shadows ? resolution : gl.drawingBufferWidth, shadows ? resolution : gl.drawingBufferHeight);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(prog.handle);
-      gl.uniform4fv(u.pieces, pose.sizes);
       gl.uniform1f(u.focus, view.focus);
       gl.uniformMatrix3fv(u.camera, false, view.cols);
       gl.uniform2fv(u.scale, view.scale);
@@ -526,6 +534,10 @@ function renderer(gl, mesh, quick = mesh) {
         gl.drawElements(gl.TRIANGLES, end - first, gl.UNSIGNED_INT, 4 * first);
       }
     };
+    if (pose !== lastPose) {
+      gl.bindBuffer(gl.UNIFORM_BUFFER, parts);
+      gl.bufferSubData(gl.UNIFORM_BUFFER, 0, pose.sizes);
+    }
     if (pose !== lastPose || model !== lastModel) {
       ranges = batches(model.mesh, pose.sizes);
       pass(depth, true);
