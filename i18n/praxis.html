@@ -31,7 +31,7 @@ $alternates
     <a href="#verantwortung">$data_link</a>
   </nav>
   <div class="direkt">
-    <a class="rahmen" href="#pilot">$conversation_nav <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+    <a class="rahmen" href="#rueckblick">$reflection_nav <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
 $languages
     <details class="menue">
       <summary>$menu</summary>
@@ -42,7 +42,7 @@ $languages
         <a href="#pruefungen">$tests_nav</a>
         <a href="#leitstand">$dashboard_nav</a>
         <a href="#verantwortung">$data_link</a>
-        <a class="compact-only" href="#pilot">$conversation_nav</a>
+        <a class="compact-only" href="#rueckblick">$reflection_nav</a>
       </nav>
     </details>
   </div>
@@ -117,7 +117,6 @@ $languages
       </details>
     </fieldset>
     <p class="schluss">$price_takeaway</p>
-    <a class="link" href="#pilot">$price_talk <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
    </div>
   </div>
  </section>
@@ -426,26 +425,17 @@ $gallery_links
    </div>
  </section>
 
- <section id="pilot" class="dunkel" aria-labelledby="titel-pilot">
+ <section id="rueckblick" class="dunkel" aria-labelledby="titel-rueckblick">
   <div class="breite kapitel paar">
     <div>
-      <p class="rubrik">$next_question</p>
-      <h2 id="titel-pilot">$pilot_question</h2>
+      <p class="rubrik">$reflection_nav</p>
+      <h2 id="titel-rueckblick">$reflection_title</h2>
       <img class="zug" src="/schwarm-zug.svg" width="580" height="170" loading="lazy" alt="">
     </div>
     <div>
-      <p class="vorspann">$pilot_intro</p>
-      <p>$pilot_terms</p>
-      <details class="agenda">
-        <summary>$agenda</summary>
-        <dl>
-          <div><dt>$five_min</dt><dd>$problem</dd></div>
-          <div><dt>$ten_min</dt><dd>$solution</dd></div>
-          <div><dt>$ten_min</dt><dd>$prerequisites</dd></div>
-          <div><dt>$five_min</dt><dd>$next_step</dd></div>
-        </dl>
-      </details>
-      <a class="knopf mail" href="mailto:$contact_email?subject=$mail_subject">$contact_email <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+      <p class="vorspann">$reflection_limit</p>
+      <p>$reflection_example</p>
+      <a class="link" href="$quality_url#specialists">$specialists_link <span aria-hidden="true">→</span></a>
     </div>
   </div>
  </section>

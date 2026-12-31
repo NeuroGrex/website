@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroGrex – Software development with a swarm of AI models</title>
-<meta name="description" content="One domain expert built two applications with NeuroGrex. AI models implement the rules and check edge cases. The team that knows the work makes the decisions.">
+<title>NeuroGrex – My personal AI software project</title>
+<meta name="description" content="I spent my spare time building two applications with several AI models. Here are the questions that came up and what I learned from the tests.">
 <meta name="theme-color" content="#dff1f7">
 <link rel="canonical" href="https://neurogrex.de/">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/">
@@ -23,14 +23,14 @@
 <header class="wrap kopf">
   <a aria-label="NeuroGrex home" class="marke" href="/"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
   <nav class="abschnitte" aria-label="Main navigation">
-    <a href="/praxis">Case study</a>
+    <a href="/praxis">Project log</a>
+    <a href="#galerie">Sculptures</a>
     <a href="#daten">Data access</a>
-    <a href="#ablauf">Process</a>
-    <a href="#kontrolle">Oversight</a>
-    <a href="#einfuehrung">Rollout</a>
-    <a href="#kontakt">Contact</a>
+    <a href="#ablauf">AI roles</a>
+    <a href="#kontrolle">Decisions</a>
+    <a href="/quality">Quality</a>
   </nav>
-  <a class="praxislink" href="/praxis">Case study</a>
+  <a class="praxislink" href="/praxis">Project log</a>
   <nav class="languages" aria-label="Choose language">
     <button type="button" class="globe" popovertarget="locales" aria-label="EN · Choose language (English)" title="Choose language">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -51,31 +51,34 @@
   <details class="menue">
     <summary>Menu</summary>
     <nav aria-label="Menu">
-      <a class="compact-only" href="/praxis">Case study</a>
+      <a class="compact-only" href="/praxis">Project log</a>
+      <a href="#galerie">Sculptures</a>
       <a href="#daten">Data access</a>
-      <a href="#ablauf">Process</a>
-      <a href="#kontrolle">Oversight</a>
-      <a href="#einfuehrung">Rollout</a>
-      <a href="#kontakt">Contact</a>
+      <a href="#ablauf">AI roles</a>
+      <a href="#kontrolle">Decisions</a>
+      <a href="/quality">Quality</a>
     </nav>
   </details>
 </header>
 
 <main id="inhalt">
   <section class="wrap start">
-    <h1>AI models write and review code. Your team decides.</h1>
+    <div class="leitfrage">
+      <p class="thema">My personal software project</p>
+      <h1>How far can I get with a swarm of AI models?</h1>
+    </div>
     <div class="einstieg">
-      <p>One AI model turns your rule into code. A second looks for the case the rule leaves open. Your team decides what should happen. A test records that decision.</p>
-      <a class="knopf" href="#kontakt">Get in touch</a>
+      <p>At work I usually write software requirements. In my spare time I wanted to see if I could build the software myself. I gave the AI models different specialist roles.</p>
+      <a class="knopf" href="#ablauf">How the swarm works</a>
     </div>
   </section>
 
   <section class="wrap einblick" aria-labelledby="praxis-titel">
     <div class="einblick-kopf">
-      <h2 id="praxis-titel">One domain expert. Two applications. 81 days.</h2>
-      <a href="/praxis">Explore the case study <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <h2 id="praxis-titel">My first 81 days with NeuroGrex</h2>
+      <a href="/praxis">Read the project log <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
     </div>
-    <p class="programme">A domain expert used the NeuroGrex AI swarm to build two applications. One manages users. The other handles material transfers.</p>
+    <p class="programme">I built two applications during this period, one to manage user accounts and one to handle material transfers. These figures come from the project history.</p>
     <dl>
       <div>
         <dt>From work item to code merge</dt>
@@ -90,23 +93,23 @@
       <div>
         <dt>Documented project decisions</dt>
         <dd>726</dd>
-        <dd>The project lead set business rules, made technical decisions and defined how the AI models worked together.</dd>
+        <dd>I recorded the rules the software should follow, the technical decisions I made and how I divided the work among the AI models.</dd>
       </div>
     </dl>
     <div class="wege">
       <p>Project started on 8 October 2026</p>
-      <nav aria-label="Explore the project">
-        <a href="/praxis#frage">Try the pricing example</a>
+      <nav aria-label="In the project log">
+        <a href="/praxis#frage">The question behind 42</a>
         <a href="/praxis#tempo">Timings and methodology</a>
         <a href="/quality">What 44 tests missed</a>
         <a href="/praxis#leitstand">Open the dashboard</a>
       </nav>
     </div>
-    <nav class="galerie" aria-label="3D data sculptures">
+    <nav class="galerie" id="galerie" aria-label="3D data sculptures">
       <span class="galeriedatum">3D data sculptures <time datetime="2026-12-30">30 December 2026</time></span>
       <a href="/rose">
         <img src="/rose.webp" width="1000" height="1000" alt="" loading="lazy" decoding="async">
-        <span><strong>Rose of Time</strong><small>Watch the first 83 days of the project unfold in 3D.</small></span>
+        <span><strong>Rose of Time</strong><small>The first 83 days of my project in 3D.</small></span>
         <span class="oeffnen">Explore the 3D sculpture <span aria-hidden="true">→</span></span>
       </a>
       <a href="/sculptures">
@@ -125,13 +128,13 @@
   <section id="daten" class="weiss" aria-labelledby="daten-titel">
     <div class="wrap datenschutz">
       <div>
-        <p class="thema">Data protection in this project</p>
+        <p class="thema">Data protection during development</p>
         <h2 id="daten-titel">What could the AI see?</h2>
       </div>
       <div>
         <p><strong>No AI system had direct access to the company’s IT systems during the development of either application.</strong></p>
-        <p>While designing the queries, the domain expert identified which facts about the data structure were essential. He decided which details to share with the models after cleaning the data.</p>
-        <a href="/praxis#verantwortung">How the expert controlled what was shared</a>
+        <p>As I wrote each query, I checked which details of the data structure I needed. I removed sensitive information and decided which parts of the results to share with the models.</p>
+        <a href="/praxis#verantwortung">How I checked the data before sharing it</a>
       </div>
     </div>
   </section>
@@ -146,14 +149,14 @@
 
   <section class="dunkel" id="ablauf">
     <div class="wrap">
-      <h2>Which specialist roles does your project need?</h2>
-      <p class="vorspann">With NeuroGrex, you define your own roles for AI models. For each task, you decide who helps shape the design from the start, who reviews the implementation and who makes the final call.</p>
+      <h2>Who helps shape the design?</h2>
+      <p class="vorspann">In NeuroGrex I define a task for each specialist role. When I designed the steps for creating a user account, I brought in the security and database roles from the start.</p>
       <a class="fachrollen" href="/quality#specialists">See three specialist roles at work <span aria-hidden="true">→</span></a>
       <ol class="schritte">
-        <li><h3>Brief</h3><p>Your team describes the goal. An AI agent breaks the work into tasks and brings in the right specialists for critical steps.</p></li>
-        <li><h3>Design and code</h3><p>While one agent designs the steps users see on screen, another works out what could go wrong when they save. Both shape the code and the tests.</p></li>
-        <li class="pruefung"><h3>Review</h3><p>A second model reviews the change and can send it back for revision. You can choose a model from a different provider for this review.</p></li>
-        <li class="freigabe"><h3>Approval</h3><p>You decide who approves changes and when they can be merged automatically after passing review.</p></li>
+        <li><h3>The task</h3><p>I describe a process I know from my daily work. An AI agent breaks it down into individual tasks.</p></li>
+        <li><h3>Design and code</h3><p>One role designs the steps on screen. Another asks what happens if two people choose the same username at the same time.</p></li>
+        <li class="pruefung"><h3>Review</h3><p>A second model reviews the change and can send it back for revision. I usually choose a model from a different provider for that review.</p></li>
+        <li class="freigabe"><h3>Approval</h3><p>I decide which rules apply and which changes can be merged automatically once they pass review.</p></li>
       </ol>
     </div>
   </section>
@@ -161,40 +164,25 @@
   <section class="weiss" id="kontrolle">
     <div class="wrap fragen">
       <div>
-        <h2>What IT, audit and legal teams agree on first</h2>
-        <p>Before work begins, we agree on who can make each decision.</p>
+        <h2>Which decisions are mine?</h2>
+        <p>A rule can sound perfectly clear until two models interpret it differently. That’s where things get interesting for me.</p>
       </div>
       <dl>
-        <div><dt>Who decides when a rule is unclear?</dt><dd>Your business team names the people responsible. They specify the result the software should produce in an edge case.</dd></div>
-        <div><dt>What can we trace later?</dt><dd>The project history links each proposed change to its reviews and documented decisions.</dd></div>
-        <div><dt>Which AI models can we use?</dt><dd>You can combine models from several providers. The choice depends on the task and your data processing requirements.</dd></div>
-        <div><dt>Who can access which data?</dt><dd>Your business, IT and data protection teams agree on what the models can see and who can approve sharing that information.</dd></div>
+        <div><dt>How can a date be ambiguous?</dt><dd>In my fictional example, a price changes on 1 May. The service was provided in April and invoiced in May. I have to decide which date counts.</dd></div>
+        <div><dt>How do I record that decision?</dt><dd>I spell out the result I expect for that particular edge case. A test checks whether the rule still holds after each change.</dd></div>
+        <div><dt>What if I switch models?</dt><dd>I define each role independently of the model that takes it on. That lets me put the same review question to models from different providers.</dd></div>
+        <div><dt>What can I trace later?</dt><dd>The project history shows which change was proposed for a task, what concerns came up and how the decision was made.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="hell" id="einfuehrung">
-    <div class="wrap">
-      <h2>Start small, then roll out</h2>
-      <div class="phasen">
-        <div><h3>Pilot</h3><p>One clearly scoped project, one point of contact and clear criteria for success or stopping.</p></div>
-        <div><h3>Adaptation</h3><p>We tailor roles, the depth of review and approval steps to your existing policies.</p></div>
-        <div><h3>Operations</h3><p>More teams join, following the same rules and keeping the same records.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="dunkel">
-    <p class="wrap motto"><span>Trust grows</span> <span>through verification.</span></p>
-  </section>
-
-  <section class="pink" id="kontakt">
-    <div class="wrap gespraech">
+  <section class="dunkel" aria-labelledby="artikel-titel">
+    <div class="wrap lesetipp">
+      <h2 id="artikel-titel">Four columns on screen. <span>Three in the export.</span></h2>
       <div>
-        <h2>Which project should we start with?</h2>
-        <p>Let’s find out in a first conversation. Your IT security team is welcome to join from the start.</p>
+        <p>All 44 tests for the table view passed. During the architecture review, one question came up. Which columns actually reach the export function after the table reloads?</p>
+        <a href="/quality">How one question led to a 45th test <span aria-hidden="true">→</span></a>
       </div>
-      <a class="knopf" href="mailto:contact@neurogrex.com">contact@neurogrex.com</a>
     </div>
   </section>
 </main>

@@ -24,7 +24,7 @@ Englisch ist die Standardsprache unter `/`. Der Globus öffnet die entsprechende
 
 Die Texte stehen in `i18n/{en,de,nl,fr}.json`. Für gemeinsame Änderungen die HTML-Vorlagen in `i18n/` bearbeiten. Der deutsche Wortlaut von Impressum und Datenschutzerklärung ist aus jeder Übersetzung verlinkt. Neue Textschlüssel in allen vier Sprachdateien ergänzen.
 
-Die Kontaktadresse für alle Sprachen steht als `CONTACT_EMAIL` in `i18n/render.py`. Die Weiterleitung in Cloudflare Email Routing wird separat verwaltet.
+Die Website dokumentiert ein privates Entwicklungsprojekt. Die Startseite führt zu Fachrollen, Projektbericht, Skulpturen und Qualitätsartikel. Die Kontaktdaten stehen in Impressum und Datenschutzerklärung. Die Kontaktadresse für alle Sprachen steht als `CONTACT_EMAIL` in `i18n/render.py`. Die Weiterleitung in Cloudflare Email Routing wird separat verwaltet.
 
 Nach Änderungen die statischen Seiten mit Python ab 3.9 neu erzeugen, prüfen und zusammen mit den Quellen einchecken. Es sind keine zusätzlichen Python-Pakete nötig.
 

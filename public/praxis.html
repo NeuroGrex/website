@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#062633">
-<meta name="description" content="One domain expert built two applications with NeuroGrex. See how a question becomes a rule and how long it takes to merge the code.">
-<title>NeuroGrex in practice – One domain expert, two applications</title>
+<meta name="description" content="How I built two applications in my spare time. My project log covers the decisions, tests and measurements from the first 81 days.">
+<title>My first 81 days with NeuroGrex – Project log</title>
 <link rel="canonical" href="https://neurogrex.de/praxis">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/praxis">
 <link rel="alternate" hreflang="de" href="https://neurogrex.de/de/praxis">
@@ -36,7 +36,7 @@
     <a href="#verantwortung">Data access</a>
   </nav>
   <div class="direkt">
-    <a class="rahmen" href="#pilot">Let’s talk <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+    <a class="rahmen" href="#rueckblick">Reflections <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
   <nav class="languages" aria-label="Choose language">
     <button type="button" class="globe" popovertarget="locales" aria-label="EN · Choose language (English)" title="Choose language">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -63,7 +63,7 @@
         <a href="#pruefungen">Tests</a>
         <a href="#leitstand">Dashboard</a>
         <a href="#verantwortung">Data access</a>
-        <a class="compact-only" href="#pilot">Let’s talk</a>
+        <a class="compact-only" href="#rueckblick">Reflections</a>
       </nav>
     </details>
   </div>
@@ -74,9 +74,9 @@
  <section class="dunkel" aria-labelledby="titel">
   <div class="breite anfang">
     <div class="textblock">
-      <p class="rubrik">Case study <span>8 Oct – 28 Dec 2026</span></p>
+      <p class="rubrik">Personal project <span>8 Oct – 28 Dec 2026</span></p>
       <h1 id="titel">One person.<br>One AI swarm.<br><span>81 days.</span></h1>
-      <p class="einleitung">As the domain expert, I usually write the requirements. With NeuroGrex, I built two applications myself. One manages users, the other handles material transfers.</p>
+      <p class="einleitung">My usual role as a domain expert is to describe what the software needs to do. In my spare time I used several AI models to build my own applications for managing user accounts and material transfers.</p>
       <div class="aktion">
         <a class="knopf" href="#frage">Try the example <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(90 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
         <a href="#tempo" class="link">See timings <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
@@ -84,7 +84,7 @@
     </div>
     <img class="flug" alt="A flock of birds forms a question mark." src="/schwarm.svg" width="740" height="635">
   </div>
-  <ul class="breite bilanz" aria-label="Key project figures">
+  <ul class="breite bilanz" aria-label="Figures from the first 81 days">
     <li><a href="#vergleich"><strong>1,524</strong><span>pull requests merged</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
     <li><a href="#frage"><strong>726</strong><span>documented project decisions</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
     <li><a href="#tempo"><strong>77.8%</strong><span>of the work items studied were merged in under 24 hours with test changes</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
@@ -95,8 +95,8 @@
   <div class="breite kapitel paar">
    <div>
     <p class="rubrik">Asking the right question</p>
-    <h2 id="titel-frage">The answer is 42.<br>But did we ask the right question?</h2>
-    <p class="vorspann">“From May, the service costs €42.” One model implements the new pricing rule. A second asks about an invoice issued in May for a service delivered in April.</p>
+    <h2 id="titel-frage">The answer is 42.<br>But did I ask the right question?</h2>
+    <p class="vorspann">Suppose the rule says, “From May, the service costs €42.” One model implements it. A second asks about an invoice issued in May for a service delivered in April.</p>
     <p>As the domain expert, I decide which date counts. A test records the price the application should charge in this edge case.</p>
     <details>
       <summary>What do the 726 project decisions cover?</summary>
@@ -138,7 +138,6 @@
       </details>
     </fieldset>
     <p class="schluss">Either price could be right. Asking which date counts reveals the decision missing from the requirement.</p>
-    <a class="link" href="#pilot">Discuss your edge case <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
    </div>
   </div>
  </section>
@@ -331,11 +330,11 @@
        <p>On 28 December, for every 100 lines of application code and tools there were around 190 lines of tests and test plans.</p>
        <p>I count non-blank lines in selected file types, including comments. I exclude known directories of third-party code and files marked as generated.</p>
       </details>
-    <nav class="galerie" aria-label="3D data sculptures">
+    <nav class="galerie" id="galerie" aria-label="3D data sculptures">
       <span class="galeriedatum">3D data sculptures <time datetime="2026-12-30">30 December 2026</time></span>
       <a href="/rose">
         <img src="/rose.webp" width="1000" height="1000" alt="" loading="lazy" decoding="async">
-        <span><strong>Rose of Time</strong><small>Watch the first 83 days of the project unfold in 3D.</small></span>
+        <span><strong>Rose of Time</strong><small>The first 83 days of my project in 3D.</small></span>
         <span class="oeffnen">Explore the 3D sculpture <span aria-hidden="true">→</span></span>
       </a>
       <a href="/sculptures">
@@ -459,31 +458,22 @@
     </div>
     <div>
       <p>During development, none of the AI systems had direct access to the company’s IT systems. As I designed each query, I checked which details the task required. Before sharing information with a model, I cleaned the data and reviewed the contents.</p>
-      <p>Before each new project, the people responsible decide which data the models may process and how it should be shared.</p>
+      <p>I use fictional values in the pricing example and the article on exporting a table. The three sculptures are based on aggregated project data.</p>
     </div>
    </div>
  </section>
 
- <section id="pilot" class="dunkel" aria-labelledby="titel-pilot">
+ <section id="rueckblick" class="dunkel" aria-labelledby="titel-rueckblick">
   <div class="breite kapitel paar">
     <div>
-      <p class="rubrik">The next question</p>
-      <h2 id="titel-pilot">What question is holding up your project?</h2>
+      <p class="rubrik">Reflections</p>
+      <h2 id="titel-rueckblick">What have I learned in 81 days?</h2>
       <img class="zug" src="/schwarm-zug.svg" width="580" height="170" loading="lazy" alt="">
     </div>
     <div>
-      <p class="vorspann">Bring a requirement that two people interpret differently. In 30 minutes, we’ll decide together whether it’s a good fit for a pilot.</p>
-      <p>Before we start, we agree on usage rights, data protection and criteria for success. We then compare lead time, rework and total costs for the same scope of work. Business and IT teams assess the results together.</p>
-      <details class="agenda">
-        <summary>What will we cover in 30 minutes?</summary>
-        <dl>
-          <div><dt>5 min</dt><dd>Which task takes more effort than it should today?</dd></div>
-          <div><dt>10 min</dt><dd>How will the team know the solution meets the business need?</dd></div>
-          <div><dt>10 min</dt><dd>Which baseline costs, data and approvals do we need?</dd></div>
-          <div><dt>5 min</dt><dd>Who checks the prerequisites and decides whether to proceed?</dd></div>
-        </dl>
-      </details>
-      <a class="knopf mail" href="mailto:contact@neurogrex.com?subject=Getting%20to%20know%20NeuroGrex">contact@neurogrex.com <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+      <p class="vorspann">I can look up how long a change took. I can’t tell how much time the swarm saved me. I have no measurements for the same tasks without AI.</p>
+      <p>I can trace the contribution of a single role all the way to the code. While I was designing the account creation process, the database role described seven scenarios. Each now has an automated test.</p>
+      <a class="link" href="/quality#specialists">See three specialist roles at work <span aria-hidden="true">→</span></a>
     </div>
   </div>
  </section>
@@ -491,7 +481,7 @@
 
 <footer class="dunkel">
   <div class="breite fuss">
-    <p>NeuroGrex <span>Case study 2026</span></p>
+    <p>NeuroGrex <span>Personal project 2026</span></p>
     <nav aria-label="Footer">
       <a href="#anfang">Back to top ↑</a>
       <a href="/impressum" rel="noreferrer">Legal notice</a>

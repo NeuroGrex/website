@@ -7,7 +7,7 @@ import unittest
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from unittest.mock import patch
-from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from prepare_traces import prepare
 from render import CONTACT_EMAIL, PUBLIC, SOURCE, NAMES, PAGES, SITE, sculpture, url
@@ -82,15 +82,34 @@ class SiteTest(unittest.TestCase):
 
     def test_contact_links(self):
         for lang in NAMES:
-            subject = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))["subject"]
-            for name in ("index", "praxis", "quality", "impressum", "datenschutz"):
+            for name in PAGES:
                 with self.subTest(lang=lang, page=name):
                     page = self.pages[url(lang, name)]
-                    links = [urlsplit(a["href"]) for a in page.find("a") if a["href"].startswith("mailto:")]
-                    self.assertEqual([link.path for link in links], [CONTACT_EMAIL])
-                    self.assertIn(CONTACT_EMAIL, [text.strip() for text in page.strings])
-                    expected = {"subject": [subject]} if name == "praxis" else {}
-                    self.assertEqual(parse_qs(links[0].query, keep_blank_values=True), expected)
+                    links = [a["href"] for a in page.find("a")]
+                    mail = [link for link in links if urlsplit(link).scheme == "mailto"]
+                    phone = [link for link in links if urlsplit(link).scheme == "tel"]
+                    legal = name in ("impressum", "datenschutz")
+                    self.assertEqual(mail, ["mailto:" + CONTACT_EMAIL] if legal else [])
+                    self.assertEqual(CONTACT_EMAIL in "".join(page.strings), legal)
+                    self.assertEqual(len(phone), 1 if name == "impressum" else 0)
+                    self.assertFalse(page.find("form"))
+
+    def test_project_navigation(self):
+        for lang in NAMES:
+            with self.subTest(lang=lang):
+                home = self.pages[url(lang, "index")]
+                catalog = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))
+                self.assertIn(catalog["private_project"], home.strings)
+                self.assertEqual([a["href"] for a in home.find("a") if a.get("class") == "knopf"],
+                                 ["#ablauf"])
+                report = self.pages[url(lang, "praxis")]
+                self.assertIn(catalog["reflection_title"], report.strings)
+                self.assertIn(url(lang, "quality") + "#specialists", [a["href"] for a in report.find("a")])
+                article = self.pages[url(lang, "quality")]
+                self.assertIn(url(lang, "index") + "#galerie", [a["href"] for a in article.find("a")])
+                for page in (home, report, article):
+                    fragments = {urlsplit(a["href"]).fragment for a in page.find("a")}
+                    self.assertFalse(fragments & {"kontakt", "pilot", "einfuehrung"})
 
     def test_quality_article(self):
         for lang in NAMES:

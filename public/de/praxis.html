@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#062633">
-<meta name="description" content="Ein Fachanwender entwickelt mit NeuroGrex zwei Programme. Entdecken Sie, wie aus einer offenen Frage eine Regel wird und wie viel Zeit bis zur Codeübernahme vergeht.">
-<title>NeuroGrex in der Praxis – Ein Fachanwender, zwei Programme</title>
+<meta name="description" content="Wie ich in meinem privaten Entwicklungsprojekt zwei Programme gebaut habe. Mein Bericht zeigt die Entscheidungen, Tests und Messwerte der ersten 81 Tage.">
+<title>Meine ersten 81 Tage mit NeuroGrex – Projektbericht</title>
 <link rel="canonical" href="https://neurogrex.de/de/praxis">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/praxis">
 <link rel="alternate" hreflang="de" href="https://neurogrex.de/de/praxis">
@@ -28,7 +28,7 @@
    <svg viewBox="7 7 86 86" width="32" height="32" aria-hidden="true"><g fill="currentColor"><circle cx="17" cy="83" r="10"/><circle cx="17" cy="50" r="10"/><circle cx="17" cy="17" r="10"/></g><path d="M17 17C52 17 38 83 76 83" fill="none" stroke="currentColor" stroke-width="20"/><path d="M83 93V7" stroke="#ff397d" stroke-width="20"/></svg>NeuroGrex
   </a>
   <nav class="abschnitte" aria-label="Inhalt">
-    <a href="#frage">Arbeitsprobe</a>
+    <a href="#frage">Beispiel</a>
     <a href="#tempo">Tempo</a>
     <a href="#vergleich">Vergleich</a>
     <a href="#pruefungen">Tests</a>
@@ -36,7 +36,7 @@
     <a href="#verantwortung">Datenzugriff</a>
   </nav>
   <div class="direkt">
-    <a class="rahmen" href="#pilot">Gespräch <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+    <a class="rahmen" href="#rueckblick">Rückblick <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
   <nav class="languages" aria-label="Sprache wählen">
     <button type="button" class="globe" popovertarget="locales" aria-label="DE · Sprache wählen (Deutsch)" title="Sprache wählen">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -57,13 +57,13 @@
     <details class="menue">
       <summary>Menü</summary>
       <nav aria-label="Menü">
-        <a href="#frage">Arbeitsprobe</a>
+        <a href="#frage">Beispiel</a>
         <a href="#tempo">Tempo</a>
         <a href="#vergleich">Vergleich</a>
         <a href="#pruefungen">Tests</a>
         <a href="#leitstand">Leitstand</a>
         <a href="#verantwortung">Datenzugriff</a>
-        <a class="compact-only" href="#pilot">Gespräch</a>
+        <a class="compact-only" href="#rueckblick">Rückblick</a>
       </nav>
     </details>
   </div>
@@ -74,9 +74,9 @@
  <section class="dunkel" aria-labelledby="titel">
   <div class="breite anfang">
     <div class="textblock">
-      <p class="rubrik">Praxisprojekt <span>8. Okt. – 28. Dez. 2026</span></p>
+      <p class="rubrik">Privatprojekt <span>8. Okt. – 28. Dez. 2026</span></p>
       <h1 id="titel">Ein Mensch.<br>Ein KI-Schwarm.<br><span>81 Tage.</span></h1>
-      <p class="einleitung">Als Fachanwender beschreibe ich sonst die Anforderungen. Mit NeuroGrex habe ich selbst zwei Programme entwickelt. Eines verwaltet Benutzer, das andere Materialübertragungen.</p>
+      <p class="einleitung">Als Fachanwender beschreibe ich sonst die Anforderungen. In meiner Freizeit habe ich mit mehreren KI-Modellen selbst zwei Programme entwickelt. Eines verwaltet Benutzerkonten, das andere Materialübertragungen.</p>
       <div class="aktion">
         <a class="knopf" href="#frage">Beispiel testen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(90 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
         <a href="#tempo" class="link">Zeiten ansehen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
@@ -84,7 +84,7 @@
     </div>
     <img class="flug" alt="Viele einzelne Vögel bilden zusammen ein Fragezeichen." src="/schwarm.svg" width="740" height="635">
   </div>
-  <ul class="breite bilanz" aria-label="Kennzahlen des Praxisprojekts">
+  <ul class="breite bilanz" aria-label="Kennzahlen der ersten 81 Tage">
     <li><a href="#vergleich"><strong>1.524</strong><span>übernommene Änderungsvorschläge</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
     <li><a href="#frage"><strong>726</strong><span>dokumentierte Projektentscheidungen</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
     <li><a href="#tempo"><strong>77,8 %</strong><span>der untersuchten Pakete in unter 24 Std. mit Teständerung</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
@@ -95,8 +95,8 @@
   <div class="breite kapitel paar">
    <div>
     <p class="rubrik">Die richtige Frage</p>
-    <h2 id="titel-frage">Die Antwort ist 42.<br>Aber haben wir die richtige Frage gestellt?</h2>
-    <p class="vorspann">„Ab Mai kostet die Leistung 42 Euro.“ Ein Modell setzt die neue Preisregel um. Ein zweites fragt nach der Rechnung vom Mai für eine Leistung aus dem April.</p>
+    <h2 id="titel-frage">Die Antwort ist 42.<br>Aber habe ich die richtige Frage gestellt?</h2>
+    <p class="vorspann">Für mein Gedankenexperiment gilt die Regel „Ab Mai kostet die Leistung 42 Euro.“ Ein Modell setzt sie um. Ein zweites fragt nach der Rechnung vom Mai für eine Leistung aus dem April.</p>
     <p>Als Fachanwender entscheide ich, welches Datum zählt. Ein Test hält fest, welchen Preis das Programm in diesem Grenzfall berechnen soll.</p>
     <details>
       <summary>Was steckt hinter den 726 Projektentscheidungen?</summary>
@@ -138,7 +138,6 @@
       </details>
     </fieldset>
     <p class="schluss">Beide Preise sind möglich. Erst die Frage nach dem Datum macht sichtbar, welche Entscheidung in der Anforderung fehlt.</p>
-    <a class="link" href="#pilot">Ihren Grenzfall besprechen <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
    </div>
   </div>
  </section>
@@ -252,7 +251,7 @@
    <h2 id="titel-vergleich">Wie lange bleibt eine Änderung offen?</h2>
    <p class="vorspann">Ein Pull Request (PR) ist ein Vorschlag, eine Änderung in die gemeinsame Version zu übernehmen. Bei den <strong>661 PRs mit Anwendungscode</strong> dauerte es vom Öffnen bis zur Übernahme im Median <strong>96 Minuten</strong>.</p>
    <p>Hier beginnt die Messung erst, wenn der Vorschlag vorliegt. Bei der <a href="#tempo">Zeit ab Arbeitspaket</a> zählt auch die Arbeit vor dem Öffnen des PR.</p>
-   <p class="verfahren">Im Praxisprojekt entwickeln und prüfen in der Regel KI-Modelle verschiedener Anbieter den Code. Nach bestandener Prüfung kann die Übernahme automatisch erfolgen. Welche fachliche Regel gilt, entscheide ich.</p>
+   <p class="verfahren">In meinem Projekt entwickeln und prüfen in der Regel KI-Modelle verschiedener Anbieter den Code. Nach bestandener Prüfung kann die Übernahme automatisch erfolgen. Welche fachliche Regel gilt, entscheide ich.</p>
    <details class="quellen">
     <summary>Welche Änderungen und Studien zählen mit?</summary>
     <p>Von 1.574 zwischen dem 15. Oktober und dem 28. Dezember 2026 eröffneten PRs wurden 1.524 in den Hauptzweig übernommen, davon 1.477 in unter 24 Stunden. Über alle 1.524 lag der Median bei 60 Minuten. Darin stecken auch Dokumentation und Werkzeuge.</p>
@@ -331,11 +330,11 @@
        <p>Auf 100 Zeilen für Anwendung und Werkzeuge kommen am 28. Dezember rund 190 Zeilen für Tests und Prüfpläne.</p>
        <p>Gezählt werden nicht leere Zeilen in ausgewählten Dateitypen, einschließlich Kommentaren. Bekannte Verzeichnisse für Fremdcode und gekennzeichnete generierte Dateien sind ausgenommen.</p>
       </details>
-    <nav class="galerie" aria-label="Datenskulpturen in 3D">
+    <nav class="galerie" id="galerie" aria-label="Datenskulpturen in 3D">
       <span class="galeriedatum">Datenskulpturen in 3D <time datetime="2026-12-30">30. Dezember 2026</time></span>
       <a href="/de/rose">
         <img src="/rose.webp" width="1000" height="1000" alt="" loading="lazy" decoding="async">
-        <span><strong>Rose der Zeit</strong><small>Erleben Sie die ersten 83 Projekttage in 3D.</small></span>
+        <span><strong>Rose der Zeit</strong><small>Die ersten 83 Tage meines Projekts in 3D.</small></span>
         <span class="oeffnen">3D-Skulptur erkunden <span aria-hidden="true">→</span></span>
       </a>
       <a href="/de/sculptures">
@@ -459,31 +458,22 @@
     </div>
     <div>
       <p>Während der Entwicklung hatte keines der beteiligten KI-Systeme direkten Zugriff auf die Unternehmens-IT. Ich prüfte beim Entwurf der Abfragen, welche Angaben ich für die jeweilige Aufgabe brauchte. Bevor ich Informationen an ein Modell weitergab, bereinigte ich sie und prüfte den Inhalt.</p>
-      <p>Für jedes neue Projekt legen die Verantwortlichen vorab fest, welche Daten die Modelle verarbeiten dürfen und wie die Übergabe erfolgen soll.</p>
+      <p>Im Preisbeispiel und im Artikel über den Tabellenexport verwende ich erfundene Werte. Die drei Skulpturen beruhen auf zusammengefassten Projektdaten.</p>
     </div>
    </div>
  </section>
 
- <section id="pilot" class="dunkel" aria-labelledby="titel-pilot">
+ <section id="rueckblick" class="dunkel" aria-labelledby="titel-rueckblick">
   <div class="breite kapitel paar">
     <div>
-      <p class="rubrik">Die nächste Frage</p>
-      <h2 id="titel-pilot">Welche Frage bremst Ihr Projekt?</h2>
+      <p class="rubrik">Rückblick</p>
+      <h2 id="titel-rueckblick">Was habe ich in 81 Tagen gelernt?</h2>
       <img class="zug" src="/schwarm-zug.svg" width="580" height="170" loading="lazy" alt="">
     </div>
     <div>
-      <p class="vorspann">Bringen Sie eine Anforderung mit, bei der zwei Menschen zu unterschiedlichen Ergebnissen kommen. In 30 Minuten klären wir, ob sich die Aufgabe für einen gemeinsamen Versuch eignet.</p>
-      <p>Vor dem Start klären wir Nutzungsrechte, Datenschutz und Erfolgskriterien. Danach vergleichen wir Durchlaufzeit, Nacharbeit und Gesamtkosten bei gleichem Leistungsumfang. Fachbereich und IT beurteilen das Ergebnis gemeinsam.</p>
-      <details class="agenda">
-        <summary>Was klären wir in 30 Minuten?</summary>
-        <dl>
-          <div><dt>5 Min.</dt><dd>Welche Aufgabe verursacht heute vermeidbaren Aufwand?</dd></div>
-          <div><dt>10 Min.</dt><dd>Woran erkennt das Team eine fachlich richtige Lösung?</dd></div>
-          <div><dt>10 Min.</dt><dd>Welche Vergleichskosten, Daten und Freigaben sind erforderlich?</dd></div>
-          <div><dt>5 Min.</dt><dd>Wer prüft die Voraussetzungen und entscheidet über den Versuch?</dd></div>
-        </dl>
-      </details>
-      <a class="knopf mail" href="mailto:contact@neurogrex.com?subject=NeuroGrex%20kennenlernen">contact@neurogrex.com <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+      <p class="vorspann">Ich kann nachsehen, wie lange eine Änderung gedauert hat. Wie viel Zeit ich mit dem KI-Schwarm gespart habe, bleibt offen. Dafür fehlt mir der Vergleich mit denselben Aufgaben ohne KI.</p>
+      <p>Den Beitrag einer einzelnen Rolle kann ich bis in den Code verfolgen. Für neue Benutzerkonten beschrieb die Datenbankrolle im Entwurf sieben Fälle. Zu jedem gibt es heute einen automatisierten Test.</p>
+      <a class="link" href="/de/quality#specialists">Drei Fachrollen aus der Praxis <span aria-hidden="true">→</span></a>
     </div>
   </div>
  </section>
@@ -491,7 +481,7 @@
 
 <footer class="dunkel">
   <div class="breite fuss">
-    <p>NeuroGrex <span>Praxisprojekt 2026</span></p>
+    <p>NeuroGrex <span>Privatprojekt 2026</span></p>
     <nav aria-label="Fußzeile">
       <a href="#anfang">Nach oben ↑</a>
       <a href="/de/impressum" rel="noreferrer">Impressum</a>
