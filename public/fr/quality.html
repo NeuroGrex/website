@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#dff1f7">
-<meta name="description" content="Les 44 tests ont réussi. Pourtant, il manquait une colonne. Avec NeuroGrex, des agents d’IA spécialisés peuvent soulever les questions clés dès la conception.">
+<meta name="description" content="Les 44 tests ont réussi, mais il manquait une colonne. Un exemple tiré de mon projet personnel montre comment une question a donné lieu à un nouveau test.">
 <title>Quatre colonnes à l’écran, trois à l’export | NeuroGrex</title>
 <link rel="canonical" href="https://neurogrex.de/fr/quality">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/quality">
@@ -24,7 +24,7 @@
 <a class="skip" href="#inhalt">Aller au contenu</a>
 <header class="wrap kopf">
   <a aria-label="Accueil de NeuroGrex" class="marke" href="/fr/"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
-  <a class="report" href="/fr/praxis">Étude de cas</a>
+  <a class="report" href="/fr/praxis">Journal</a>
   <nav class="languages" aria-label="Choisir la langue">
     <button type="button" class="globe" popovertarget="locales" aria-label="FR · Choisir la langue (Français)" title="Choisir la langue">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -48,7 +48,7 @@
   <article>
     <header class="wrap opening">
       <div>
-        <p class="thema">Qualité logicielle et productivité</p>
+        <p class="thema">La qualité du logiciel dans mon projet personnel</p>
         <h1>Quatre colonnes à l’écran. <span>Trois à l’export.</span></h1>
         <p class="intro">Les 44 tests de cette vue du tableau ont réussi. Une question s’est posée lors de la revue d’architecture. Que se passe-t-il si je masque une colonne, que je recharge le tableau, puis que j’exporte les données ?</p>
       </div>
@@ -113,9 +113,9 @@
       <div class="wrap chapter">
         <h2 id="case">Quel affichage fait foi ?</h2>
         <div class="copy">
-          <p>Vous enregistrez une disposition à quatre colonnes comme affichage par défaut. Vous masquez temporairement la quatrième. Lorsque vous rechargez le tableau, il reprend sa disposition par défaut. Les quatre colonnes sont de nouveau visibles.</p>
-          <p>Lors du développement de notre application de gestion des utilisateurs, deux assistants d’IA ont examiné la même version dans des rôles différents. L’un a recommandé de valider la modification. L’autre a suivi le cheminement des données après le rechargement. La fonction d’export recevait encore la sélection précédente, limitée à trois colonnes.</p>
-          <p>Un seul contre-exemple a suffi pour trancher. L’équipe métier avait demandé que l’export reprenne toutes les colonnes visibles, dans l’ordre où elles apparaissent à l’écran. Depuis la correction, la fonction d’export reprend elle aussi les préférences enregistrées à chaque rechargement du tableau.</p>
+          <p>J’enregistre un tableau à quatre colonnes comme affichage par défaut. Je masque temporairement la quatrième. Quand je recharge le tableau, il reprend la disposition enregistrée. Les quatre colonnes réapparaissent.</p>
+          <p>Lors du développement de mon application de gestion des utilisateurs, deux assistants d’IA ont examiné la même version dans des rôles différents. L’un a recommandé de valider la modification. L’autre a suivi le cheminement des données après le rechargement. La fonction d’export recevait encore la sélection précédente, limitée à trois colonnes.</p>
+          <p>La règle prévoyait d’exporter toutes les colonnes visibles dans l’ordre où elles apparaissent à l’écran. Depuis la correction, la fonction d’export reprend elle aussi les préférences enregistrées à chaque rechargement du tableau.</p>
         </div>
       </div>
     </section>
@@ -123,7 +123,7 @@
     <section class="dunkel" aria-labelledby="proof">
       <div class="wrap evidence">
         <h2 id="proof">Ce que le 45e test a révélé</h2>
-        <p>Nous avons reproduit la séquence avec des données de test. Les chiffres indiquent le nombre de tests réussis sur le total des tests exécutés pour cette vue.</p>
+        <p>La séquence a été reproduite avec des données de test. Les résultats des trois séries de tests concernent uniquement cet affichage du tableau.</p>
         <ol>
           <li><span>44 / 44</span>La version initiale réussit tous les tests existants.</li>
           <li><span>44 / 45</span>Sur cette même version, seul le nouveau test échoue. Il attend quatre en-têtes de colonne et en reçoit trois.</li>
@@ -142,9 +142,9 @@
       <div class="wrap chapter">
         <h2 id="roles">Qui devra demander une précision ?</h2>
         <div class="copy">
-          <p>Dans notre exemple, la personne qui reçoit le prix de 42 sans indication de devise doit se renseigner. La question risque de revenir à chaque nouvelle liste. La question posée lors de la revue d’architecture a donné lieu à un test qui s’exécute à chaque nouvelle modification. Personne n’a besoin de se souvenir de la discussion initiale.</p>
+          <p>Dans cet exemple, la personne qui reçoit le prix de 42 sans indication de devise doit se renseigner. La question risque de revenir à chaque nouvelle liste. La question posée lors de la revue d’architecture a donné lieu à un test qui s’exécute à chaque modification.</p>
           <p>L’affichage aussi peut induire en erreur. Pendant l’enregistrement, l’application empêchait bien de changer d’environnement de travail. Pourtant, la liste déroulante pouvait afficher l’environnement refusé. À la suite d’une remarque lors de la revue de l’interface, la liste affiche de nouveau l’environnement actif. Un lecteur d’écran peut aussi indiquer la raison du blocage.</p>
-          <p>Quel réglage l’application utilise-t-elle ? Quel réglage l’utilisateur croit-il avoir activé ? Dans l’essaim d’IA de NeuroGrex, on peut confier chacune de ces questions à un modèle différent. L’équipe métier décide du comportement attendu.</p>
+          <p>Quel réglage l’application utilise-t-elle ? Quel réglage me semble actif à l’écran ? Je peux confier chacune de ces questions à un modèle d’IA différent. En tant qu’expert métier, je décide du comportement attendu.</p>
         </div>
       </div>
     </section>
@@ -152,7 +152,7 @@
     <section id="specialists" aria-labelledby="specialists-title">
       <div class="wrap specialists">
         <h2 id="specialists-title">Qui intervient dès la conception ?</h2>
-        <p>Avec NeuroGrex, vous définissez vos propres rôles spécialisés pour les modèles d’IA. Vous précisez quand chacun intervient, la question à traiter et le résultat attendu. Les agents chargés de la sécurité et des bases de données ont ainsi participé dès le départ à la conception de notre assistant de création de comptes.</p>
+        <p>Dans NeuroGrex, je définis moi-même les rôles spécialisés des modèles d’IA. Pour chaque rôle, je précise le moment de l’intervention, la question à traiter et le résultat attendu. Les agents chargés de la sécurité et des bases de données ont participé dès le départ à la conception de l’assistant de création de comptes.</p>
         <ul>
           <li>
             <h3>Sécurité et assurance qualité</h3>
@@ -197,7 +197,7 @@
         <h2 id="value">Quand la qualité fait-elle gagner en productivité ?</h2>
         <div class="copy">
           <p>Imaginez deux équipes qui livrent le même nombre de modifications pour un effort identique. Chez l’une, l’export correspond au tableau même après rechargement. Chez l’autre, les destinataires doivent vérifier chaque liste à la main. Si l’on mesure uniquement la vitesse de développement, les deux équipes sont à égalité.</p>
-          <p>Avec NeuroGrex, nous cherchons à rendre ce niveau de vigilance abordable même pour les petites modifications. Ces exemples ne suffisent pas à le démontrer. Pour le vérifier, nous répartirions des tâches comparables par tirage au sort. Des experts métier utiliseraient leur liste de contrôle habituelle pour les unes et y ajouteraient NeuroGrex pour les autres.</p>
+          <p>À quelles conditions une vérification supplémentaire vaut-elle la peine pour une petite modification ? Mes exemples ne suffisent pas pour le dire. Pour le savoir, je répartirais des tâches comparables par tirage au sort. Des experts métier utiliseraient leur liste de contrôle habituelle pour les unes et y ajouteraient NeuroGrex pour les autres.</p>
           <p>Les deux groupes disposeraient du même budget pour le temps de travail et l’IA, y compris les demandes de précisions, les fausses alertes et les corrections. Une personne indépendante vérifierait des scénarios définis à l’avance, sans connaître la méthode utilisée.</p>
           <ul class="outcomes">
             <li>Parmi les tâches confiées à chaque groupe, combien répondent à toutes les exigences essentielles dans le budget prévu ?</li>
@@ -209,11 +209,11 @@
     </section>
 
     <footer class="wrap next">
-      <p class="thema">Une question pour votre prochaine recette</p>
-      <p class="question">Après ce clic, que penseriez-vous avoir accompli ? Comment le vérifier ?</p>
+      <p class="thema">La question que je me pose avant de valider une modification</p>
+      <p class="question">Après ce clic, qu’est-ce que je crois avoir fait ? Comment saurais-je si je me trompais ?</p>
       <div>
-        <a href="/fr/praxis#pruefungen">Voir les résultats des tests dans l’étude de cas <span aria-hidden="true">→</span></a>
-        <a href="mailto:contact@neurogrex.com">contact@neurogrex.com</a>
+        <a href="/fr/praxis#pruefungen">Résultats des tests dans le journal de bord <span aria-hidden="true">→</span></a>
+        <a href="/fr/#galerie">Sculptures de données en 3D <span aria-hidden="true">→</span></a>
       </div>
     </footer>
   </article>

@@ -33,7 +33,7 @@ a:hover{text-decoration-thickness:2px}
 .kapitel{padding-block:clamp(78px,7vw,107px)}
 .paar{display:grid;grid-template-columns: .94fr 1.06fr;gap:8.6%;align-items:start}
 .vorspann{font-size:clamp(18px,1.5vw,22px);line-height:1.52;letter-spacing:-.019em}
-p.klein,details p,.zeit legend,table,.agenda dl{font-size:clamp(14px,1.08vw,16px);line-height:1.56;color:var(--sub)}
+p.klein,details p,.zeit legend,table{font-size:clamp(14px,1.08vw,16px);line-height:1.56;color:var(--sub)}
 .rubrik{display:flex;align-items:center;gap:11px;line-height:1.4;font-weight:600;font-size:clamp(14px,1.08vw,16px);color:var(--teal);margin-bottom:22px}
 .rubrik:before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:#fd3479}
 .dunkel .rubrik{color:#bee4ee}
@@ -139,7 +139,6 @@ table+p{margin-top:17px}
 .demo legend{color:#fff}
 .demo .rubrik{margin-bottom:13px;font-size:14px}
 .demo .schluss{font-size:.92em;line-height:1.5;margin:24px 0 0}
-.demo .link{margin-top:9px;color:var(--cyan)}
 .legende{margin-top:18px;font-size:.95em}
 .daten{display:flex;justify-content:space-between;list-style:none;font-size:clamp(13px,1.06vw,16px);margin:31px 0 29px;color:#cbebf3}
 .daten li{flex:1;display:flex;flex-direction:column;position:relative}
@@ -170,13 +169,8 @@ table+p{margin-top:17px}
 .verantwortung{background:#f0f7f8;padding-block:clamp(54px,5vw,76px)}
 .verantwortung h2{font-size:clamp(37px,3.54vw,55px)}
 .zug{margin-top:32px;width:92%;height:auto}
-#pilot .vorspann{color:#fff}
-.agenda dl{padding-bottom:18px;color:#dbeff6}
-.agenda dl>div{display:grid;grid-template-columns:4.7em 1fr;gap:8px}
-.agenda dt{color:var(--cyan);font-weight:600}
-.agenda dl>div+div{margin-top:10px}
-.agenda+.knopf{margin-top:29px}
-.mail{overflow-wrap:anywhere;max-width:100%}
+#rueckblick .vorspann{color:#fff}
+#rueckblick .link{margin-top:12px;color:var(--cyan)}
 .fuss{padding:26px 0 33px;border-top:1px solid var(--line);font-size:14px}
 .fuss nav{font-size:inherit;font-weight:400;flex-wrap:wrap;row-gap:0}
 .fuss nav a{white-space:nowrap}
@@ -317,7 +311,7 @@ table+p{margin-top:17px}
   .aufteilung dl>div{display:block}
   .aufteilung dd{font-size:29px;margin-top:8px}
   .balken{font-size:16px}
-  #pilot .zug{display:none}
+  .zug{display:none}
   .fuss{gap:19px;flex-wrap:wrap}
 }
 
@@ -437,7 +431,6 @@ table+p{margin-top:17px}
   .aktion{gap:8px}
   .aktion .knopf{padding-inline:10px}
   .aktion .link{font-size:12px}
-  .mail{font-size:14px;padding-inline:15px;gap:10px}
   .daten li:nth-child(2){flex:1.26}
   .fuss nav{column-gap:10px}
 }

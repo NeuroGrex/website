@@ -29,10 +29,10 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px;font-weight:500}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
-.start{padding-top:40px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 56px}
-.start h1{flex:999 1 min(560px,100%)}
-.einstieg{flex:1 1 320px;font-size:18px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-.knopf{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:4px;background:var(--tinte);color:#fff;font-weight:600;text-decoration:none}
+.start,.lesetipp{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:24px 6%}
+.start{padding-top:40px}
+.einstieg,.lesetipp p{font-size:18px;text-wrap:pretty}
+.knopf{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:10px 24px;border-radius:4px;background:var(--tinte);color:#fff;font-weight:600;text-decoration:none}
 .knopf:hover{background:#0d4357}
 .knopf:focus-visible{outline-color:var(--tinte)}
 .einblick{margin-block:clamp(42px,5.3vw,78px) 0}
@@ -57,11 +57,13 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .datenschutz{display:grid;grid-template-columns:1fr 1.24fr;gap:8%}
 .datenschutz h2{max-width:14ch}
 .thema{font-weight:600;color:#08657e;font-size:15px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.thema:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.thema:before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:var(--pink)}
 .datenschutz strong{font:500 clamp(20px,1.6vw,23px)/1.34 "Space Grotesk",Inter,sans-serif}
 .datenschutz p+p{margin-top:16px}
 .datenschutz a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:#08657e;margin-top:8px;text-underline-offset:.2em}
 @media(max-width:850px){
+  .start,.lesetipp{grid-template-columns:1fr}
+  section .lesetipp{padding-block:52px}
   .datenschutz{grid-template-columns:1fr;gap:22px}
   .datenschutz h2{max-width:100%}
   section .datenschutz{padding-block:52px}
@@ -95,12 +97,10 @@ figcaption{padding-block:28px 32px;font:500 clamp(20px,2vw,26px)/1.3 "Space Grot
 
 .dunkel{background:var(--tinte);color:#fff}
 .weiss{background:#fff}
-.hell{background:var(--dunst)}
-.pink{background:var(--pink)}
 
 .vorspann{margin-top:12px;max-width:640px;font-size:18px;color:var(--dunst)}
-.fachrollen{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;color:var(--eis);font-weight:600;text-underline-offset:.2em}
-.fachrollen span{flex:none}
+.fachrollen,.lesetipp a{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;color:var(--eis);font-weight:600;text-underline-offset:.2em}
+.fachrollen span,.lesetipp a span{flex:none}
 .schritte{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px 24px}
 .schritte li{border-top:6px solid var(--himmel);padding-top:20px;color:var(--eis)}
 .schritte .pruefung{border-color:var(--pink)}
@@ -117,18 +117,10 @@ figcaption{padding-block:28px 32px;font:500 clamp(20px,2vw,26px)/1.3 "Space Grot
 .fragen dl div:first-child{padding-top:0;border:0}
 dt{font-size:22px;line-height:1.3;margin-bottom:6px}
 
-.phasen{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
-.phasen div{background:#fff;padding:32px 28px}
-.phasen div:nth-child(2){background:var(--himmel)}
-.phasen div:nth-child(3){background:var(--tinte);color:#fff}
-
-section .motto{padding-block:clamp(72px,10vw,128px);font:500 clamp(34px,6.6vw,84px)/1.08 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
-.motto span{display:block}
-
-.gespraech{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 56px}
-.gespraech>div{flex:999 1 min(480px,100%)}
-.gespraech h2{font-size:clamp(34px,4.6vw,58px);line-height:1.05}
-.gespraech p{margin-top:14px;max-width:560px;font-size:18px;font-weight:500}
+.lesetipp{border-bottom:1px solid #385764}
+.lesetipp h2{font-size:clamp(34px,4.6vw,58px);line-height:1.05}
+.lesetipp h2 span{display:block;color:#ff91b9}
+.lesetipp p{color:var(--dunst)}
 
 .fuss{padding-block:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;font-size:15px;color:var(--eis)}
 .fuss a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px}

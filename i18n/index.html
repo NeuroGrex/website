@@ -19,11 +19,11 @@ $alternates
   <a aria-label="$home_label" class="marke" href="$home_url"><img src="/zeichen.svg" width="30" height="30" alt="">NeuroGrex</a>
   <nav class="abschnitte" aria-label="$nav">
     <a href="$praxis_url">$case_link</a>
+    <a href="#galerie">$gallery_link</a>
     <a href="#daten">$data_link</a>
     <a href="#ablauf">$process_link</a>
     <a href="#kontrolle">$oversight_link</a>
-    <a href="#einfuehrung">$rollout_link</a>
-    <a href="#kontakt">$contact</a>
+    <a href="$quality_url">$quality_nav</a>
   </nav>
   <a class="praxislink" href="$praxis_url">$case_link</a>
 $languages
@@ -31,21 +31,24 @@ $languages
     <summary>$menu</summary>
     <nav aria-label="$menu">
       <a class="compact-only" href="$praxis_url">$case_link</a>
+      <a href="#galerie">$gallery_link</a>
       <a href="#daten">$data_link</a>
       <a href="#ablauf">$process_link</a>
       <a href="#kontrolle">$oversight_link</a>
-      <a href="#einfuehrung">$rollout_link</a>
-      <a href="#kontakt">$contact</a>
+      <a href="$quality_url">$quality_nav</a>
     </nav>
   </details>
 </header>
 
 <main id="inhalt">
   <section class="wrap start">
-    <h1>$headline</h1>
+    <div class="leitfrage">
+      <p class="thema">$private_project</p>
+      <h1>$headline</h1>
+    </div>
     <div class="einstieg">
       <p>$lead</p>
-      <a class="knopf" href="#kontakt">$start_conversation</a>
+      <a class="knopf" href="#ablauf">$process_action</a>
     </div>
   </section>
 
@@ -135,28 +138,13 @@ $gallery_links
     </div>
   </section>
 
-  <section class="hell" id="einfuehrung">
-    <div class="wrap">
-      <h2>$rollout_title</h2>
-      <div class="phasen">
-        <div><h3>$pilot</h3><p>$pilot_copy</p></div>
-        <div><h3>$adapt</h3><p>$adapt_copy</p></div>
-        <div><h3>$operate</h3><p>$operate_copy</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="dunkel">
-    <p class="wrap motto"><span>$motto_first</span> <span>$motto_last</span></p>
-  </section>
-
-  <section class="pink" id="kontakt">
-    <div class="wrap gespraech">
+  <section class="dunkel" aria-labelledby="artikel-titel">
+    <div class="wrap lesetipp">
+      <h2 id="artikel-titel">$q_screen <span>$q_export</span></h2>
       <div>
-        <h2>$contact_title</h2>
-        <p>$contact_copy</p>
+        <p>$quality_teaser</p>
+        <a href="$quality_url">$quality_action <span aria-hidden="true">→</span></a>
       </div>
-      <a class="knopf" href="mailto:$contact_email">$contact_email</a>
     </div>
   </section>
 </main>

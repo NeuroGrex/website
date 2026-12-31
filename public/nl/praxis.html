@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#062633">
-<meta name="description" content="Een vakexpert bouwde twee toepassingen met NeuroGrex. Ontdek hoe een open vraag een regel wordt en hoeveel tijd het kost om de code samen te voegen.">
-<title>NeuroGrex in de praktijk – Eén vakexpert, twee toepassingen</title>
+<meta name="description" content="Hoe ik in mijn vrije tijd twee toepassingen bouwde. In dit verslag staan de beslissingen, tests en meetgegevens van de eerste 81 dagen.">
+<title>Mijn eerste 81 dagen met NeuroGrex – Projectverslag</title>
 <link rel="canonical" href="https://neurogrex.de/nl/praxis">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/praxis">
 <link rel="alternate" hreflang="de" href="https://neurogrex.de/de/praxis">
@@ -36,7 +36,7 @@
     <a href="#verantwortung">Datatoegang</a>
   </nav>
   <div class="direkt">
-    <a class="rahmen" href="#pilot">Gesprek <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+    <a class="rahmen" href="#rueckblick">Terugblik <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
   <nav class="languages" aria-label="Taal kiezen">
     <button type="button" class="globe" popovertarget="locales" aria-label="NL · Taal kiezen (Nederlands)" title="Taal kiezen">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -63,7 +63,7 @@
         <a href="#pruefungen">Tests</a>
         <a href="#leitstand">Dashboard</a>
         <a href="#verantwortung">Datatoegang</a>
-        <a class="compact-only" href="#pilot">Gesprek</a>
+        <a class="compact-only" href="#rueckblick">Terugblik</a>
       </nav>
     </details>
   </div>
@@ -74,9 +74,9 @@
  <section class="dunkel" aria-labelledby="titel">
   <div class="breite anfang">
     <div class="textblock">
-      <p class="rubrik">Praktijkproject <span>8 okt. – 28 dec. 2026</span></p>
+      <p class="rubrik">Privéproject <span>8 okt. – 28 dec. 2026</span></p>
       <h1 id="titel">Eén mens.<br>Eén AI-zwerm.<br><span>81 dagen.</span></h1>
-      <p class="einleitung">Als vakexpert beschrijf ik normaal gesproken de eisen. Met NeuroGrex heb ik zelf twee toepassingen gebouwd. De ene beheert gebruikers, de andere materiaaloverdrachten.</p>
+      <p class="einleitung">Als vakexpert beschrijf ik doorgaans de eisen aan de software. In mijn vrije tijd heb ik met verschillende AI-modellen zelf twee toepassingen gebouwd. De ene beheert gebruikersaccounts, de andere de overdracht van materialen.</p>
       <div class="aktion">
         <a class="knopf" href="#frage">Probeer het uit <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(90 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
         <a href="#tempo" class="link">Bekijk de tijden <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
@@ -84,7 +84,7 @@
     </div>
     <img class="flug" alt="Een zwerm vogels vormt een vraagteken." src="/schwarm.svg" width="740" height="635">
   </div>
-  <ul class="breite bilanz" aria-label="Kerncijfers van het project">
+  <ul class="breite bilanz" aria-label="Cijfers over de eerste 81 dagen">
     <li><a href="#vergleich"><strong>1.524</strong><span>samengevoegde wijzigingsvoorstellen</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
     <li><a href="#frage"><strong>726</strong><span>vastgelegde projectbesluiten</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
     <li><a href="#tempo"><strong><small>Bij </small>77,8%</strong><span> van de onderzochte werkpakketten is de code in minder dan 24 uur samengevoegd, inclusief testwijzigingen.</span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
@@ -95,8 +95,8 @@
   <div class="breite kapitel paar">
    <div>
     <p class="rubrik">De juiste vraag</p>
-    <h2 id="titel-frage">Het antwoord is 42.<br>Maar hebben we de juiste vraag gesteld?</h2>
-    <p class="vorspann">‘Vanaf mei kost de dienst 42 euro.’ Eén model voert de nieuwe prijsregel in. Een tweede vraagt hoe het zit met een factuur uit mei voor een dienst die in april is geleverd.</p>
+    <h2 id="titel-frage">Het antwoord is 42.<br>Maar heb ik de juiste vraag gesteld?</h2>
+    <p class="vorspann">In dit voorbeeld kost een dienst vanaf mei 42 euro. Eén model past de nieuwe regel toe. Een tweede vraagt hoe het zit met een factuur uit mei voor een dienst die in april is geleverd.</p>
     <p>Als vakexpert bepaal ik welke datum telt. Een test legt vast welke prijs het programma in dit grensgeval moet berekenen.</p>
     <details>
       <summary>Wat houden de 726 projectbesluiten in?</summary>
@@ -138,7 +138,6 @@
       </details>
     </fieldset>
     <p class="schluss">Beide prijzen zijn mogelijk. Pas als we vragen welke datum telt, zien we welke beslissing in de specificatie ontbreekt.</p>
-    <a class="link" href="#pilot">Bespreek uw grensgeval <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
    </div>
   </div>
  </section>
@@ -331,11 +330,11 @@
        <p>Op 28 december stonden tegenover elke 100 regels applicatiecode en hulpmiddelen ongeveer 190 regels voor tests en testplannen.</p>
        <p>Ik tel niet-lege regels in geselecteerde bestandstypen, inclusief commentaar. Bekende mappen met externe code en bestanden die als gegenereerd zijn gemarkeerd, tel ik niet mee.</p>
       </details>
-    <nav class="galerie" aria-label="Datasculpturen in 3D">
+    <nav class="galerie" id="galerie" aria-label="Datasculpturen in 3D">
       <span class="galeriedatum">Datasculpturen in 3D <time datetime="2026-12-30">30 december 2026</time></span>
       <a href="/nl/rose">
         <img src="/rose.webp" width="1000" height="1000" alt="" loading="lazy" decoding="async">
-        <span><strong>Roos van de tijd</strong><small>Bekijk de eerste 83 dagen van het project in 3D.</small></span>
+        <span><strong>Roos van de tijd</strong><small>De eerste 83 dagen van mijn project in 3D.</small></span>
         <span class="oeffnen">Verken de 3D-sculptuur <span aria-hidden="true">→</span></span>
       </a>
       <a href="/nl/sculptures">
@@ -459,31 +458,22 @@
     </div>
     <div>
       <p>Tijdens de ontwikkeling had geen van de AI-systemen rechtstreeks toegang tot de bedrijfs-IT. Bij het opstellen van de query’s ging ik na welke gegevens ik voor de taak nodig had. Voordat ik informatie met een model deelde, schoonde ik de gegevens op en controleerde ik de inhoud.</p>
-      <p>Voor elk nieuw project bepalen de verantwoordelijken vooraf welke gegevens de modellen mogen verwerken en hoe die worden overgedragen.</p>
+      <p>In het prijsvoorbeeld en in het artikel over het exporteren van een tabel gebruik ik verzonnen waarden. De drie sculpturen zijn gebaseerd op samengevoegde projectgegevens.</p>
     </div>
    </div>
  </section>
 
- <section id="pilot" class="dunkel" aria-labelledby="titel-pilot">
+ <section id="rueckblick" class="dunkel" aria-labelledby="titel-rueckblick">
   <div class="breite kapitel paar">
     <div>
-      <p class="rubrik">De volgende vraag</p>
-      <h2 id="titel-pilot">Welke vraag vertraagt uw project?</h2>
+      <p class="rubrik">Terugblik</p>
+      <h2 id="titel-rueckblick">Wat weet ik na 81 dagen?</h2>
       <img class="zug" src="/schwarm-zug.svg" width="580" height="170" loading="lazy" alt="">
     </div>
     <div>
-      <p class="vorspann">Neem een eis mee die twee mensen verschillend uitleggen. In 30 minuten bespreken we of deze taak geschikt is voor een gezamenlijke proef.</p>
-      <p>Voor de start maken we afspraken over gebruiksrechten, gegevensbescherming en succescriteria. Bij een gelijke werkomvang vergelijken we vervolgens de doorlooptijd, de totale kosten en hoeveel werk we opnieuw moeten doen. De vakafdeling en IT beoordelen samen het resultaat.</p>
-      <details class="agenda">
-        <summary>Wat bespreken we in 30 minuten?</summary>
-        <dl>
-          <div><dt>5 min</dt><dd>Welke taak kost nu onnodig veel werk?</dd></div>
-          <div><dt>10 min</dt><dd>Hoe weet het team of de oplossing inhoudelijk klopt?</dd></div>
-          <div><dt>10 min</dt><dd>Welke referentiekosten, gegevens en goedkeuringen zijn nodig?</dd></div>
-          <div><dt>5 min</dt><dd>Wie controleert de voorwaarden en beslist of de proef doorgaat?</dd></div>
-        </dl>
-      </details>
-      <a class="knopf mail" href="mailto:contact@neurogrex.com?subject=Kennismaken%20met%20NeuroGrex">contact@neurogrex.com <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+      <p class="vorspann">Ik kan nagaan hoeveel tijd een wijziging kostte. Hoeveel tijd ik met de AI-zwerm heb bespaard, blijft een open vraag. Ik heb geen metingen van dezelfde taken zonder AI.</p>
+      <p>De bijdrage van één rol kan ik tot in de code volgen. Bij het ontwerp beschreef de databasespecialist zeven scenario’s voor het aanmaken van gebruikersaccounts. Voor elk scenario is er nu een geautomatiseerde test.</p>
+      <a class="link" href="/nl/quality#specialists">Drie specialistische rollen in de praktijk <span aria-hidden="true">→</span></a>
     </div>
   </div>
  </section>
@@ -491,7 +481,7 @@
 
 <footer class="dunkel">
   <div class="breite fuss">
-    <p>NeuroGrex <span>Praktijkproject 2026</span></p>
+    <p>NeuroGrex <span>Privéproject 2026</span></p>
     <nav aria-label="Voettekst">
       <a href="#anfang">Naar boven ↑</a>
       <a href="/nl/impressum" rel="noreferrer">Colofon</a>
