@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#dff1f7">
-<meta name="description" content="All 44 tests passed, yet a column went missing on export. A case from our development work shows how AI models in different roles can improve software quality.">
+<meta name="description" content="All 44 tests passed, yet a column went missing. See how specialist AI roles in NeuroGrex can help teams ask critical questions at the design stage.">
 <title>Four columns on screen, three in the export | NeuroGrex</title>
 <link rel="canonical" href="https://neurogrex.de/quality">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/quality">
@@ -143,9 +143,34 @@
         <h2 id="roles">Who has to ask again?</h2>
         <div class="copy">
           <p>In the example above, anyone who receives the number 42 on its own has to ask which currency it refers to. That question could come up every time a new list arrives. The question raised in the architecture review is now a test that runs on future changes. Nobody has to remember the original discussion.</p>
-          <p>A second case from the same project shows how easily a display can mislead. The application correctly blocked a switch to another environment while saving. Yet the dropdown could show the very environment it had rejected. How would a user know? A review of the interface caught the discrepancy. Now the dropdown shows the active environment again, and screen readers can explain why the switch is unavailable.</p>
-          <p>With the NeuroGrex AI swarm, a domain expert can give several models different questions to investigate, even for a small change. Which setting does the application use? Which one does the user believe is active? If the answers differ, the people responsible for the business process decide what should happen.</p>
+          <p>A display can also mislead. The application correctly blocked a switch to another environment while saving. Yet the dropdown could show the very environment it had rejected. A review of the interface caught the discrepancy. Now the dropdown shows the active environment again, and screen readers can explain why the switch is unavailable.</p>
+          <p>Which setting does the application use? Which one does the user believe is active? Different models in the NeuroGrex AI swarm can investigate each question. The people responsible for the business process decide what should happen.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="specialists" aria-labelledby="specialists-title">
+      <div class="wrap specialists">
+        <h2 id="specialists-title">Who helps shape the first design?</h2>
+        <p>With NeuroGrex, you define your own specialist roles for AI models. You decide when to bring each one in, which question it should answer and what it should deliver. When we designed the wizard for creating user accounts, the security and database roles were involved from the start.</p>
+        <ul>
+          <li>
+            <h3>Security and quality assurance</h3>
+            <p>What should happen when you press Enter?</p>
+            <p>The security role prompted us to add an acceptance criterion to the design. If someone switches environments just before confirming, keyboard focus must move to “Back”. Pressing Enter at that point must never create an account.</p>
+          </li>
+          <li>
+            <h3>Databases and SQL</h3>
+            <p>Is the user code still available when you save?</p>
+            <p>The code is available when you check, but taken by the time you save. In that case, the application must save nothing for the new account. The SQL role specified this case and six others during design. All seven became automated tests using fictional data.</p>
+          </li>
+          <li>
+            <h3>Corporate identity</h3>
+            <p>Which actions are part of the search?</p>
+            <p>On the home screen of our user management application, several independent actions looked like part of the search. The AI agent responsible for brand consistency suggested grouping them under a heading of their own. That suggestion became a task for the team, which added a heading to match the other sections.</p>
+          </li>
+        </ul>
+        <p>During design, changing one sentence can be enough. If the same question comes up later, the team may need to rework the interface, the database logic and the tests.</p>
       </div>
     </section>
 
@@ -172,7 +197,7 @@
         <h2 id="value">When does better quality improve productivity?</h2>
         <div class="copy">
           <p>Imagine two teams delivering the same number of changes for the same effort. In one application, the export still matches the table after a reload. In the other, recipients have to check every list by hand. If you measure development speed alone, the teams are tied.</p>
-          <p>With NeuroGrex, we aim to make this level of care affordable even for small changes. Two examples alone can’t tell us whether we’ve succeeded. To find out, we would randomly split comparable tasks into two groups. Experienced staff would use their usual checklist for one set of tasks and add NeuroGrex for the other.</p>
+          <p>With NeuroGrex, we aim to make this level of care affordable even for small changes. These examples alone can’t tell us whether we’ve succeeded. To find out, we would randomly split comparable tasks into two groups. Experienced staff would use their usual checklist for one set of tasks and add NeuroGrex for the other.</p>
           <p>Both groups would have the same budget for staff time and AI, including follow-up questions, false alarms and fixes. An independent assessor would test scenarios agreed in advance, without knowing which approach was used.</p>
           <ul class="outcomes">
             <li>How many of the assigned tasks met every essential requirement within budget?</li>

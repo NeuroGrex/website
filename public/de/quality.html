@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#dff1f7">
-<meta name="description" content="Trotz 44 bestandener Tests fehlte eine Spalte beim Export. Ein Fall aus der Entwicklung zeigt, wie unterschiedliche KI-Rollen zur Softwarequalität beitragen können.">
+<meta name="description" content="44 Tests bestanden, eine Spalte fehlte. Wie eigene KI-Fachrollen in NeuroGrex kritische Fragen schon beim Entwurf von Software klären können.">
 <title>Vier Spalten auf dem Bildschirm, drei im Export | NeuroGrex</title>
 <link rel="canonical" href="https://neurogrex.de/de/quality">
 <link rel="alternate" hreflang="en" href="https://neurogrex.de/quality">
@@ -143,9 +143,34 @@
         <h2 id="roles">Wer muss am Ende nachfragen?</h2>
         <div class="copy">
           <p>Wer in unserem Beispiel nur die 42 erhält, muss die Währung erfragen. Bei jeder neuen Liste könnte dieselbe Rückfrage anfallen. Die Frage aus der Architekturprüfung ist inzwischen ein Test, der auch bei künftigen Änderungen mitläuft. Niemand muss sich dafür an die ursprüngliche Diskussion erinnern.</p>
-          <p>Ein zweiter Fall aus demselben Projekt zeigt, wie leicht eine Anzeige in die Irre führt. Während des Speicherns blockierte das Programm wie vorgesehen den Wechsel der Arbeitsumgebung. Im Auswahlfeld konnte trotzdem die abgewiesene Umgebung stehen. Woran sollte man das erkennen? Nach einem Hinweis aus der Oberflächenprüfung zeigt das Feld wieder die gültige Auswahl. Auch ein Screenreader kann den Grund der Sperre vorlesen.</p>
-          <p>Mit dem KI-Schwarm von NeuroGrex kann ein Fachanwender auch bei einer kleinen Änderung unterschiedliche Fragen an mehrere Modelle stellen. Welche Einstellung verwendet das Programm? Welche hält der Mensch vor dem Bildschirm für aktiv? Wenn die Antworten auseinandergehen, entscheidet der Fachbereich, was gelten soll.</p>
+          <p>Auch eine Anzeige kann in die Irre führen. Während des Speicherns blockierte das Programm wie vorgesehen den Wechsel der Arbeitsumgebung. Im Auswahlfeld konnte trotzdem die abgewiesene Umgebung stehen. Nach einem Hinweis aus der Oberflächenprüfung zeigt das Feld wieder die gültige Auswahl. Auch ein Screenreader kann den Grund der Sperre vorlesen.</p>
+          <p>Welche Einstellung verwendet das Programm? Welche hält der Mensch am Bildschirm für aktiv? Im KI-Schwarm von NeuroGrex können verschiedene Modelle diesen Fragen nachgehen. Was gelten soll, entscheidet der Fachbereich.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="specialists" aria-labelledby="specialists-title">
+      <div class="wrap specialists">
+        <h2 id="specialists-title">Wer arbeitet schon am Entwurf mit?</h2>
+        <p>In NeuroGrex definieren Sie eigene Fachrollen für die KI. Für jede Rolle legen Sie fest, wann sie dazukommt, welche Frage sie klärt und was sie liefert. Als wir den Assistenten zum Anlegen von Benutzerkonten entwarfen, wirkten die Rollen für Sicherheit und Datenbanken von Anfang an mit.</p>
+        <ul>
+          <li>
+            <h3>Sicherheit und Qualität</h3>
+            <p>Was darf ein Druck auf Enter auslösen?</p>
+            <p>Auf Anregung der Sicherheitsrolle kam schon im Entwurf ein Abnahmekriterium hinzu. Wechselt jemand kurz vor der Bestätigung die Arbeitsumgebung, muss der Tastaturfokus auf „Zurück“ springen. Enter darf dann kein Konto anlegen.</p>
+          </li>
+          <li>
+            <h3>Datenbanken und SQL</h3>
+            <p>Ist das Kürzel beim Speichern noch frei?</p>
+            <p>Bei der ersten Prüfung ist das Kürzel frei, beim Speichern schon belegt. Für das neue Konto darf dann nichts gespeichert werden. Die SQL-Rolle beschrieb diesen und sechs weitere Fälle im Entwurf. Aus allen sieben wurden automatisierte Tests mit fiktiven Daten.</p>
+          </li>
+          <li>
+            <h3>Corporate Identity</h3>
+            <p>Welche Funktionen gehören zur Suche?</p>
+            <p>Auf der Startseite der Benutzerverwaltung wirkten eigenständige Funktionen wie ein Teil der Suche. Die Rolle für den Markenauftritt schlug vor, sie unter einer eigenen Überschrift zusammenzufassen. Daraus entstand der Auftrag, den Bereich im Stil der übrigen Seite zu kennzeichnen.</p>
+          </li>
+        </ul>
+        <p>Im Entwurf genügt es manchmal, einen Satz zu ändern. Stellt sich dieselbe Frage erst nach der Umsetzung, müssen womöglich Oberfläche, Datenzugriff und Tests überarbeitet werden.</p>
       </div>
     </section>
 
@@ -172,7 +197,7 @@
         <h2 id="value">Wann macht Qualität produktiver?</h2>
         <div class="copy">
           <p>Stellen Sie sich zwei Teams vor, die mit gleichem Aufwand gleich viele Änderungen liefern. Bei einem Team passt die Tabelle auch nach dem Neuladen zum Export. Beim anderen müssen die Empfänger jede Liste von Hand abgleichen. Wer nur die Entwicklungsgeschwindigkeit misst, sieht einen Gleichstand.</p>
-          <p>Mit NeuroGrex wollen wir diese Sorgfalt auch bei kleinen Änderungen bezahlbar machen. Ob das gelingt, lässt sich an zwei Fällen allein nicht ablesen. Für einen fairen Vergleich würden wir ähnliche Aufgaben per Los aufteilen. Erfahrene Fachleute arbeiten einmal mit ihrer üblichen Prüfliste, einmal zusätzlich mit NeuroGrex.</p>
+          <p>Mit NeuroGrex wollen wir diese Sorgfalt auch bei kleinen Änderungen bezahlbar machen. Ob das gelingt, lässt sich an einzelnen Beispielen nicht ablesen. Für einen fairen Vergleich würden wir ähnliche Aufgaben per Los aufteilen. Erfahrene Fachleute arbeiten einmal mit ihrer üblichen Prüfliste, einmal zusätzlich mit NeuroGrex.</p>
           <p>Beide Gruppen haben dasselbe Budget für Arbeitszeit und KI. Auch Rückfragen, Fehlalarme und Korrekturen zählen mit. Eine unabhängige Person prüft vorab festgelegte Fälle, ohne das eingesetzte Verfahren zu kennen.</p>
           <ul class="outcomes">
             <li>Wie viele der zugeteilten Aufgaben erfüllen innerhalb des Budgets alle wesentlichen Anforderungen?</li>

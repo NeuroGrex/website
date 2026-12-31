@@ -121,6 +121,21 @@ class SiteTest(unittest.TestCase):
                 for passed in ("44 / 44", "44 / 45", "45 / 45"):
                     self.assertEqual(page.strings.count(passed), 1)
 
+    def test_specialist_roles(self):
+        for lang in NAMES:
+            with self.subTest(lang=lang):
+                home = self.pages[url(lang, "index")]
+                article = self.pages[url(lang, "quality")]
+                target = url(lang, "quality") + "#specialists"
+                self.assertIn(target, [link["href"] for link in home.find("a")])
+                # Jede Fachfrage soll beim passenden Beispiel stehen.
+                catalog = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))
+                words = [s.strip() for s in article.strings if s.strip()]
+                for role in ("q_safety", "q_sql", "q_brand"):
+                    start = words.index(catalog[role])
+                    self.assertEqual(words[start + 1:start + 3],
+                                     [catalog[role + "_question"], catalog[role + "_case"]])
+
     def test_script_hashes(self):
         headers = (PUBLIC / "_headers").read_text(encoding="utf-8")
         allowed = " ".join(f"'{digest(file)}'" for file in ("rose.js", "sculptures.js"))

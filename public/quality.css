@@ -146,6 +146,38 @@ section .wrap, .next { padding-block: clamp(42px, 5vw, 72px) }
 }
 .evidence li:nth-child(2) { border-color: #ff76a7 }
 .evidence li:nth-child(2) span { color: #ff91b9 }
+.specialists > p {
+  max-width: 75ch;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.6;
+  margin-top: 1em;
+}
+.specialists ul {
+  margin: clamp(28px, 3vw, 42px) 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px clamp(22px, 3vw, 42px);
+}
+.specialists li {
+  border-top: 2px solid #78a1ae;
+  padding-top: 16px;
+  display: grid;
+  row-gap: 12px;
+  align-content: start;
+}
+@supports (grid-template-rows: subgrid) {
+  .specialists li { grid-row: span 3; grid-template-rows: subgrid }
+}
+.specialists h3 { font: 600 16px/1.45 Inter, sans-serif; color: #075874; margin: 0 }
+.specialists h3 + p {
+  font: 500 clamp(23px, 2.1vw, 29px)/1.16 "Space Grotesk", sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.specialists > p:last-child { border-left: 3px solid #a21350; padding-left: 1em; font-weight: 500 }
+
 article details { margin-top: 1em; font-size: 16px; max-width: 75ch }
 article summary {
   cursor: pointer;
@@ -176,7 +208,11 @@ article details a { color: #075874; font-weight: 600 }
 }
 @media (max-width: 880px) {
   .opening, .chapter { grid-template-columns: 1fr }
-  .opening, .chapter, .evidence, .next { max-width: 700px }
+  .opening, .chapter, .evidence, .specialists, .next { max-width: 700px }
+  .specialists ul { display: block }
+  .specialists li { display: block }
+  .specialists li + li { margin-top: 25px }
+  .specialists h3 + p { margin: 7px 0 10px }
   .intro { max-width: none }
   h1 { font-size: clamp(36px, 7vw, 54px) }
   .evidence ol { gap: 18px }
@@ -212,7 +248,7 @@ article details a { color: #075874; font-weight: 600 }
   .opening, section .wrap, .next { padding-block: 1em }
   .export-demo { margin: 18px auto 0; max-width: 500px }
   .export-demo, .dunkel { -webkit-print-color-adjust: exact; print-color-adjust: exact }
-  .export-demo, .evidence, .outcomes li { break-inside: avoid }
+  .export-demo, .evidence, .outcomes li, .specialists li { break-inside: avoid }
   .chapter h2 { margin-bottom: .5em }
   h1 { font-size: 32pt }
   h2 { font-size: 24pt }
