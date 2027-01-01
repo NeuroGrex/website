@@ -40,11 +40,19 @@ Startseite und Praxisbericht verlinken den Artikel in der gewählten Sprache. In
 
 Die Preisdaten der Abbildung sind erfunden. Die Zahlen zu den bestandenen Tests beziehen sich auf eine einzelne Ansicht und drei nachgestellte Testläufe. Sie gehören zum beschriebenen Fall und bleiben bei einer Aktualisierung der Galerie unverändert.
 
+## Projektzahlen und Leitstand
+
+Startseite, Praxisbericht und alle drei Skulpturen zeigen den Stand vom 1. Januar 2027 um 11:48 Uhr Berliner Zeit. Seit dem 8. Oktober 2026 sind 85 Tage vergangen. Mit Tag 0 sind es 86 Stände. Das letzte Datum umfasst nur den bis zur Erhebung verstrichenen Teil des Tages.
+
+Die öffentlichen Summen stehen in `i18n/report.json`. Tageswerte für Übernahmen und Entscheidungen kommen aus der Rose, die Zahl der zugeordneten Pakete aus den beiden anderen Skulpturen. Für die Zeitmessung im Bericht zählen davon nur die Pakete mit Anwendungscode. `i18n/report.py` berechnet die Anteile und das Punktdiagramm für alle Sprachfassungen. `unchanged_test_ranks` enthält die ab 1 gezählten Positionen der Rauten in der nach Dauer sortierten Grafik. Die Grenzen gelten jeweils strikt unter 4, 8, 24 oder 48 Stunden.
+
+Für einen neuen Stand alle drei Datendateien gemeinsam aktualisieren. Die Zeitwerte in `report.json` sind auf Minuten gerundet, die Zeilen je Kategorie und insgesamt unabhängig auf Tausender. Die Balken in `public/praxis.css` anhand der ungerundeten PR-Zeiten und der angezeigten Zeilenzahlen prüfen. Den bisherigen Messpunkt in `i18n/praxis.html` und in den Sprachdateien erhalten. Den neuen Messpunkt als Vorauswahl ergänzen. Datum, Prüfverlauf und Aussagen zu den Größenklassen mit den neuen Werten abgleichen.
+
 ## Rose der Zeit
 
 Startseite und Leitstand verlinken ein gerendertes Standbild. Erst auf der Kunstseite berechnet `public/rose.js` das Modell im Browser. WebGL 2 zeichnet die Skulptur, bei fehlender Unterstützung übernimmt ein vereinfachter 3D-Renderer auf Canvas 2D. Ohne JavaScript bleiben `public/rose.webp`, die Zahlen und die Erklärung sichtbar. Die Darstellung braucht weder eine Verbindung zum Projekt noch externe Bibliotheken, Cookies oder lokale Speicherung.
 
-Alle drei Skulpturen reichen vom 8. Oktober bis zum 30. Dezember 2026 um 13:16 Uhr Berliner Zeit. Das sind 83 verstrichene Tage und 84 Stände einschließlich Tag 0. Die Galerie zeigt ihr eigenes Datum. Die frühere Auswertung im Praxisbericht behält ihren Beobachtungszeitraum. `i18n/rose-data.json` enthält nur zusammengefasste Werte.
+`i18n/rose-data.json` enthält nur zusammengefasste Werte.
 
 - `start` und `end` begrenzen den Zeitraum. Index 0 ist die Ausgangslage am 8. Oktober 2026. Ab Tag 1 entsteht pro Tag eine Porzellanschicht. Die Größe des WebGL-Uniform-Blocks folgt der Zahl der Modellteile. Überschreitet er das Gerätelimit, übernimmt Canvas 2D.
 - `merges` zählt pro Tag die in den Hauptzweig übernommenen Pull Requests. `decisions` zählt die als entschieden abgeschlossenen Projektentscheidungen am Abschlusstag. Der Regler zeigt die kumulierten Werte bis einschließlich des gewählten Tages. Nur beim Abspielen verteilt die Animation die Zugänge gleichmäßig innerhalb des Tages.

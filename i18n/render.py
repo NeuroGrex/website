@@ -8,6 +8,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 
+from report import report_fields
 from sculptures import MAX_TRACKS, records
 
 SOURCE = Path(__file__).resolve().parent
@@ -16,6 +17,9 @@ SITE = "https://neurogrex.de"
 CONTACT_EMAIL = "contact@neurogrex.com"
 NAMES = {"en": "English", "de": "Deutsch", "nl": "Nederlands", "fr": "Français"}
 PAGES = ("index", "praxis", "quality", "rose", "sculptures", "impressum", "datenschutz", "404")
+# Die interaktiven Werte setzt sculptures.js erst beim Wechsel von Tag oder Filter ein.
+INTERACTIVE = {"knot_all", "shell_all", "large_note", "repeated_note", "both_note",
+               "trace_note", "daily_posts", "daily_prs", "daily_matches"}
 
 
 def url(lang, page):
@@ -108,7 +112,7 @@ def period_rows(lang, start, days, periods):
     def label(day):
         stamp = date.fromisoformat(start) + timedelta(days=day)
         suffix = "." if lang == "de" else "er" if lang == "fr" and stamp.day == 1 else ""
-        return f'<time datetime="{stamp}">{stamp.day}{suffix} {months[stamp.month - 1]}</time>'
+        return f'<time datetime="{stamp}">{stamp.day}{suffix} {months[stamp.month - 1]} {stamp.year}</time>'
 
     cut = (days + 1) // 2
     rows = []
@@ -124,6 +128,7 @@ def period_rows(lang, start, days, periods):
 def render():
     pages = {name: template(name) for name in PAGES}
     data, days = sculpture()
+    report = json.loads((SOURCE / "report.json").read_text(encoding="utf-8"))
     shapes = records(data["merges"])
     classes = shapes.pop("classes")
     periods = shapes.pop("periods")
@@ -147,6 +152,8 @@ def render():
         fields["day_prefix"] = f"<small>{prefix}</small>" if prefix else ""
         fields.update(lang=lang, home_url=url(lang, "index"), contact_email=CONTACT_EMAIL)
         separator = {"de": ".", "nl": ".", "en": ",", "fr": "\u202f"}[lang]
+        fields.update(report_fields(report, data["end"], sum(data["merges"]), shapes["total_work"],
+                                    lang, separator, fields["hours"], fields["minutes"]))
         fields.update(hashes)
         fields["comparison"] = size_table(lang, classes)
         fields["period_rows"] = period_rows(lang, data["start"], days, periods)
@@ -163,8 +170,9 @@ def render():
             art_total=f'{sum(data["merges"]):,}'.replace(",", separator),
             art_total_decisions=f'{sum(data["decisions"]):,}'.replace(",", separator),
         )
-        for key in ("art_teaser", "art_petals", "forms_intro", "shell_teaser", "which_sizes",
-                    "which_reviews", "which_roles", "trace_limits", "group_trail", "finding", "show_finding"):
+        for key in catalog:
+            if key in INTERACTIVE or "{" not in fields[key]:
+                continue
             fields[key] = fields[key].format(
                 **fields, posts=fields["total_posts"], requests=fields["total_requests"],
                 large_count=classes[-1][0], large_total=classes[-1][1],

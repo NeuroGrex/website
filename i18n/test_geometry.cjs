@@ -6,12 +6,12 @@ const { activity, camera, initialView, knot, nautilus, reduceMesh, timeline, LAR
   require('../public/sculptures.js');
 
 const days = timeline(rows);
-assert.equal(days.length, 84);
+assert.equal(days.length, 86);
 assert.deepEqual(days.at(-1).total, {
-  prs: 1540, work: 1138, reviewed: 1271, repeated: 328, versions: 1771,
-  votes: 4121, extra: 500, large: 210, runs: 835, marked: 409, children: 8,
-  quick: 954, arches: 1734, chambers: 74,
-  both: 90, links: 168, tracks: 23
+  prs: 1562, work: 1155, reviewed: 1292, repeated: 328, versions: 1792,
+  votes: 4163, extra: 500, large: 213, runs: 836, marked: 410, children: 8,
+  quick: 969, arches: 1786, chambers: 76,
+  both: 90, links: 169, tracks: 23
 });
 
 for (const [id, key] of [[-1, 'prs'], [LARGE, 'large'], [REVISED, 'repeated'], [BOTH, 'both']]) {
@@ -37,8 +37,8 @@ for (const make of [knot, nautilus]) {
     assert.ok(arr.every(Number.isFinite));
   }
   assert.equal(mesh.frames.length, days.length);
-  assert.equal(mesh.paths.length, 700);
-  assert.equal(mesh.pearls.length, 1540);
+  assert.equal(mesh.paths.length, 721);
+  assert.equal(mesh.pearls.length, 1562);
   assert.equal(mesh.pearls.reduce((n, p) => n + Math.max(0, p.rounds - 1), 0), 500);
   let opals = 0, paths = 0, previous = 0, reduced = 0, requests = 0;
   for (const { day, actors, local, total, pearls } of days) {
