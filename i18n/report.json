@@ -1,0 +1,51 @@
+{
+  "as_of": "2027-01-01T11:48:19+01:00",
+  "opened": 1612,
+  "merged_under_24h": 1514,
+  "app_prs": 684,
+  "app_with_tests": 677,
+  "app_fast_with_tests": 656,
+  "large_prs": 506,
+  "completed": 1220,
+  "sample": 636,
+  "minutes": {
+    "work": {
+      "median": 432,
+      "mean": 1117
+    },
+    "project": {
+      "median": 59,
+      "mean": 247
+    },
+    "app": {
+      "median": 94,
+      "mean": 298
+    },
+    "large": {
+      "median": 112,
+      "mean": 348
+    }
+  },
+  "under_hours": {
+    "4": 225,
+    "8": 330,
+    "24": 502,
+    "48": 567
+  },
+  "unchanged_test_ranks": [
+    22,
+    25,
+    38,
+    245,
+    291,
+    407
+  ],
+  "passed": 20872,
+  "skipped": 124,
+  "lines": {
+    "total": 573000,
+    "code": 176000,
+    "docs": 65000,
+    "checks": 332000
+  }
+}

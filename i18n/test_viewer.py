@@ -61,6 +61,13 @@ def check(browser, javascript):
         page.locator("#next").click()
         assert slider.input_value() == "1"
         slider.press("End")
+        # Am Jahreswechsel darf der Regler weder einen Tag auslassen noch lokal umspringen.
+        for day, expected in (("85", "2027-01-01"), ("84", "2026-12-31"), ("85", "2027-01-01")):
+            if slider.input_value() != day:
+                slider.press("ArrowLeft" if day == "84" else "ArrowRight")
+            assert slider.input_value() == day and page.locator("#date").get_attribute("datetime") == expected
+            pr_count = "#total" if name == "rose" else '[data-count="prs"]'
+            assert page.locator(pr_count).text_content() == ("1.551" if day == "84" else "1.562")
         if name == "sculptures":
             trace = page.locator("#trace")
             group = page.locator("#strands option").last

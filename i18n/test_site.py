@@ -10,6 +10,7 @@ from unittest.mock import patch
 from urllib.parse import urljoin, urlsplit
 
 from prepare_traces import prepare
+from report import report_fields
 from render import CONTACT_EMAIL, PUBLIC, SOURCE, NAMES, PAGES, SITE, sculpture, url
 from sculptures import LEVELS, MAX_TRACKS, classes, validate
 
@@ -56,6 +57,7 @@ class SiteTest(unittest.TestCase):
         cls.pages = {}
         cls.gallery = json.loads((SOURCE / "sculptures.json").read_text(encoding="utf-8"))
         cls.rose = json.loads((SOURCE / "rose-data.json").read_text(encoding="utf-8"))
+        cls.report = json.loads((SOURCE / "report.json").read_text(encoding="utf-8"))
         for lang in NAMES:
             for name in PAGES:
                 file = PUBLIC / url(lang, "index").lstrip("/") / f"{name}.html"
@@ -103,13 +105,56 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual([a["href"] for a in home.find("a") if a.get("class") == "knopf"],
                                  ["#ablauf"])
                 report = self.pages[url(lang, "praxis")]
-                self.assertIn(catalog["reflection_title"], report.strings)
+                self.assertIn(catalog["reflection_title"].format(art_days=85), report.strings)
                 self.assertIn(url(lang, "quality") + "#specialists", [a["href"] for a in report.find("a")])
                 article = self.pages[url(lang, "quality")]
                 self.assertIn(url(lang, "index") + "#galerie", [a["href"] for a in article.find("a")])
                 for page in (home, report, article):
                     fragments = {urlsplit(a["href"]).fragment for a in page.find("a")}
                     self.assertFalse(fragments & {"kontakt", "pilot", "einfuehrung"})
+
+    def test_report_and_dashboard(self):
+        for lang in NAMES:
+            with self.subTest(lang=lang):
+                home = self.pages[url(lang, "index")]
+                report = self.pages[url(lang, "praxis")]
+                for page in (home, report):
+                    self.assertIn("741", page.strings)
+                    self.assertEqual([el["datetime"] for el in page.find("time")],
+                                     ["2027-01-01T11:48:19+01:00", self.rose["end"]])
+                    self.assertNotRegex("".join(page.strings), r"\{\w+\}")
+                snapshots = [el for el in report.find("input") if el.get("name") == "zeitpunkt"]
+                self.assertEqual([el["aria-controls"] for el in snapshots], [f"p{i}" for i in range(7)])
+                self.assertEqual([el["id"] for el in snapshots if "checked" in el], ["z6"])
+                sep = {"en": ",", "de": ".", "nl": ".", "fr": "\u202f"}[lang]
+                for n in (1562, 20872, 551000, 573000, 332000, 176000, 65000):
+                    self.assertIn(f"{n:,}".replace(",", sep), report.strings)
+                self.assertIn("78.0%" if lang == "en" else "78,0%",
+                              [s.replace("\u2009", "").replace("\xa0", "") for s in report.strings])
+                # Die Pfade füllen ganze Reihen und jeweils eine angefangene Reihe.
+                paths = [el["d"] for el in report.find("path") if el["d"].startswith("M0 0H528V")]
+                self.assertEqual(paths, ["M0 0H528V168H240V180H0Z", "M0 0H528V60H60V72H0Z",
+                                         "M0 0H528V84H264V96H0Z", "M0 0H528V132H216V144H0Z",
+                                         "M0 0H528V144H468V156H0Z"])
+                ranks = [44 * (int(el["y"]) // 12) + int(el["x"]) // 12 + 1
+                         for el in report.find("use") if el["href"] == "#raute"]
+                self.assertEqual(ranks, [22, 25, 38, 245, 291, 407])
+
+    def test_report_consistency(self):
+        def fields(**changes):
+            return report_fields(dict(self.report, **changes), self.rose["end"], sum(self.rose["merges"]),
+                                 1155, "en", ",", "h", "min")
+
+        values = fields()
+        self.assertEqual([values[f"tested_count{h}"] for h in (4, 8, 24, 48)], ["222", "325", "496", "561"])
+        self.assertEqual([values[f"later_count{h}"] for h in (4, 8, 24, 48)], ["411", "306", "134", "69"])
+        self.assertIn('class="ab48"', fields(unchanged_test_ranks=[503])["diamonds"])
+        for invalid in (dict(as_of="2026-12-31T23:59:59+01:00"), dict(sample=0), dict(opened=1561),
+                        dict(app_with_tests=685), dict(unchanged_test_ranks=[5, 5]),
+                        dict(name="extra"), dict(passed=True), dict(skipped=-1),
+                        dict(under_hours={"4": 500, "8": 330, "24": 502, "48": 567})):
+            with self.assertRaises(ValueError):
+                fields(**invalid)
 
     def test_quality_article(self):
         for lang in NAMES:
@@ -178,7 +223,7 @@ class SiteTest(unittest.TestCase):
                 start = date.fromisoformat(main["data-start"])
                 end = date.fromisoformat(page.find("time")[0]["datetime"])
                 days = (end - start).days
-                self.assertEqual((start, end, days), (date(2026, 10, 8), date(2026, 12, 30), 83))
+                self.assertEqual((start, end, days), (date(2026, 10, 8), date(2027, 1, 1), 85))
                 slider = page.find("input")[0]
                 self.assertEqual([slider[k] for k in ("min", "max", "step", "value")],
                                  ["0", str(days), "1", str(days)])
@@ -186,12 +231,12 @@ class SiteTest(unittest.TestCase):
                 choices = list(map(int, main["data-decisions"].split()))
                 self.assertEqual((len(merges), len(choices)), (days + 1, days + 1))
                 self.assertEqual(merges[:8], [0] * 7 + [4])
-                self.assertEqual((sum(merges), sum(choices)), (1540, 733))
+                self.assertEqual((sum(merges), sum(choices)), (1562, 741))
                 petals = [list(map(int, group.split(","))) for group in main["data-petals"].split()]
                 self.assertEqual(len(petals), 42)
                 self.assertEqual(sum(group[0] for group in petals), sum(merges))
                 catalog = json.loads((SOURCE / f"{lang}.json").read_text(encoding="utf-8"))
-                total = {"en": "1,540", "de": "1.540", "nl": "1.540", "fr": "1 540"}[lang]
+                total = {"en": "1,562", "de": "1.562", "nl": "1.562", "fr": "1 562"}[lang]
                 self.assertIn(catalog["art_petals"].format(art_total=total), page.strings)
                 self.assertEqual({b["data-mode"] for b in page.find("button") if "data-mode" in b},
                                  {"both", "rose", "strata"})
@@ -220,7 +265,7 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual([el["src"] for el in page.find("img")], ["/knot.webp", "/nautilus.webp"])
                 self.assertIn(url(lang, "rose"), [a["href"] for a in page.find("a")])
                 slider = page.find("input")[0]
-                self.assertEqual([slider[k] for k in ("min", "max", "step", "value")], ["0", "83", "1", "83"])
+                self.assertEqual([slider[k] for k in ("min", "max", "step", "value")], ["0", "85", "1", "85"])
                 rose = self.pages[url(lang, "rose")].find("main")[0]
                 data = page.find("main")[0]
                 self.assertEqual(data["data-start"], rose["data-start"])
@@ -233,39 +278,39 @@ class SiteTest(unittest.TestCase):
                 filters = [int(el["value"]) for el in page.find("option") if "data-note" in el]
                 self.assertEqual(filters, [MAX_TRACKS, MAX_TRACKS + 1, MAX_TRACKS + 2])
                 self.assertEqual([el["datetime"] for el in page.find("time")[1:]],
-                                 ["2026-10-08", "2026-11-18", "2026-11-19", "2026-12-30"])
+                                 ["2026-10-08", "2026-11-19", "2026-11-20", "2027-01-01"])
                 text = " ".join(page.strings).replace(" ", "")
-                for label in ("65 / 114", "25 / 96", "57%", "26%"):
+                for label in ("65 / 115", "25 / 98", "57%", "26%"):
                     self.assertIn(label, text)
                 self.assertNotRegex(text, r"\{\w+\}|(?i:anonym|anoniem)")
                 self.assertEqual([(m["value"], m["max"]) for m in page.find("meter")],
-                                 [("20", "170"), ("54", "309"), ("123", "449"), ("90", "210")])
+                                 [("20", "172"), ("54", "310"), ("123", "460"), ("90", "213")])
 
     def test_counts(self):
         rows = self.gallery["days"]
-        self.assertEqual(classes(rows[:42]), [(15, 111), (48, 214), (105, 332), (65, 114)])
-        self.assertEqual(classes(rows[42:]), [(5, 59), (6, 95), (18, 117), (25, 96)])
-        self.assertEqual(len(rows), 84)
-        self.assertEqual(sum(bool(day[1]) for day in rows), 74)
-        self.assertEqual([sum(col) for col in zip(*(d[0] for d in rows))], [4121, 835, 409, 8, 954])
+        self.assertEqual(classes(rows[:43]), [(15, 118), (50, 233), (108, 341), (65, 115)])
+        self.assertEqual(classes(rows[43:]), [(5, 54), (4, 77), (15, 119), (25, 98)])
+        self.assertEqual(len(rows), 86)
+        self.assertEqual(sum(bool(day[1]) for day in rows), 76)
+        self.assertEqual([sum(col) for col in zip(*(d[0] for d in rows))], [4163, 836, 410, 8, 969])
         sizes, depths = [0] * 5, [0] * 10
         for _, bins, _, _ in rows:
             for size, depth, count in bins:
                 sizes[size] += count
                 depths[depth] += count
-        self.assertEqual(sizes, [402, 170, 309, 449, 210])
-        self.assertEqual(depths, [269, 943, 217, 72, 26, 10, 0, 1, 1, 1])
+        self.assertEqual(sizes, [407, 172, 310, 460, 213])
+        self.assertEqual(depths, [270, 964, 217, 72, 26, 10, 0, 1, 1, 1])
         self.assertEqual(sum(depths[2:]), 328)
-        self.assertEqual(sum(i * count for i, count in enumerate(depths)), 1771)
+        self.assertEqual(sum(i * count for i, count in enumerate(depths)), 1792)
         self.assertEqual(sum((i - 1) * depths[i] for i in range(2, 10)), 500)
         actors = [item for day in rows for item in day[2]]
         pairs = [item for day in rows for item in day[3]]
         self.assertEqual((self.gallery["sources"], self.gallery["grouped"]), (29, 7))
-        self.assertEqual((self.gallery["posts"], self.gallery["requests"]), (17047, 114))
-        self.assertEqual(len(actors), 700)
+        self.assertEqual((self.gallery["posts"], self.gallery["requests"]), (17361, 115))
+        self.assertEqual(len(actors), 721)
         self.assertEqual(sum(a[2] for a in actors), 31)
-        self.assertEqual([sum(a[3] == flags for a in actors) for flags in range(4)], [154, 290, 178, 78])
-        self.assertEqual((len(pairs), len({(a, b) for a, b, _ in pairs})), (1734, 168))
+        self.assertEqual([sum(a[3] == flags for a in actors) for flags in range(4)], [161, 300, 182, 78])
+        self.assertEqual((len(pairs), len({(a, b) for a, b, _ in pairs})), (1786, 169))
 
     def test_prepare_traces(self):
         actors = [[i, 128, 0, 0] for i in range(1, 31)]
